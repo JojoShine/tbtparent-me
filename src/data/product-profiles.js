@@ -141,6 +141,7 @@ Object.assign(productProfiles.find(profile => profile.slug === 'app-portfolio'),
 })
 
 Object.assign(productProfiles[0], {
+  successor: { name: 'Task Sprite', href: '/task-sprite/' },
   project: {
     pc_url: 'https://tbtparent.me/flowcraft/login',
     github: 'https://github.com/JojoShine/FlowCraft',

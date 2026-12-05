@@ -52,6 +52,7 @@ export function getProductActions(project) {
 
 export function getProductExploreUrl(project) {
   if (getProductAvailability(project) === 'retired') return null
+  if (getProductProfile(project)?.slug === 'custom-wechat-app') return null
   const landingPage = getProductHomePath(project)
   if (landingPage) return landingPage
   const names = [project.name, project.name_zh, project.name_en].map(normalizeName)

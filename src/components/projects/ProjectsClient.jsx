@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { ArrowUpRight, Monitor, Search } from 'lucide-react'
 import { useLang } from '@/hooks/useLang'
 import { localizeProject } from '@/lib/i18n-helpers'
-import { getProductExploreUrl } from '@/lib/product-home'
+import { getProductExploreUrl, getProductProfile } from '@/lib/product-home'
 import { filterProjectCatalog, getProjectCover, getProjectEntrypoints, getProjectYear, isProjectShowcaseStyleReady } from '@/lib/project-showcase'
 import { getProjectCategory, projectCategories } from '@/lib/project-categories'
 import EmptyState from '@/components/ui/EmptyState'
@@ -21,6 +21,7 @@ function ProjectEntry({ rawProject, index, lang, onPreview }) {
   const project = localizeProject(rawProject, lang)
   const cover = getProjectCover(project)
   const exploreUrl = getProductExploreUrl(rawProject)
+  const successor = getProductProfile(rawProject)?.successor
   const { pcUrl, mobileUrl, mobileQrUrl } = getProjectEntrypoints(project)
   const showExplore = exploreUrl && !(pcUrl || mobileUrl || mobileQrUrl)
   const alt = `${project.name} ${lang === 'zh' ? '项目封面' : 'project cover'}`
@@ -51,7 +52,10 @@ function ProjectEntry({ rawProject, index, lang, onPreview }) {
         <p className="catalog-description">{project.description}</p>
         {project.tags.length > 0 && <div className="catalog-tags">{project.tags.slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}</div>}
         {project.archived ? (
-          <p className="catalog-archived-note">{lang === 'zh' ? '该作品已停止维护，相关入口已关闭' : 'No longer maintained; links are disabled.'}</p>
+          <p className="catalog-archived-note">
+            {successor ? <>{lang === 'zh' ? '功能已迁移至 ' : 'Features have moved to '}<a href={successor.href}>{successor.name}</a></>
+              : lang === 'zh' ? '该作品已停止维护，相关入口已关闭' : 'No longer maintained; links are disabled.'}
+          </p>
         ) : (
           <div className="catalog-actions">
             {showExplore && <a href={exploreUrl} target="_blank" rel="noopener noreferrer">{lang === 'zh' ? '查看作品' : 'View project'}<ArrowUpRight size={14} /></a>}
@@ -87,7 +91,9 @@ export default function ProjectsClient({ projects }) {
     return () => window.cancelAnimationFrame(frameId)
   }, [])
 
-  const listedProjects = useMemo(() => projects.filter(project => !project.archived && !localizeProject(project, 'zh').archived), [projects])
+  const listedProjects = useMemo(() => projects.filter(project =>
+    getProductProfile(project)?.successor || (!project.archived && !localizeProject(project, 'zh').archived),
+  ), [projects])
   const years = useMemo(() => [...new Set(listedProjects.map(getProjectYear).filter(Boolean))].sort((a, b) => b - a), [listedProjects])
   const matchingProjects = useMemo(() => filterProjectCatalog(listedProjects, { activeYear: year ? Number(year) : null, query }), [listedProjects, year, query])
   const counts = useMemo(() => matchingProjects.reduce((result, project) => {
@@ -162,6 +168,7 @@ export default function ProjectsClient({ projects }) {
         .catalog-actions a { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; color: var(--catalog-link); font-size: 12px; text-decoration: none; }
         .catalog-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
         .catalog-archived-label { color: var(--muted); font-size: 11px; border: 1px solid var(--border); border-radius: 3px; padding: 3px 6px; }
+        .catalog-archived-note a { color: var(--catalog-link); text-decoration: underline; }
         .catalog-card.is-archived .catalog-cover { filter: grayscale(1); opacity: .5; }
         .catalog-archived-note { margin: auto 0 0; padding-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.6; }
         .project-catalog button:focus-visible, .project-catalog a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }

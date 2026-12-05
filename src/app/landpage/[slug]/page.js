@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import FlowCraftLanding from '@/components/products/FlowCraftLanding'
 import WechatAppLanding from '@/components/products/WechatAppLanding'
 import CustomAppLanding from '@/components/products/CustomAppLanding'
@@ -39,5 +39,6 @@ export default async function ProductPage({ params }) {
   const data = await getProductPageData(slug)
   const LandingPage = productPages[slug]
   if (!data || !LandingPage) notFound()
+  if (data.profile.successor) redirect(data.profile.successor.href)
   return <LandingPage project={data.project} profile={data.profile} />
 }

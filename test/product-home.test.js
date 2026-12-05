@@ -47,12 +47,24 @@ test('exploration uses ready landing pages and keeps the existing PasswordManage
 })
 
 
-test('the WeChat miniapp gets its own landing page without exposing unfinished products', () => {
-  const miniapp = { name_zh: 'custom_wechat_app', status: 'completed' }
+test('the WeChat miniapp only offers configured entrypoints in the portfolio', () => {
+  const miniapp = { name_zh: 'custom_wechat_app', status: 'completed', github: 'https://github.com/JojoShine/custom_wechat_app' }
   assert.equal(getProductHomePath(miniapp), '/landpage/custom-wechat-app')
-  assert.equal(getProductExploreUrl(miniapp), '/landpage/custom-wechat-app')
+  assert.equal(getProductExploreUrl(miniapp), null)
+  assert.equal(getProductExploreUrl({ name: 'Custom-WeChat-App', pc_url: '#' }), null)
+  assert.equal(getProductExploreUrl({ ...miniapp, mobile_url: 'https://example.com/miniapp' }), null)
+  assert.deepEqual(getProductActions({ ...miniapp, mobile_url: 'https://example.com/miniapp' })[0],
+    { type: 'link', label: '打开移动版', href: 'https://example.com/miniapp', primary: true })
   assert.equal(getProductExploreUrl({ name: 'ant-eyes', status: 'completed' }), null)
   assert.equal(getProductProfileBySlug('custom-wechat-app').experience, true)
+})
+
+test('archived FlowCraft links visitors to Task Sprite without exposing FlowCraft launch actions', () => {
+  const retired = { ...flow, deadline_zh: '已下架', deadline_en: 'Discontinued' }
+  assert.deepEqual(getProductProfile(retired).successor, { name: 'Task Sprite', href: '/task-sprite/' })
+  assert.equal(getProductAvailability(retired), 'retired')
+  assert.equal(getProductExploreUrl(retired), null)
+  assert.deepEqual(getProductActions(retired), [])
 })
 
 

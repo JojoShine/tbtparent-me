@@ -21,6 +21,7 @@ import { useLang } from '@/hooks/useLang'
 import { useTheme } from '@/hooks/useTheme'
 import { localizedField, localizeProject } from '@/lib/i18n-helpers'
 import { shouldShowProjectVideo } from '@/lib/project-showcase'
+import { getProductProfile } from '@/lib/product-home'
 
 const fadeUp = {
   initial: { opacity: 0, y: 10 },
@@ -268,6 +269,7 @@ export default function ProjectDetailPage() {
   const localized = localizeProject(project, lang)
   const tags = localized.tags || []
   const isArchived = localized.archived
+  const successor = getProductProfile(project)?.successor
   const hasVideo = shouldShowProjectVideo(project)
 
   return (
@@ -307,14 +309,20 @@ export default function ProjectDetailPage() {
           <div className="project-meta font-mono">
             <span>{(() => { const Icon = typeIconMap[localized.project_type] || Monitor; return <Icon size={14} /> })()}</span>
             {project.createdAt && <span>{formatDate(project.createdAt)}</span>}
-            <ProjectStatusBadge status={project.status} lang={lang} />
+            {!isArchived && <ProjectStatusBadge status={project.status} lang={lang} />}
             <ProjectOpenSourceBadge isOpenSource={project.is_open_source} lang={lang} />
             {localized.deadline && <span className={isArchived ? 'project-archived-state' : ''}>{localized.deadline}</span>}
           </div>
 
           {isArchived && (
             <div className="project-archived-notice">
-              {lang === 'zh' ? '该项目已下架，相关能力已升级至 FlowCraft。' : 'This project has been discontinued and upgraded to FlowCraft.'}
+              {successor ? (
+                <>
+                  {lang === 'zh' ? '该项目已下架，功能已迁移至 ' : 'This project has been discontinued. Features have moved to '}
+                  <a href={successor.href}>{successor.name}</a>
+                  {lang === 'zh' ? '。' : '.'}
+                </>
+              ) : lang === 'zh' ? '该项目已下架，相关能力已升级至 FlowCraft。' : 'This project has been discontinued and upgraded to FlowCraft.'}
             </div>
           )}
 
@@ -476,6 +484,7 @@ export default function ProjectDetailPage() {
           border: 1px solid var(--fg);
           color: var(--fg);
         }
+        .project-archived-notice a { text-decoration: underline; }
         .project-archived-notice {
           width: fit-content;
           margin-bottom: 20px;
