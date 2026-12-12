@@ -61,10 +61,11 @@ If you think I can help you with business or tech, feel free to reach out via th
   // ========== 项目 ==========
   await prisma.project.createMany({
     data: [
-      aroundMeProjectData,
+      { ...aroundMeProjectData, category: 'personal' },
       {
         name_zh: 'DataMesh',
         name_en: 'DataMesh',
+        category: 'data',
         description_zh: '由数据交换、数据治理、数据资产和数据安全四个平台组成的一体化数据服务体系，AI 智能问数作为旁路能力贯穿全局。',
         description_en: 'An integrated data service system spanning four platforms—exchange, governance, assets, and security—with sidecar AI data Q&A across all four.',
         tags_zh: ['数据共享交换', '数据治理', '数据资产管理', '数据安全管理', 'AI智能问数'],
@@ -118,6 +119,7 @@ Users can find, understand, and request data faster, while administrators get a 
       {
         name_zh: 'FlowCraft',
         name_en: 'FlowCraft',
+        category: 'development',
         description_zh: '面向独立开发者的项目交付工作台，AI 通过 Function Calling 提供基础查询与统计，并结合 HTML 模板生成多种项目文档。',
         description_en: 'A project delivery workspace where AI uses Function Calling for basic queries and statistics, then combines with HTML templates to generate multiple document types.',
         tags_zh: ['项目管理', 'Function Calling', 'HTML模板', 'AI文档生成'],
@@ -172,6 +174,7 @@ Turn live project data into plans, reports, and reviews without repeatedly colle
       {
         name_zh: 'app-portfolio',
         name_en: 'app-portfolio',
+        category: 'development',
         description_zh: '把常用的小工具和轻量服务集中到一个移动端入口，打开即用，无需安装。',
         description_en: 'A single mobile entry for practical tools and lightweight services—open and use, with no installation.',
         tags_zh: ['移动APP', 'H5', '小程序', '应用矩阵'],

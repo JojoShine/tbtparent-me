@@ -23,6 +23,7 @@ export const getCachedProjects = unstable_cache(
         mobile_url: true,
         pc_url: true,
         project_type: true,
+        category: true,
         status: true,
         is_open_source: true,
         recent_focus: true,

@@ -4,6 +4,7 @@ import { isValidUrl } from '@/lib/validate-url'
 import { revalidateTag } from 'next/cache.js'
 import { getCachedProjects } from '@/lib/project-data'
 import { normalizeCapabilities } from '@/lib/project-capabilities'
+import { isProjectCategory } from '@/lib/project-categories'
 
 const PROJECT_FIELDS = [
   'name_zh', 'name_en', 'description_zh', 'description_en',
@@ -11,6 +12,7 @@ const PROJECT_FIELDS = [
   'link', 'github', 'demo_url', 'demo_qr_url', 'console_url', 'mobile_url', 'pc_url', 'project_type', 'status', 'is_open_source', 'sortOrder',
   'content_en', 'content_zh', 'recent_focus', 'video_url',
   'cover_url', 'cover_width', 'cover_height',
+  'category',
 ]
 
 function pickProjectFields(body) {
@@ -31,8 +33,9 @@ const CAPABILITY_INCLUDE = {
   capabilities: { orderBy: { sortOrder: 'asc' } },
 }
 
-function validateProjectUrls(data) {
+function validateProjectFields(data) {
   if (data.status !== undefined && !['planning', 'in_progress', 'completed'].includes(data.status)) return 'Invalid status'
+  if ('category' in data && !isProjectCategory(data.category)) return '无效的作品分类'
   if ('is_open_source' in data && typeof data.is_open_source !== 'boolean') return 'Invalid is_open_source'
   if (data.demo_qr_url && !isValidUrl(data.demo_qr_url) && !data.demo_qr_url.startsWith('/api/archive/files?path=')) {
     return 'Invalid demo_qr_url'
@@ -70,8 +73,8 @@ export const POST = withAuth(async (request) => {
   try {
     const body = await request.json()
     const data = pickProjectFields(body)
-    const urlError = validateProjectUrls(data)
-    if (urlError) return Response.json({ error: urlError }, { status: 400 })
+    const fieldError = validateProjectFields(data)
+    if (fieldError) return Response.json({ error: fieldError }, { status: 400 })
 
     const capabilityResult = normalizeCapabilities(body.capabilities ?? [])
     if (capabilityResult.error) {
@@ -104,8 +107,8 @@ export const PUT = withAuth(async (request) => {
       return Response.json({ error: 'Invalid id' }, { status: 400 })
     }
     const data = pickProjectFields(body)
-    const urlError = validateProjectUrls(data)
-    if (urlError) return Response.json({ error: urlError }, { status: 400 })
+    const fieldError = validateProjectFields(data)
+    if (fieldError) return Response.json({ error: fieldError }, { status: 400 })
 
     const hasCapabilities = Object.prototype.hasOwnProperty.call(body, 'capabilities')
     const capabilityResult = normalizeCapabilities(hasCapabilities ? body.capabilities : undefined)

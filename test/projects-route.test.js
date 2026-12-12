@@ -201,6 +201,30 @@ test('project API preserves cover metadata in the Prisma payload', async () => {
   assert.equal(calls.creates[0].data.cover_height, 1024)
 })
 
+test('POST /api/projects persists the selected category', async () => {
+  const response = await POST(await authenticatedRequest('POST', projectBody({ category: 'data' })))
+
+  assert.equal(response.status, 200)
+  assert.equal((await response.json()).category, 'data')
+})
+
+test('PUT /api/projects can change only the category', async () => {
+  const response = await PUT(await authenticatedRequest('PUT', { id: 21, category: 'security' }))
+
+  assert.equal(response.status, 200)
+  assert.deepEqual(calls.updates, [{ where: { id: 21 }, data: { category: 'security' } }])
+  assert.equal(calls.deletes.length, 0)
+})
+
+test('project writes reject unknown categories without opening a transaction', async () => {
+  const created = await POST(await authenticatedRequest('POST', projectBody({ category: 'unknown' })))
+  const updated = await PUT(await authenticatedRequest('PUT', { id: 21, category: null }))
+
+  assert.equal(created.status, 400)
+  assert.equal(updated.status, 400)
+  assert.equal(calls.transactions, 0)
+})
+
 test('PUT /api/projects preserves capabilities when the field is omitted', async () => {
   const body = projectBody({ id: 1 })
   delete body.capabilities
@@ -208,6 +232,7 @@ test('PUT /api/projects preserves capabilities when the field is omitted', async
 
   assert.equal(response.status, 200)
   assert.equal(calls.transactions, 1)
+  assert.equal(Object.hasOwn(calls.updates[0].data, 'category'), false)
   assert.equal(calls.deletes.length, 0)
   assert.equal(calls.capabilityCreates.length, 0)
 })

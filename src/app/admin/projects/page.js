@@ -1,12 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { apiGet, apiPost, apiPut, apiDelete, apiTranslate, inputStyle, textareaStyle, buttonStyle, secondaryButtonStyle, translateButtonStyle, labelStyle } from '@/lib/admin-utils'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import ProjectCapabilitiesEditor from '@/components/admin/ProjectCapabilitiesEditor'
 import ProjectStatusBadge from '@/components/ui/ProjectStatusBadge'
 import ProjectOpenSourceBadge from '@/components/ui/ProjectOpenSourceBadge'
 import { updateCapability } from '@/lib/project-capability-editor'
+import { getProjectCategory, projectCategories } from '@/lib/project-categories'
 
 const emptyProject = {
   name_zh: '', name_en: '',
@@ -16,7 +17,7 @@ const emptyProject = {
   deadline_zh: '', deadline_en: '',
   link: '', github: '', mobile_url: '', demo_qr_url: '', pc_url: '', video_url: '',
   cover_url: '', cover_width: null, cover_height: null,
-  project_type: 'pc', status: 'planning', is_open_source: false, recent_focus: false, sortOrder: 0,
+  project_type: 'pc', category: 'other', status: 'planning', is_open_source: false, recent_focus: false, sortOrder: 0,
   capabilities: [],
 }
 
@@ -30,6 +31,7 @@ const typeOptions = [
 export default function AdminProjects() {
   const [projects, setProjects] = useState([])
   const [editing, setEditing] = useState(null)
+  const initialProject = useRef(null)
   const [msg, setMsg] = useState('')
   const [translating, setTranslating] = useState({})
   const [uploadingCover, setUploadingCover] = useState(false)
@@ -94,7 +96,8 @@ export default function AdminProjects() {
   const handleSave = async () => {
     try {
       if (editing.id) {
-        await apiPut('/api/projects', editing)
+        const changes = Object.entries(editing).filter(([key, value]) => initialProject.current[key] !== value)
+        if (changes.length > 0) await apiPut('/api/projects', { id: editing.id, ...Object.fromEntries(changes) })
       } else {
         await apiPost('/api/projects', editing)
       }
@@ -182,7 +185,9 @@ export default function AdminProjects() {
   const handleEdit = async (p) => {
     try {
       const full = await apiGet(`/api/projects?id=${p.id}`)
-      setEditing({ ...full, capabilities: full.capabilities || [] })
+      const project = { ...full, capabilities: full.capabilities || [] }
+      initialProject.current = project
+      setEditing(project)
     } catch (e) {
       setMsg('加载详情失败: ' + e.message)
     }
@@ -521,6 +526,13 @@ export default function AdminProjects() {
             <input id="demo-qr-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleQrUpload} disabled={uploadingQr} />
             {editing.demo_qr_url && <button type="button" style={secondaryButtonStyle} onClick={() => handleChange('demo_qr_url', null)}>清除二维码附件</button>}
             {uploadingQr && <span style={{ color: 'var(--muted)', fontSize: '0.8rem' }}>上传中...</span>}
+          </div>
+
+          <div>
+            <label style={labelStyle} htmlFor="project-category">作品分类</label>
+            <select id="project-category" style={inputStyle} value={getProjectCategory(editing)} onChange={event => handleChange('category', event.target.value)}>
+              {projectCategories.map(category => <option key={category.id} value={category.id}>{category.zh}</option>)}
+            </select>
           </div>
 
           <div>
