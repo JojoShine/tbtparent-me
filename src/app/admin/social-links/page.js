@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { apiGet, apiPost, apiPut, apiDelete, inputStyle, buttonStyle, secondaryButtonStyle, labelStyle } from '@/lib/admin-utils'
+import AdminSelect from '@/components/admin/AdminSelect'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 
 const emptyLink = {
@@ -17,21 +18,9 @@ export default function AdminSocialLinks() {
   const [links, setLinks] = useState([])
   const [editing, setEditing] = useState(null)
   const [msg, setMsg] = useState('')
-  const [iconOpen, setIconOpen] = useState(false)
-  const iconRef = useRef(null)
 
   const load = () => apiGet('/api/social-links').then(setLinks).catch(console.error)
   useEffect(() => { load() }, [])
-
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (iconRef.current && !iconRef.current.contains(e.target)) {
-        setIconOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
 
   const handleChange = (field, value) => {
     setEditing(prev => ({ ...prev, [field]: value }))
@@ -124,60 +113,13 @@ export default function AdminSocialLinks() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             <div>
-              <label style={labelStyle}>图标类型</label>
-              <div ref={iconRef} style={{ position: 'relative' }}>
-                <div
-                  onClick={() => setIconOpen(!iconOpen)}
-                  style={{
-                    ...inputStyle,
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer',
-                    userSelect: 'none',
-                  }}
-                >
-                  <span>{iconOptions.find(o => o.value === editing.icon)?.label}</span>
-                  <span style={{
-                    fontSize: '0.6rem',
-                    color: 'var(--muted)',
-                    transition: 'transform 0.15s ease',
-                    transform: iconOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  }}>▼</span>
-                </div>
-                {iconOpen && (
-                  <div style={{
-                    position: 'absolute',
-                    top: '100%',
-                    left: 0,
-                    right: 0,
-                    zIndex: 10,
-                    border: '1px solid var(--border)',
-                    borderTop: 'none',
-                    backgroundColor: 'var(--bg)',
-                  }}>
-                    {iconOptions.map(opt => (
-                      <div
-                        key={opt.value}
-                        onClick={() => { handleChange('icon', opt.value); setIconOpen(false) }}
-                        style={{
-                          padding: '8px 12px',
-                          fontFamily: 'monospace',
-                          fontSize: '0.85rem',
-                          color: editing.icon === opt.value ? 'var(--fg)' : 'var(--muted)',
-                          backgroundColor: editing.icon === opt.value ? 'var(--border)' : 'transparent',
-                          cursor: 'pointer',
-                          transition: 'background-color 0.1s ease',
-                        }}
-                        onMouseEnter={e => { if (editing.icon !== opt.value) e.currentTarget.style.backgroundColor = 'var(--border)' }}
-                        onMouseLeave={e => { if (editing.icon !== opt.value) e.currentTarget.style.backgroundColor = 'transparent' }}
-                      >
-                        {opt.label}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <AdminSelect
+                id="social-link-icon"
+                label="图标类型"
+                options={iconOptions}
+                value={editing.icon}
+                onValueChange={value => handleChange('icon', value)}
+              />
             </div>
             <div>
               <label style={labelStyle}>排序</label>

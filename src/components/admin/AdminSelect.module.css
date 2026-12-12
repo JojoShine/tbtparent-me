@@ -1,0 +1,84 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 39px;
+  line-height: 21px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: -2px;
+}
+
+.trigger:disabled,
+.option[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  flex: none;
+  color: var(--muted);
+}
+
+.trigger[data-popup-open] .icon {
+  transform: rotate(180deg);
+}
+
+.positioner {
+  z-index: 20;
+}
+
+.positioner[data-anchor-hidden] {
+  visibility: hidden;
+}
+
+.popup {
+  width: max-content;
+  min-width: min(var(--anchor-width), var(--available-width));
+  max-width: var(--available-width);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px monospace;
+}
+
+.list {
+  max-height: min(20rem, calc(var(--available-height) - 2px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 39px;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.option[data-highlighted] {
+  outline: 1px solid var(--fg);
+  outline-offset: -1px;
+  background: var(--border);
+}
+
+@media (pointer: coarse) {
+  .option {
+    min-height: 44px;
+  }
+}

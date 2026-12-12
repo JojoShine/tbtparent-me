@@ -3,11 +3,18 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { apiGet, apiPost, apiPut, apiDelete, inputStyle, textareaStyle, buttonStyle, secondaryButtonStyle, labelStyle } from '@/lib/admin-utils'
+import AdminSelect from '@/components/admin/AdminSelect'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 
 const emptyVideo = { title_zh: '', title_en: '', description_zh: '', description_en: '', cover_url: '', video_url: '', sortOrder: 0 }
 const emptyNovel = { title_zh: '', title_en: '', description_zh: '', description_en: '', cover_url: '', external_link: '', status: 'ongoing', sortOrder: 0 }
 const emptyManga = { title_zh: '', title_en: '', description_zh: '', description_en: '', status: 'ongoing', sortOrder: 0 }
+
+const statusOptions = [
+  { value: 'ongoing', label: '连载中' },
+  { value: 'completed', label: '已完结' },
+  { value: 'discontinued', label: '停更' },
+]
 
 export default function AdminArchive() {
   const [activeTab, setActiveTab] = useState('novels')
@@ -15,7 +22,6 @@ export default function AdminArchive() {
   const [editing, setEditing] = useState(null)
   const [msg, setMsg] = useState('')
   const [uploading, setUploading] = useState(false)
-  const [statusOpen, setStatusOpen] = useState(false)
 
   const load = () => {
     if (activeTab === 'videos') {
@@ -246,64 +252,14 @@ export default function AdminArchive() {
 
           {(activeTab === 'novels' || activeTab === 'mangas') && (
             <div>
-              <label style={labelStyle}>状态</label>
-              <div style={{ position: 'relative' }}>
-                <div
-                  onClick={() => setStatusOpen(!statusOpen)}
-                  style={{
-                    ...inputStyle,
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer',
-                    userSelect: 'none',
-                  }}
-                >
-                  <span>{editing.status === 'completed' ? '已完结' : editing.status === 'discontinued' ? '停更' : '连载中'}</span>
-                  <span style={{
-                    fontSize: '0.6rem',
-                    color: 'var(--muted)',
-                    transition: 'transform 0.15s ease',
-                    transform: statusOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  }}>▼</span>
-                </div>
-                {statusOpen && (
-                  <div style={{
-                    position: 'absolute',
-                    top: '100%',
-                    left: 0,
-                    right: 0,
-                    zIndex: 10,
-                    border: '1px solid var(--border)',
-                    borderTop: 'none',
-                    backgroundColor: 'var(--bg)',
-                  }}>
-                    {[
-                      { value: 'ongoing', label: '连载中' },
-                      { value: 'completed', label: '已完结' },
-                      { value: 'discontinued', label: '停更' },
-                    ].map(opt => (
-                      <div
-                        key={opt.value}
-                        onClick={() => { setEditing(prev => ({ ...prev, status: opt.value })); setStatusOpen(false) }}
-                        style={{
-                          padding: '8px 12px',
-                          fontFamily: 'monospace',
-                          fontSize: '0.85rem',
-                          cursor: 'pointer',
-                          backgroundColor: editing.status === opt.value ? 'var(--border)' : 'transparent',
-                          color: editing.status === opt.value ? 'var(--fg)' : 'var(--muted)',
-                          transition: 'background-color 0.1s ease',
-                        }}
-                        onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--border)'}
-                        onMouseLeave={e => { if (editing.status !== opt.value) e.currentTarget.style.backgroundColor = 'transparent' }}
-                      >
-                        {opt.label}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <AdminSelect
+                id="archive-status"
+                label="状态"
+                options={statusOptions}
+                value={editing.status}
+                fallbackValue="ongoing"
+                onValueChange={value => setEditing(prev => ({ ...prev, status: value }))}
+              />
             </div>
           )}
 

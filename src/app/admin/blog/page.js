@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { apiGet, apiPost, apiPut, apiDelete, apiTranslate, getHeaders, inputStyle, textareaStyle, buttonStyle, secondaryButtonStyle, translateButtonStyle, labelStyle } from '@/lib/admin-utils'
+import AdminSelect from '@/components/admin/AdminSelect'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 
 const emptyBlog = {
@@ -14,32 +15,20 @@ const emptyBlog = {
   pinned: false,
 }
 
+const statusOptions = [
+  { value: 'draft', label: '草稿' },
+  { value: 'published', label: '发布' },
+]
+
 export default function AdminBlog() {
   const [blogs, setBlogs] = useState([])
   const [editing, setEditing] = useState(null)
   const [msg, setMsg] = useState('')
   const [uploading, setUploading] = useState(false)
   const [translating, setTranslating] = useState({})
-  const [statusOpen, setStatusOpen] = useState(false)
-  const statusRef = useRef(null)
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize] = useState(20)
   const [searchKeyword, setSearchKeyword] = useState('')
-
-  const statusOptions = [
-    { value: 'draft', label: '草稿' },
-    { value: 'published', label: '发布' },
-  ]
-
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (statusRef.current && !statusRef.current.contains(e.target)) {
-        setStatusOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
 
   const load = () => apiGet('/api/blog').then(data => setBlogs(Array.isArray(data.blogs) ? data.blogs : (Array.isArray(data) ? data : []))).catch(console.error)
   useEffect(() => { load() }, [])
@@ -350,60 +339,13 @@ export default function AdminBlog() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             <div>
-              <label style={labelStyle}>状态</label>
-              <div ref={statusRef} style={{ position: 'relative' }}>
-                <div
-                  onClick={() => setStatusOpen(!statusOpen)}
-                  style={{
-                    ...inputStyle,
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer',
-                    userSelect: 'none',
-                  }}
-                >
-                  <span>{statusOptions.find(o => o.value === editing.status)?.label}</span>
-                  <span style={{
-                    fontSize: '0.6rem',
-                    color: 'var(--muted)',
-                    transition: 'transform 0.15s ease',
-                    transform: statusOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  }}>▼</span>
-                </div>
-                {statusOpen && (
-                  <div style={{
-                    position: 'absolute',
-                    top: '100%',
-                    left: 0,
-                    right: 0,
-                    zIndex: 10,
-                    border: '1px solid var(--border)',
-                    borderTop: 'none',
-                    backgroundColor: 'var(--bg)',
-                  }}>
-                    {statusOptions.map(opt => (
-                      <div
-                        key={opt.value}
-                        onClick={() => { handleChange('status', opt.value); setStatusOpen(false) }}
-                        style={{
-                          padding: '8px 12px',
-                          fontFamily: 'monospace',
-                          fontSize: '0.85rem',
-                          cursor: 'pointer',
-                          backgroundColor: editing.status === opt.value ? 'var(--border)' : 'transparent',
-                          color: editing.status === opt.value ? 'var(--fg)' : 'var(--muted)',
-                          transition: 'background-color 0.1s ease',
-                        }}
-                        onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--border)'}
-                        onMouseLeave={e => { if (editing.status !== opt.value) e.currentTarget.style.backgroundColor = 'transparent' }}
-                      >
-                        {opt.label}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <AdminSelect
+                id="blog-status"
+                label="状态"
+                options={statusOptions}
+                value={editing.status}
+                onValueChange={value => handleChange('status', value)}
+              />
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', paddingTop: '24px' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--fg)' }}>

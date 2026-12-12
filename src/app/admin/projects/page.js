@@ -3,11 +3,13 @@
 import { useState, useEffect, useRef } from 'react'
 import { apiGet, apiPost, apiPut, apiDelete, apiTranslate, inputStyle, textareaStyle, buttonStyle, secondaryButtonStyle, translateButtonStyle, labelStyle } from '@/lib/admin-utils'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
+import AdminSelect from '@/components/admin/AdminSelect'
 import ProjectCapabilitiesEditor from '@/components/admin/ProjectCapabilitiesEditor'
 import ProjectStatusBadge from '@/components/ui/ProjectStatusBadge'
 import ProjectOpenSourceBadge from '@/components/ui/ProjectOpenSourceBadge'
 import { updateCapability } from '@/lib/project-capability-editor'
 import { getProjectCategory, projectCategories } from '@/lib/project-categories'
+import { getProjectStatusLabel } from '@/lib/project-showcase'
 
 const emptyProject = {
   name_zh: '', name_en: '',
@@ -26,6 +28,14 @@ const typeOptions = [
   { value: 'pc', label: 'PC' },
   { value: 'dashboard', label: '大屏' },
   { value: 'integrated', label: '软硬一体' },
+]
+
+const categoryOptions = projectCategories.map(category => ({ value: category.id, label: category.zh }))
+
+const statusOptions = [
+  { value: 'planning', label: '规划中' },
+  { value: 'in_progress', label: '执行中' },
+  { value: 'completed', label: '已完成' },
 ]
 
 export default function AdminProjects() {
@@ -261,26 +271,31 @@ export default function AdminProjects() {
       {!editing && (
         <div>
           <div style={{ display: 'grid', gap: '8px' }}>
-            {paginatedProjects.map(p => (
-            <div key={p.id} style={{
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              padding: '12px 16px', border: '1px solid var(--border)',
-            }}>
-              <div>
-                <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--fg)' }}>{p.name_zh}</span>
-                <span style={{ marginLeft: '8px', fontSize: '0.8rem', color: 'var(--muted)' }}>{p.deadline_zh}</span>
-                <ProjectStatusBadge status={p.status} lang="zh" />
-                <ProjectOpenSourceBadge isOpenSource={p.is_open_source} lang="zh" />
-                {p.recent_focus && (
-                  <span style={{ marginLeft: '8px', fontSize: '0.7rem', padding: '1px 6px', backgroundColor: 'var(--fg)', color: 'var(--bg)', borderRadius: '2px' }}>聚焦</span>
-                )}
-              </div>
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <button style={secondaryButtonStyle} onClick={() => handleEdit(p)}>编辑</button>
-                <button style={secondaryButtonStyle} onClick={() => handleDelete(p.id)}>删除</button>
-              </div>
-            </div>
-            ))}
+            {paginatedProjects.map(p => {
+              const deadline = p.deadline_zh?.trim()
+              return (
+                <div key={p.id} style={{
+                  display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px 12px',
+                  padding: '12px 16px', border: '1px solid var(--border)',
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px 8px', minWidth: 0, overflowWrap: 'anywhere' }}>
+                    <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--fg)' }}>{p.name_zh}</span>
+                    {deadline && deadline !== getProjectStatusLabel(p.status, 'zh') && (
+                      <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{deadline}</span>
+                    )}
+                    <ProjectStatusBadge status={p.status} lang="zh" />
+                    <ProjectOpenSourceBadge isOpenSource={p.is_open_source} lang="zh" />
+                    {p.recent_focus && (
+                      <span style={{ fontSize: '0.7rem', padding: '1px 6px', backgroundColor: 'var(--fg)', color: 'var(--bg)', borderRadius: '2px' }}>聚焦</span>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', minWidth: 0 }}>
+                    <button style={secondaryButtonStyle} onClick={() => handleEdit(p)}>编辑</button>
+                    <button style={secondaryButtonStyle} onClick={() => handleDelete(p.id)}>删除</button>
+                  </div>
+                </div>
+              )
+            })}
           </div>
 
           {/* 分页控件 */}
@@ -529,19 +544,24 @@ export default function AdminProjects() {
           </div>
 
           <div>
-            <label style={labelStyle} htmlFor="project-category">作品分类</label>
-            <select id="project-category" style={inputStyle} value={getProjectCategory(editing)} onChange={event => handleChange('category', event.target.value)}>
-              {projectCategories.map(category => <option key={category.id} value={category.id}>{category.zh}</option>)}
-            </select>
+            <AdminSelect
+              id="project-category"
+              label="作品分类"
+              options={categoryOptions}
+              value={getProjectCategory(editing)}
+              onValueChange={value => handleChange('category', value)}
+            />
           </div>
 
           <div>
-            <label style={labelStyle} htmlFor="project-status">项目状态</label>
-            <select id="project-status" style={inputStyle} value={editing.status || 'planning'} onChange={event => handleChange('status', event.target.value)}>
-              <option value="planning">规划中</option>
-              <option value="in_progress">执行中</option>
-              <option value="completed">已完成</option>
-            </select>
+            <AdminSelect
+              id="project-status"
+              label="项目状态"
+              options={statusOptions}
+              value={editing.status}
+              fallbackValue="planning"
+              onValueChange={value => handleChange('status', value)}
+            />
           </div>
 
           <div>

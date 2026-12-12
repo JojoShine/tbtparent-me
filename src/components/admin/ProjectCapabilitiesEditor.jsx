@@ -1,6 +1,7 @@
 'use client'
 
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
+import AdminSelect from './AdminSelect'
 import {
   inputStyle,
   labelStyle,
@@ -26,6 +27,8 @@ const iconLabels = {
   mobile: '移动端',
   box: '模块',
 }
+
+const iconOptions = CAPABILITY_ICONS.map(icon => ({ value: icon, label: iconLabels[icon] }))
 
 export default function ProjectCapabilitiesEditor({ value = [], onChange, translating, onTranslate }) {
   const update = (index, field, nextValue) => {
@@ -119,10 +122,13 @@ export default function ProjectCapabilitiesEditor({ value = [], onChange, transl
                 </div>
 
                 <div className="capability-editor-icon">
-                  <label style={labelStyle}>图标</label>
-                  <select style={inputStyle} value={capability.icon || 'circle'} onChange={event => update(index, 'icon', event.target.value)}>
-                    {CAPABILITY_ICONS.map(icon => <option key={icon} value={icon}>{iconLabels[icon]}</option>)}
-                  </select>
+                  <AdminSelect
+                    label="图标"
+                    options={iconOptions}
+                    value={capability.icon}
+                    fallbackValue="circle"
+                    onValueChange={value => update(index, 'icon', value)}
+                  />
                 </div>
               </article>
             )
