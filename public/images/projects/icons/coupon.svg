@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>消费券</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ff9676"/><stop offset="50%" stop-color="#ff4957"/><stop offset="100%" stop-color="#c51a46"/></linearGradient>
+    <linearGradient id="ticket" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#fffdf2"/><stop offset="100%" stop-color="#ffe2b8"/></linearGradient>
+    <linearGradient id="lower" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffd457"/><stop offset="100%" stop-color="#ff9128"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <g transform="rotate(12 64 64)">
+    <rect x="21" y="34" width="89" height="64" rx="10" fill="#a71a38" opacity=".48"/>
+    <rect x="21" y="29" width="89" height="64" rx="10" fill="url(#lower)"/>
+  </g>
+  <g transform="rotate(-13 64 64)">
+    <path d="M17 44Q17 34 27 34H101Q111 34 111 44V58A9 9 0 0 0 111 76V90Q111 100 101 100H27Q17 100 17 90V76A9 9 0 0 0 17 58Z" fill="#a61936" opacity=".42"/>
+    <path d="M17 40Q17 30 27 30H101Q111 30 111 40V54A9 9 0 0 0 111 72V86Q111 96 101 96H27Q17 96 17 86V72A9 9 0 0 0 17 54Z" fill="url(#ticket)"/>
+    <path d="M85 33V94" stroke="#f59777" stroke-width="3.5" stroke-dasharray="6 5"/>
+    <path d="M42 78L70 48" stroke="#ed3543" stroke-width="7" stroke-linecap="round"/>
+    <g fill="none" stroke="#ed3543" stroke-width="5.5">
+      <circle cx="44" cy="51" r="6.5"/><circle cx="69" cy="75" r="6.5"/>
+    </g>
+  </g>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Wisper</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#36577b"/><stop offset="50%" stop-color="#1a304f"/><stop offset="100%" stop-color="#111628"/></linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#c2ebff"/><stop offset="100%" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#79faff"/><stop offset="100%" stop-color="#18a8fe"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M17 56Q32 26 64 28Q96 26 111 56" stroke="#5a9ed8" stroke-width="2.5" stroke-dasharray="3 6" fill="none"/>
+  <path d="M15 62Q28 112 48 91Q63 75 80 91Q100 112 113 62" stroke="#3876b4" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M24 49C31 71 35 86 43 86C53 86 56 58 64 58S75 86 85 86Q94 86 104 49" fill="none" stroke="url(#flow)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="64" cy="29" r="16" fill="#35acff" opacity=".22"/>
+  <circle cx="64" cy="29" r="9" fill="url(#glow)"/>
+  <circle cx="62" cy="26" r="3" fill="#edffff"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

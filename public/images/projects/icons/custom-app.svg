@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>custom_app</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#178eed"/><stop offset="50%" stop-color="#1156bd"/><stop offset="100%" stop-color="#10277e"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dfffff"/><stop offset="100%" stop-color="#84f8ff"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#5ceeff"/><stop offset="100%" stop-color="#009ee7"/></linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7fc4ff"/><stop offset="100%" stop-color="#4266fa"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path fill="#102774" opacity=".42" d="M15 44L64 17 113 44V91L64 119 15 91Z"/>
+  <path fill="url(#back)" d="M15 78L64 50 113 78V87L64 115 15 87Z"/>
+  <path fill="#1ec2ff" d="M15 78L64 106V115L15 87Z"/>
+  <path fill="#272f9e" d="M15 61L64 33 113 61V70L64 98 15 70Z"/>
+  <path fill="#67b4ff" d="M15 61L64 33 113 61 64 89Z"/>
+  <path fill="url(#front)" d="M15 42L64 14 97 33V47L82 55 64 45 54 51 64 57 81 47 98 55V69L64 89 15 61Z"/>
+  <path fill="#2371c3" d="M64 70L98 51V69L64 89Z"/>
+  <path fill="url(#top)" d="M15 42L64 14 94 31 77 41 64 34 50 42 64 50 77 43 94 53 64 70Z"/>
+  <path fill="#f98426" d="M85 42L100 34 115 42V56L100 65 85 56Z"/>
+  <path fill="#ffbb36" d="M85 42L100 50V65L85 56Z"/>
+  <path fill="#fff299" d="M85 42L100 33 115 42 100 51Z"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

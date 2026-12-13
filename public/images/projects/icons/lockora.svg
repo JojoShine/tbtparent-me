@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Lockora</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#434651"/><stop offset="50%" stop-color="#252632"/><stop offset="100%" stop-color="#11141e"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a76323"/><stop offset="25%" stop-color="#ffeaa3"/><stop offset="50%" stop-color="#f4bc5c"/><stop offset="75%" stop-color="#fff4bc"/><stop offset="100%" stop-color="#af6d30"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffffda"/><stop offset="100%" stop-color="#df953b"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff1ab"/><stop offset="50%" stop-color="#e9a749"/><stop offset="100%" stop-color="#b06725"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M40 61V45C40 5 88 5 88 45V61" stroke="#181621" stroke-width="16" fill="none"/>
+  <path d="M40 57V43C40 5 88 5 88 43V57" stroke="url(#metal)" stroke-width="13" fill="none"/>
+  <path d="M25 52L64 41 103 52V72Q103 103 64 116Q25 103 25 72Z" fill="#884311"/>
+  <path d="M25 49L64 38 103 49V69Q103 100 64 113Q25 100 25 69Z" fill="url(#metal)"/>
+  <path d="M33 55L64 46 95 55V69Q95 93 64 105Q33 93 33 69Z" fill="url(#face)" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M53 69A11 11 0 1 1 69 79L72 93H56L59 79A11 11 0 0 1 53 69Z" fill="#2c2022"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

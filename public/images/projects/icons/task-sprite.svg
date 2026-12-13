@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Task Sprite</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#483d70"/><stop offset="50%" stop-color="#30254e"/><stop offset="100%" stop-color="#19172c"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#fffcee"/><stop offset="50%" stop-color="#f5ebff"/><stop offset="100%" stop-color="#cdb6fb"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path fill="#161229" d="M22 52H30V38H40V30H50V22H78V30H88V38H98V52H106V105H90V98H79V105H51V98H38V105H22Z"/>
+  <path fill="url(#body)" d="M26 48H34V34H44V26H53V20H75V26H85V34H94V48H102V96H91V89H78V96H51V89H37V96H26Z"/>
+  <path fill="#28213e" d="M43 46H53V64H43ZM72 46H82V64H72Z"/>
+  <path fill="#ff8e9d" d="M33 65H45V71H33ZM80 65H92V71H80Z"/>
+  <path fill="#ffe77c" d="M15 22H20V16H25V22H31V27H25V33H20V27H15ZM95 11H100V18H107V23H100V30H95V23H88V18H95Z"/>
+  <path d="M80 81H110V87H116V107H110V113H80V107H74V87H80Z" fill="#32dfa7" stroke="#28213e" stroke-width="4"/>
+  <path d="M84 96L91 103 105 89" fill="none" stroke="#102d36" stroke-width="6"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>ant-eyes</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#212d20"/><stop offset="50%" stop-color="#0b110e"/><stop offset="100%" stop-color="#050608"/></linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ccff54"/><stop offset="50%" stop-color="#7eee0a"/><stop offset="100%" stop-color="#3da309"/></linearGradient>
+    <linearGradient id="jaw" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#8cd623"/><stop offset="100%" stop-color="#327a0a"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <g stroke="#a3f63c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M51 48L40 25 22 18M77 48L88 25 106 18"/>
+  </g>
+  <circle cx="22" cy="18" r="5" fill="#d4ff68"/><circle cx="106" cy="18" r="5" fill="#d4ff68"/>
+  <path d="M33 78Q28 107 57 111L48 91H80L71 111Q100 107 95 78Z" fill="url(#jaw)"/>
+  <path d="M64 34C84 30 105 46 104 72Q104 84 89 88L74 99H54L39 88Q24 84 24 72C23 46 44 30 64 34Z" fill="url(#shell)"/>
+  <path d="M27 57Q43 44 64 53Q85 44 101 57L98 74Q95 82 82 83L64 80 46 83Q33 82 30 74Z" fill="#0a160d"/>
+  <path d="M43 59L54 66 43 74M71 74H86" fill="none" stroke="#baff42" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 87H70L64 93Z" fill="#27590d"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

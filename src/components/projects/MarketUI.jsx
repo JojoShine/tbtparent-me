@@ -3,27 +3,38 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { AppWindow, ArrowUpRight, BookOpen, Box, ClipboardList, Database, Eye, FileText, GraduationCap, KeyRound, NotebookPen, QrCode, ScanSearch, Shield, ShoppingBag, Smartphone, Sparkles, Star, Terminal, Ticket } from 'lucide-react'
+import { AppWindow, ArrowUpRight, Box, Database, NotebookPen, QrCode, Shield, Smartphone, Star, Terminal } from 'lucide-react'
 import { getProjectQrCode } from '@/lib/project-qr-code'
 
 export const Market = createContext(null)
 
 const icons = {
-  qingwen: 'qingwen/logo.svg', flowcraft: 'flowcraft/logo.svg', owl: 'owl/logo.png',
-  custom_app: 'custom-app/logo.svg',
-  library: [BookOpen, '#257764'], quiz: [ClipboardList, '#3274cc'], 'green-points': [ShoppingBag, '#348245'],
-  coupon: [Ticket, '#bb4639'], enrollment: [GraduationCap, '#5955ba'], 'policy-match': [ScanSearch, '#206c98'],
-  datamesh: [Database, '#466ae5'], ocula: [Eye, '#13868a'], 'ant-eyes': [Terminal, '#274531'],
-  lockora: [KeyRound, '#a26638'], inkflow: [NotebookPen, '#455c72'], wisp: [FileText, '#6b70ce'],
-  wisper: [Box, '#937143'], 'task sprite': [Sparkles, '#b45180'], custom_wechat_app: [Smartphone, '#259252'],
+  library: 'icons/library.svg',
+  quiz: 'icons/quiz.svg',
+  qingwen: 'icons/qingwen.svg',
+  'green-points': 'icons/green-points.svg',
+  datamesh: 'icons/datamesh.svg',
+  enrollment: 'icons/enrollment.svg',
+  ocula: 'icons/ocula.svg',
+  'ant-eyes': 'icons/ant-eyes.svg',
+  wisp: 'icons/wisp.svg',
+  wisper: 'icons/wisper.svg',
+  'task sprite': 'icons/task-sprite.svg',
+  inkflow: 'icons/inkflow.svg',
+  custom_app: 'icons/custom-app.svg',
+  coupon: 'icons/coupon.svg',
+  'policy-match': 'icons/policy-match.svg',
+  custom_wechat_app: 'icons/custom-wechat-app.svg',
+  owl: 'icons/owl.svg',
+  lockora: 'icons/lockora.svg',
+  flowcraft: 'flowcraft/logo.svg',
 }
 
 export function AppIcon({ app }) {
   const icon = icons[app.slug]
   if (typeof icon === 'string') return <Image unoptimized src={'/images/projects/' + icon} alt="" width={80} height={80} className="am-icon" />
-  const [Glyph, background] = icon || [AppWindow, '#48647e']
-  return <span className="am-icon" style={{ backgroundColor: background, color: 'white' }}>
-    <Glyph size="62%" strokeWidth={2.1} />
+  return <span className="am-icon" style={{ backgroundColor: '#48647e', color: 'white' }}>
+    <AppWindow size="62%" />
   </span>
 }
 

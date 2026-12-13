@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>图书馆服务</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#40d9ed"/><stop offset="50%" stop-color="#1289da"/><stop offset="100%" stop-color="#1546ac"/></linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#85efff"/><stop offset="100%" stop-color="#52bbf6"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#f4fdff"/><stop offset="100%" stop-color="#c0dcfb"/></linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d6e6f9"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fffcf4"/></linearGradient>
+    <linearGradient id="tab" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffce4d"/><stop offset="100%" stop-color="#ff7a28"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path fill="#0b3688" opacity=".48" d="M13 49Q36 45 64 59Q92 45 115 49V93Q115 98 110 98Q84 97 70 106H58Q42 97 17 98Q13 98 13 93Z"/>
+  <path fill="url(#cover)" d="M13 44Q39 42 64 57Q89 42 115 44V89Q115 94 110 94Q83 93 70 102H58Q45 93 18 94Q13 94 13 89Z"/>
+  <path fill="#4787d8" d="M18 41Q40 38 64 54Q88 38 110 41V89Q85 87 64 101Q43 87 18 89Z"/>
+  <path fill="#e3fbff" d="M18 36Q39 36 64 52Q89 36 110 36V86Q83 85 64 99Q45 85 18 86Z"/>
+  <path fill="url(#left)" d="M64 98Q48 82 24 80V27Q48 29 64 45Z"/>
+  <path fill="url(#right)" d="M64 98Q80 82 104 80V27Q80 29 64 45Z"/>
+  <path fill="url(#tab)" d="M80 34Q86 31 93 29V62L86 58 80 66Z"/>
+  <path fill="#bd530b" opacity=".25" d="M93 29V62L96 64V29Z"/>
+  <g fill="#fff7bd" transform="translate(59 24) scale(.88)"><path d="M0-12Q1-1 11 0Q1 1 0 12Q-1 1-11 0Q-1-1 0-12Z"/></g>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

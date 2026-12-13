@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>政策智能匹配</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#53d8ed"/><stop offset="50%" stop-color="#009bb7"/><stop offset="100%" stop-color="#005894"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#caf3fc"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ceffff"/><stop offset="100%" stop-color="#6cefdc"/></linearGradient>
+    <linearGradient id="grip" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffda65"/><stop offset="100%" stop-color="#f4861b"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <rect width="64" height="82" rx="9" x="22" y="24" transform="rotate(-10 54 65)" fill="#8af2fd" opacity=".8"/>
+  <rect width="66" height="84" rx="9" x="26" y="21" fill="#06599a" opacity=".4"/>
+  <rect width="66" height="84" rx="9" x="26" y="17" fill="url(#paper)"/>
+  <path d="M41 34H75M41 48H59M41 62H48" fill="none" stroke="#37a4cd" stroke-width="6" stroke-linecap="round"/>
+  <path d="M93 88L108 105" stroke="#003e69" stroke-width="16" stroke-linecap="round"/>
+  <path d="M94 87L109 103" stroke="url(#grip)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="77" cy="72" r="26" stroke="#114375" stroke-width="7" fill="url(#glass)"/>
+  <path d="M65 72L74 80 90 63" stroke="#006c72" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

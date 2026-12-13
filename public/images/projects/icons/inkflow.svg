@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>InkFlow</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#813a68"/><stop offset="50%" stop-color="#4a214d"/><stop offset="100%" stop-color="#24152b"/></linearGradient>
+    <linearGradient id="nib" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffade"/><stop offset="50%" stop-color="#ffda95"/><stop offset="100%" stop-color="#f69d5f"/></linearGradient>
+    <linearGradient id="feather" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ff8f80"/><stop offset="100%" stop-color="#ff515a"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M16 102Q49 84 76 96C88 100 96 98 109 89Q100 111 72 103Q44 94 16 102" fill="#ff957b"/>
+  <path d="M25 92L36 54Q54 47 62 31L94 63Q77 72 70 87L32 97 51 74A9 9 0 1 0 47 70Z" fill="url(#nib)"/>
+  <path d="M64 28L77 15Q81 11 86 16L110 40Q115 45 111 49L98 62Z" fill="url(#feather)"/>
+  <path d="M62 31L94 63 99 58 67 26Z" fill="#fff2be"/>
+  <g transform="translate(33 30) scale(.92)" fill="#ffecd3"><path d="M0-12Q1-1 11 0Q1 1 0 12Q-1 1-11 0Q-1-1 0-12Z"/></g>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

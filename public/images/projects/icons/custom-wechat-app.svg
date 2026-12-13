@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>custom_wechat_app</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#56dd98"/><stop offset="50%" stop-color="#00ae70"/><stop offset="100%" stop-color="#007754"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e1ffef"/></linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#bcffcb"/><stop offset="100%" stop-color="#56edb2"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M34 74C34 52 53 40 76 40C100 40 115 54 115 75Q115 90 102 99L104 111L86 105Q34 112 34 74Z" fill="#006d43" opacity=".4"/>
+  <path d="M34 70C34 48 53 36 76 36C100 36 115 50 115 71Q115 86 102 95L104 107L86 101Q34 108 34 70Z" fill="url(#back)"/>
+  <path d="M13 57C13 35 32 19 57 19S101 35 101 57Q101 96 50 96L26 108 29 88Q13 76 13 57Z" fill="#008b5c" opacity=".2"/>
+  <path d="M12 55C12 33 31 17 56 17S100 33 100 55Q100 94 49 94L25 106 28 86Q12 74 12 55Z" fill="url(#front)"/>
+  <path d="M43 45C24 50 32 76 47 76Q57 76 57 64V48Q57 36 67 36C82 36 88 60 71 66" stroke="#06aa6c" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

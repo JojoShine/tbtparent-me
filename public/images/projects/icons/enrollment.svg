@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>招生报名</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#c89aff"/><stop offset="50%" stop-color="#855ae7"/><stop offset="100%" stop-color="#5130ba"/></linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#3c397d"/><stop offset="100%" stop-color="#171346"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e3deff"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#fff4ad"/><stop offset="100%" stop-color="#ff9e29"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path fill="#351a7d" opacity=".3" d="M11 59L64 31 117 59 64 98Z"/>
+  <path fill="url(#cloth)" d="M31 54H97V88Q64 111 31 88Z"/>
+  <path d="M32 80Q64 100 96 80V90Q64 111 32 90Z" fill="#ffda77"/>
+  <path d="M13 52L64 28 115 52V58L64 84 13 58Z" fill="#bcb0f5"/>
+  <path d="M13 52L64 26 115 52 64 77Z" fill="url(#cap)"/>
+  <path d="M64 52L99 64V84" stroke="#e29223" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="64" cy="51" rx="8" ry="5" fill="#7751cb"/>
+  <path fill="url(#gold)" d="M99 79Q107 83 107 102Q99 106 91 102Q92 84 99 79"/>
+  <circle cx="99" cy="80" r="6" fill="#ffe08c"/>
+  <g transform="translate(27 27) scale(.8)" fill="#fff8d7"><path d="M0-12Q1-1 11 0Q1 1 0 12Q-1 1-11 0Q-1-1 0-12Z"/></g>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

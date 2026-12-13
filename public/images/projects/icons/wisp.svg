@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Wisp</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#fffbec"/><stop offset="50%" stop-color="#f1e9d9"/><stop offset="100%" stop-color="#cfbfa2"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f9f6ef"/></linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#42739d"/><stop offset="100%" stop-color="#283d5a"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M29 32Q29 23 38 23H82L103 44V104Q103 113 94 113H38Q29 113 29 104Z" fill="#966130" opacity=".23"/>
+  <path d="M26 27Q26 18 35 18H81L101 38V100Q101 109 92 109H35Q26 109 26 100Z" fill="url(#paper)"/>
+  <path d="M81 18V32Q81 39 88 39H101Z" fill="#d0dce4"/>
+  <path d="M39 49L48 83Q51 91 55 82L64 60 72 82Q76 91 79 83L89 48" fill="none" stroke="url(#ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M65 41V18H76V41L70.5 37Z" fill="#ec9235"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

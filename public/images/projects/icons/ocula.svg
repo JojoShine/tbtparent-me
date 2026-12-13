@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Ocula</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#153f56"/><stop offset="50%" stop-color="#0a1f33"/><stop offset="100%" stop-color="#070c1a"/></linearGradient>
+    <linearGradient id="halo" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#8cfcff"/><stop offset="50%" stop-color="#00dafa"/><stop offset="100%" stop-color="#007fcb"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#1b5680"/><stop offset="100%" stop-color="#122845"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M13 64Q64-2 115 64Q64 130 13 64" fill="#082438" stroke="#dbfaff" stroke-width="6"/>
+  <path d="M12 64H116" stroke="#39ebfa" stroke-width="4"/>
+  <circle cx="64" cy="64" r="32" fill="#0b1e37"/>
+  <path fill="url(#halo)" d="M53 35H75L93 53V75L75 93H53L35 75V53Z"/>
+  <path fill="url(#glass)" d="M56 43H72L85 56V72L72 85H56L43 72V56Z"/>
+  <circle cx="64" cy="64" r="12" fill="#63f8ff"/>
+  <circle cx="70" cy="58" r="5" fill="white"/>
+  <g fill="#71faff" stroke="#0a2738" stroke-width="2">
+    <circle cx="13" cy="64" r="7"/><circle cx="115" cy="64" r="7"/>
+  </g>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

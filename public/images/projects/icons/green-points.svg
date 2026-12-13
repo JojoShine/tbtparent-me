@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>积分商城</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#9fe97f"/><stop offset="50%" stop-color="#30c488"/><stop offset="100%" stop-color="#008a6d"/></linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#fffff3"/><stop offset="100%" stop-color="#d4ffdf"/></linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#2bb78e"/><stop offset="100%" stop-color="#027965"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#fffbc5"/><stop offset="50%" stop-color="#ffd54a"/><stop offset="100%" stop-color="#ff9121"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#00bc88"/><stop offset="100%" stop-color="#017857"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M42 53V40C42 15 80 15 80 40V53" stroke="#056d52" stroke-width="8" fill="none"/>
+  <path d="M25 47Q26 41 33 41H87Q93 41 94 47L100 99Q100 107 90 107H27Q17 107 18 97Z" fill="#096448" opacity=".32"/>
+  <path d="M25 44Q26 38 33 38H87Q93 38 94 44L100 94Q100 102 90 102H27Q17 102 18 93Z" fill="url(#bag)"/>
+  <path d="M42 49V38C42 13 80 13 80 38V49" stroke="#fcfff0" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M40 81Q28 56 67 52Q68 82 44 83L57 63Z" fill="url(#leaf)"/>
+  <g transform="translate(89 83)">
+    <circle cy="4" r="25" fill="#b2610d"/>
+    <circle r="25" fill="url(#gold)" stroke="#fff0a1" stroke-width="2"/>
+    <circle r="19" fill="#f9ad19" stroke="#e1900e" stroke-width="2"/>
+    <path d="M0-15L5-6 15-5 8 3 9 13 0 9-10 13-8 3-15-5-5-6Z" fill="#fff5b7"/>
+  </g>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

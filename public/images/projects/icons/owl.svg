@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Owl</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffdf8b"/><stop offset="50%" stop-color="#ffaf36"/><stop offset="100%" stop-color="#f48025"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#393549"/><stop offset="100%" stop-color="#19182a"/></linearGradient>
+    <linearGradient id="mask" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#77607a"/><stop offset="100%" stop-color="#2f253d"/></linearGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#fffbed"/><stop offset="100%" stop-color="#ffdf9d"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M18 20L43 31Q64 23 85 31L110 20 106 60Q112 104 64 114Q16 104 22 60Z" fill="#b74816" opacity=".32"/>
+  <path d="M17 16L44 28Q64 21 84 28L111 16 106 56Q112 100 64 110Q16 100 22 56Z" fill="url(#body)"/>
+  <path d="M24 28Q54 37 64 53Q74 37 104 28L100 60 64 93 28 60Z" fill="url(#mask)"/>
+  <path d="M54 76L64 70 74 76 64 89Z" fill="#ffac26"/>
+  <g fill="url(#eye)">
+    <circle cx="44" cy="59" r="19"/><circle cx="84" cy="59" r="19"/>
+  </g>
+  <g fill="#19182a">
+    <circle cx="46" cy="59" r="11.5"/><circle cx="82" cy="59" r="11.5"/>
+  </g>
+  <g fill="white">
+    <circle cx="50" cy="55" r="4"/><circle cx="86" cy="55" r="4"/>
+  </g>
+  <path d="M48 91L54 95M74 95L80 91" stroke="#71617d" stroke-width="4" stroke-linecap="round"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

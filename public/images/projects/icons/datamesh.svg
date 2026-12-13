@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>DataMesh</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#5756df"/><stop offset="50%" stop-color="#3239af"/><stop offset="100%" stop-color="#1d146c"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M64 12L112 39V94L64 121 16 94V39Z" fill="#1b135f" opacity=".38"/>
+  <g transform="translate(64 26)">
+    <path d="M-20 0L0-11 20 0V23L0 34-20 23Z" fill="#c4d3ff"/>
+    <path d="M0 11L20 0V23L0 34Z" fill="#809eff"/>
+    <path d="M-20 0L0-11 20 0 0 11Z" fill="#ffffff"/>
+  </g>
+  <g transform="translate(39 53)">
+    <path d="M-20 0L0-11 20 0V23L0 34-20 23Z" fill="#32cbfa"/>
+    <path d="M0 11L20 0V23L0 34Z" fill="#2696ef"/>
+    <path d="M-20 0L0-11 20 0 0 11Z" fill="#98f8ff"/>
+  </g>
+  <g transform="translate(89 53)">
+    <path d="M-20 0L0-11 20 0V23L0 34-20 23Z" fill="#df95fc"/>
+    <path d="M0 11L20 0V23L0 34Z" fill="#a459ee"/>
+    <path d="M-20 0L0-11 20 0 0 11Z" fill="#ffdeff"/>
+  </g>
+  <g transform="translate(64 79)">
+    <path d="M-20 0L0-11 20 0V23L0 34-20 23Z" fill="#8ca2ff"/>
+    <path d="M0 11L20 0V23L0 34Z" fill="#576aec"/>
+    <path d="M-20 0L0-11 20 0 0 11Z" fill="#f3f8ff"/>
+  </g>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

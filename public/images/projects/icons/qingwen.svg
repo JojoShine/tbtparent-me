@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>轻问</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#effff7"/><stop offset="50%" stop-color="#d5fae8"/><stop offset="100%" stop-color="#94ebcd"/></linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7decd0"/><stop offset="100%" stop-color="#23c89e"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10c99a"/><stop offset="100%" stop-color="#007562"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#007767"/><stop offset="100%" stop-color="#034a48"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M16 63L108 25 82 107 51 84 37 75Z" fill="#087f63" opacity=".13"/>
+  <path d="M16 58Q12 56 19 53L106 21 48 71Z" fill="url(#wing)"/>
+  <path d="M48 71L106 21 56 101Q51 106 51 99Z" fill="url(#shade)"/>
+  <path d="M53 102L59 75 75 85Z" fill="#0a9983"/>
+  <path d="M58 74L106 21Q112 19 110 26L84 97Q83 102 79 99Z" fill="url(#front)"/>
+  <path d="M48 71L106 21 59 74 53 102Z" fill="#f4fffd"/>
+  <path d="M16 86L29 74M23 101L40 84" stroke="#04a984" stroke-width="6" stroke-linecap="round"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

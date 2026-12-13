@@ -21,11 +21,11 @@ export default function Navbar() {
   
   const navItems = [
     { key: 'nav.home', path: '/' },
-    { key: 'nav.blog', path: '/blog' },
     { key: 'nav.projects', path: '/projects' },
     { key: 'nav.tools', path: '/tools' },
     { key: 'nav.game', path: '/game' },
     { key: 'nav.hobbies', path: getLibraryPath() },
+    { key: 'nav.blog', path: '/blog' },
   ]
 
   const isActive = path => pathname === path || ((path === '/projects' || path === '/blog') && pathname.startsWith(path + '/'))

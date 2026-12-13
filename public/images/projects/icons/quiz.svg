@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>通用答题</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffcb55"/><stop offset="50%" stop-color="#ff8334"/><stop offset="100%" stop-color="#f04b31"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fff3d9"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#3caaff"/><stop offset="100%" stop-color="#2353d7"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#fff684"/><stop offset="100%" stop-color="#ffa221"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <g transform="rotate(-9 63 65)">
+    <path fill="#b6321b" opacity=".33" d="M63 25a45 40 0 1 1-9 79L29 112 32 93A45 40 0 0 1 63 25"/>
+    <path fill="#ffc485" d="M63 20a45 40 0 1 1-9 79L29 107 32 88A45 40 0 0 1 63 20"/>
+    <path fill="url(#face)" d="M63 17a45 39 0 1 1-9 77L29 104 33 85A45 39 0 0 1 63 17"/>
+    <path fill="url(#blue)" d="M43 45C45 25 82 23 83 44C84 58 69 59 68 67H55C55 54 70 54 69 45C68 38 57 39 56 47Z"/>
+    <circle cx="61.5" cy="78" r="7" fill="#2556d8"/>
+  </g>
+  <g transform="translate(92 86) rotate(10)">
+    <circle cy="4" r="23" fill="#c14c19" opacity=".44"/>
+    <circle r="22" fill="url(#gold)" stroke="#fff5a8" stroke-width="2"/>
+    <path d="M-10 0L-3 7 10-8" stroke="#b74c14" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>
