@@ -5,7 +5,7 @@ import test from 'node:test'
 test('project covers and detail images use the shared accessible image preview', async () => {
   const [lightbox, projects, detail] = await Promise.all([
     readFile(new URL('../src/components/ui/ImageLightbox.jsx', import.meta.url), 'utf8'),
-    readFile(new URL('../src/components/projects/ProjectsClient.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/projects/AppIntro.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/app/(site)/projects/[id]/page.js', import.meta.url), 'utf8'),
   ])
 
@@ -19,8 +19,7 @@ test('project covers and detail images use the shared accessible image preview',
   assert.match(projects, /<ImageLightbox/)
   assert.match(projects, /setPreviewImage/)
   assert.match(projects, /style=\{\{ cursor: IMAGE_ZOOM_CURSOR \}\}/)
-  assert.match(projects, /river-project-cover img[^}]*cursor: zoom-in/)
-  assert.match(detail, /<ImageLightbox/)
-  assert.match(detail, /setPreviewImage/)
-  assert.match(detail, /project-content-image-button img[^}]*cursor: zoom-in/)
+  assert.match(projects, /className="am-cover"/)
+  assert.match(detail, /<AppIntro/)
+  assert.doesNotMatch(detail, /project-section-nav|ReactMarkdown/)
 })

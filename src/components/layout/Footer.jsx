@@ -1,22 +1,30 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { Suspense, useState, useEffect } from 'react'
 import { useLang } from '@/hooks/useLang'
-import { recordVisit } from '@/lib/visit-stats-client'
+import { recordVisit, trackDuration } from '@/lib/visit-stats-client'
+
+function VisitTracker({ setStats }) {
+  const pathname = usePathname()
+  const app = useSearchParams().get('open')
+  const page = app ? pathname + '?open=' + app : pathname
+
+  useEffect(() => {
+    let active = true
+    const registration = recordVisit(page)
+    const stop = trackDuration(registration)
+    registration.then(data => {
+      if (active) setStats(data)
+    }).catch(() => {})
+    return () => { active = false; stop() }
+  }, [page, setStats])
+  return null
+}
 
 export default function Footer() {
   const { lang } = useLang()
   const [stats, setStats] = useState(null)
-
-  useEffect(() => {
-    let active = true
-    recordVisit()
-      .then(data => {
-        if (active) setStats(data)
-      })
-      .catch(() => {})
-    return () => { active = false }
-  }, [])
 
   return (
     <footer className="font-mono text-xs text-center" style={{
@@ -24,6 +32,7 @@ export default function Footer() {
       padding: '20px 16px 24px',
       borderTop: '1px solid var(--border)',
     }}>
+      <Suspense fallback={null}><VisitTracker setStats={setStats} /></Suspense>
       <div style={{ marginBottom: '6px' }}>
         {stats && (
           <span>

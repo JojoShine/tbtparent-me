@@ -6,6 +6,7 @@ services:
     init: true
     environment:
       NODE_ENV: production
+      VISIT_TRACKING: "true"
       HOSTNAME: 0.0.0.0
       PORT: "8080"
       BASE_PATH: ${BASE_PATH:-}

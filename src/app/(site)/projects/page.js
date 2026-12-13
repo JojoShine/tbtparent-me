@@ -1,10 +1,5 @@
-import ProjectsClient from '@/components/projects/ProjectsClient'
-import { connection } from 'next/server'
-import { getCachedProjects } from '@/lib/project-data'
+import MarketCatalog from '@/components/projects/MarketCatalog'
 
-export default async function ProjectsPage() {
-  await connection()
-  const projects = await getCachedProjects()
-
-  return <ProjectsClient projects={projects} />
+export default function ProjectsPage() {
+  return <MarketCatalog />
 }

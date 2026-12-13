@@ -5,7 +5,7 @@ export const translations = {
     nav: {
       home: '首页',
       blog: '博客',
-      projects: '作品',
+      projects: '应用',
       tools: '工具',
       game: '游戏',
       hobbies: '书影',
@@ -14,7 +14,7 @@ export const translations = {
     },
     home: {
       projects: '近期聚焦',
-      viewAllProjects: '查看全部项目 →',
+      viewAllProjects: '查看全部应用 →',
       contact: '联络渠道',
     },
     about: {
@@ -29,7 +29,7 @@ export const translations = {
     nav: {
       home: 'Home',
       blog: 'Blog',
-      projects: 'Works',
+      projects: 'Apps',
       tools: 'Tools',
       game: 'Games',
       hobbies: 'Library',
@@ -38,7 +38,7 @@ export const translations = {
     },
     home: {
       projects: 'Recent Focus',
-      viewAllProjects: 'View all projects →',
+      viewAllProjects: 'View all apps →',
       contact: 'Contact',
     },
     about: {

@@ -1,0 +1,48 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { marketApps, selectApps } from '../src/lib/app-market.js'
+
+const mobile = { id: 2, name_en: 'app-portfolio', project_type: 'mobile', mobile_url: 'https://tbtparent.me/app-portfolio/' }
+const survey = { id: 15, name_en: 'Qingwen', name_zh: '轻问', pc_url: 'https://tbtparent.me/surveys' }
+
+test('H5, QR-only and desktop products keep their distinct destinations', () => {
+  const apps = marketApps([mobile, { id: 14, demo_qr_url: '/code.png', pc_url: 'https://example.com/docs' }, survey], 'zh')
+  assert.equal(apps.find(a => a.id === 2).mode, 'phone')
+  assert.equal(apps.find(a => a.id === 14).mode, 'external')
+  assert.equal(apps.find(a => a.id === 14).mobileQrUrl, '/code.png')
+  assert.equal(apps.find(a => a.id === 15).mode, 'web')
+  assert.equal(apps.find(a => a.tool === 'image-compressor').mode, 'tool')
+})
+
+test('untrusted destinations cannot enter the workbench and archived apps stay hidden', () => {
+  const apps = marketApps([{...mobile, mobile_url:'https://tbtparent.me.example.org/app'}, {...survey, deadline_zh:'已下架'}, {id: 9, pc_url:'javascript:void(0)'}], 'en')
+  assert.equal(apps.find(a => a.id === 2).mode, 'external')
+  assert.ok(!apps.some(a => a.id === 15))
+  assert.equal(apps.find(a => a.id === 9).url, '')
+})
+
+test('the market filters localized items and respects recency and project order', () => {
+  const apps = marketApps([{id: 21, name_en:'Ocula', category:'security'}, {id: 22, name_en:'ant-eyes', category:'security'}, survey], 'zh')
+  assert.deepEqual(selectApps(apps,'security').map(a=>a.id), [21,22])
+  assert.deepEqual(selectApps(apps,'recent','',['22','21','999']).map(a=>a.id), [22,21])
+  assert.equal(selectApps(apps,'all','轻问')[0].id, 15)
+  assert.equal(selectApps(apps,'all','图片压缩')[0].tool, 'image-compressor')
+})
+
+test('a QR attachment takes precedence without replacing the interactive H5 destination', () => {
+  const [app] = marketApps([{ ...mobile, demo_qr_url: '/saved.png', pc_url: 'https://example.com/desktop' }], 'zh')
+  assert.equal(app.mode, 'phone')
+  assert.equal(app.url, mobile.mobile_url)
+  assert.equal(app.pcUrl, 'https://example.com/desktop')
+  assert.equal(app.mobileQrUrl, '/saved.png')
+})
+
+test('installers and QR-only entries do not get an empty phone frame', () => {
+  const [apk, qrOnly] = marketApps([
+    { ...mobile, mobile_url: 'https://tbtparent.me/download/app.apk?v=1' },
+    { id: 30, name_en: 'Mini program', demo_qr_url: '/mini.png' },
+  ], 'zh')
+  assert.equal(apk.mode, 'external')
+  assert.equal(qrOnly.url, '')
+  assert.equal(qrOnly.mobileQrUrl, '/mini.png')
+})

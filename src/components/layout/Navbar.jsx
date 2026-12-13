@@ -28,6 +28,8 @@ export default function Navbar() {
     { key: 'nav.hobbies', path: getLibraryPath() },
   ]
 
+  const isActive = path => pathname === path || (path === '/projects' && pathname.startsWith('/projects/'))
+
   // 点击导航链接后关闭菜单
   const handleNavClick = () => setMenuOpen(false)
 
@@ -46,7 +48,7 @@ export default function Navbar() {
               href={item.path}
               className="relative transition-colors hover:opacity-70 font-mono flex items-center"
               style={{
-                color: pathname === item.path ? 'var(--fg)' : 'var(--muted)',
+                color: isActive(item.path) ? 'var(--fg)' : 'var(--muted)',
                 fontSize: '0.9rem',
                 height: '32px',
                 lineHeight: '1',
@@ -54,7 +56,7 @@ export default function Navbar() {
             >
               <span className="relative" style={{ lineHeight: '1.4' }}>
                 {t(item.key)}
-                {pathname === item.path && (
+                {isActive(item.path) && (
                   <span className="absolute left-0 right-0 h-0.5" style={{ backgroundColor: 'var(--fg)', bottom: '-4px' }} />
                 )}
               </span>
@@ -124,9 +126,9 @@ export default function Navbar() {
                 onClick={handleNavClick}
                 className="py-3 border-b transition-colors"
                 style={{
-                  color: pathname === item.path ? 'var(--fg)' : 'var(--muted)',
+                  color: isActive(item.path) ? 'var(--fg)' : 'var(--muted)',
                   borderColor: 'var(--border)',
-                  fontWeight: pathname === item.path ? 700 : 400,
+                  fontWeight: isActive(item.path) ? 700 : 400,
                 }}
               >
                 {t(item.key)}
@@ -262,7 +264,7 @@ function SearchModal({ onClose }) {
               composingRef.current = false
               setSearch(e.target.value)
             }}
-            placeholder={PUBLIC_BLOG_ENABLED ? '搜索博客、作品、工具、游戏...' : '搜索作品、工具、游戏...'}
+            placeholder={PUBLIC_BLOG_ENABLED ? '搜索博客、应用、工具、游戏...' : '搜索应用、工具、游戏...'}
             className="flex-1 min-w-0 bg-transparent outline-none font-mono text-base placeholder:text-[color:var(--muted)]"
             style={{ color: 'var(--fg)' }}
             autoFocus
@@ -282,7 +284,7 @@ function SearchModal({ onClose }) {
         {!q ? (
           <div className="text-center text-[color:var(--muted)] p-6">
             <p className="font-mono text-sm">输入关键词开始搜索</p>
-            <p className="font-mono text-xs mt-2">{PUBLIC_BLOG_ENABLED ? '支持博客、项目、工具、游戏检索' : '支持作品、工具、游戏检索'}</p>
+            <p className="font-mono text-xs mt-2">{PUBLIC_BLOG_ENABLED ? '支持博客、项目、工具、游戏检索' : '支持应用、工具、游戏检索'}</p>
           </div>
         ) : !cache ? (
           <div className="text-center text-[color:var(--muted)] p-6">
@@ -315,7 +317,7 @@ function SearchModal({ onClose }) {
                 )}
                 {results.projects.length > 0 && (
                   <div>
-                    <h3 className="font-mono text-xs mb-2 text-[color:var(--muted)]">作品</h3>
+                    <h3 className="font-mono text-xs mb-2 text-[color:var(--muted)]">应用</h3>
                     <div className="space-y-2">
                       {results.projects.map(project => (
                         <Link key={project.id} href={`/projects/${project.id}`} onClick={onClose}

@@ -1,4 +1,6 @@
 import crypto from 'crypto'
+import { trackingEnabled } from '@/lib/visit-origin'
+import { pageInfo, trafficKind, visitDate } from '@/lib/traffic'
 import { prisma } from '@/lib/prisma'
 
 const COOKIE_NAME = 'visitor_session'
@@ -41,10 +43,6 @@ function json(data, init = {}) {
   })
 }
 
-function visitDate() {
-  return new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().split('T')[0]
-}
-
 // GET - 获取今日访客数和总数
 export async function GET() {
   try {
@@ -64,58 +62,54 @@ export async function GET() {
   }
 }
 
-// POST - 记录访问，访客身份由服务端签名 Cookie 管理
 export async function POST(request) {
+  if (!trackingEnabled(request.headers)) return GET()
   try {
-    const today = visitDate()
+    const date = visitDate()
     const visitor = readVisitorToken(request)
-
-    if (visitor?.date === today) {
-      const [todayVisit, totalResult] = await Promise.all([
-        prisma.siteVisit.findUnique({ where: { date: today } }),
-        prisma.siteVisit.aggregate({ _sum: { count: true } }),
-      ])
-      return json({
-        todayCount: todayVisit?.count || 0,
-        todayPosition: visitor.position,
-        total: totalResult._sum.count || 0,
-        isNewVisitor: false,
-      })
-    }
-
-    const result = await prisma.$transaction(async (tx) => {
-      const current = await tx.siteVisit.findUnique({ where: { date: today } })
-      if ((current?.count || 0) >= MAX_DAILY_VISITS) {
-        return null
+    const returning = visitor?.date === date
+    const kind = await trafficKind(request.headers, returning)
+    const isNewVisitor = kind === 'visitor' && !returning
+    const result = await prisma.$transaction(async tx => {
+      const current = await tx.siteVisit.findUnique({ where: { date } })
+      let count = current?.count || 0
+      if (isNewVisitor) {
+        if (count >= MAX_DAILY_VISITS) return null
+        const updated = await tx.siteVisit.upsert({
+          where: { date }, update: { count: { increment: 1 } }, create: { date, count: 1 },
+        })
+        count = updated.count
       }
-      const updatedVisit = await tx.siteVisit.upsert({
-        where: { date: today },
-        update: { count: { increment: 1 } },
-        create: { date: today, count: 1 },
-      })
-      const totalResult = await tx.siteVisit.aggregate({ _sum: { count: true } })
+      const view = await tx.pageView.create({ data: { date, kind, ...pageInfo(request.headers) } })
+      const total = await tx.siteVisit.aggregate({ _sum: { count: true } })
       return {
-        todayCount: updatedVisit.count,
-        todayPosition: updatedVisit.count,
-        total: totalResult._sum.count || 0,
-        isNewVisitor: true,
+        todayCount: count, todayPosition: isNewVisitor ? count : returning ? visitor.position : 0,
+        total: total._sum.count || 0, isNewVisitor, viewId: kind === 'visitor' ? view.id : null,
       }
     })
-
     if (!result) return json({ error: 'Visit limit reached' }, { status: 429 })
-
     const response = json(result)
-    response.headers.append('Set-Cookie', [
-      `${COOKIE_NAME}=${createVisitorToken(today, result.todayPosition)}`,
-      'Path=/',
-      'HttpOnly',
-      'SameSite=Lax',
-      'Max-Age=31536000',
-      process.env.NODE_ENV === 'production' ? 'Secure' : '',
-    ].filter(Boolean).join('; '))
+    if (isNewVisitor) response.headers.append('Set-Cookie', [
+      `${COOKIE_NAME}=${createVisitorToken(date, result.todayPosition)}`,
+      'Path=/', 'HttpOnly', 'SameSite=Lax', 'Max-Age=31536000', 'Secure',
+    ].join('; '))
     return response
   } catch (error) {
     console.error('Failed to record visit:', error)
     return json({ error: 'Visit statistics unavailable' }, { status: 503 })
   }
+}
+
+export async function PATCH(request) {
+  if (!trackingEnabled(request.headers)) return new Response(null, { status: 204 })
+  const { viewId, activeMs } = await request.json().catch(() => null) || {}
+  if (!readVisitorToken(request) || typeof viewId !== 'string' || viewId.length !== 36 ||
+    !Number.isInteger(activeMs) || activeMs < 0 || activeMs > 86400000) {
+    return json({ error: 'Invalid duration' }, { status: 400 })
+  }
+  await prisma.pageView.updateMany({
+    where: { id: viewId, kind: 'visitor', OR: [{ activeMs: null }, { activeMs: { lt: activeMs } }] },
+    data: { activeMs },
+  })
+  return new Response(null, { status: 204 })
 }
