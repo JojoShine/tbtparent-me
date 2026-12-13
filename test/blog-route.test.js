@@ -17,8 +17,13 @@ mock.module(prismaModule, {
   namedExports: {
     prisma: {
       blog: {
+        async create({ data }) {
+          calls.push(['create', data])
+          return data
+        },
         async findFirst(args) {
           calls.push(['findFirst', args])
+          if (args.where.status) return null
           return { id: 1, slug: 'draft-post', status: 'draft' }
         },
         async findMany(args) {
@@ -44,7 +49,7 @@ function createJwt(secret) {
 
 const previousSecret = process.env.ADMIN_SECRET
 process.env.ADMIN_SECRET = 'test-admin-secret'
-const { GET } = await import('../src/app/api/blog/route.js')
+const { GET, POST } = await import('../src/app/api/blog/route.js')
 
 test.after(() => {
   if (previousSecret === undefined) delete process.env.ADMIN_SECRET
@@ -53,12 +58,19 @@ test.after(() => {
 
 test.beforeEach(() => { calls.length = 0 })
 
-test('hidden public blog list and detail return 404 without loading content', async () => {
-  for (const path of ['/api/blog', '/api/blog?slug=draft-post', '/api/blog?status=published']) {
-    const response = await GET(new Request('http://localhost' + path))
-    assert.equal(response.status, 404)
-    assert.equal(calls.length, 0)
+test('only explicitly published essays contribute to public lists, tags and counts', async () => {
+  const response = await GET(new Request('http://localhost/api/blog?status=published'))
+  assert.equal(response.status, 200)
+  assert.equal(calls.length, 3)
+  for (const [, args] of calls) {
+    assert.deepEqual(args.where, { status: 'essay_published', deleted_at: null })
   }
+})
+
+test('public detail excludes drafts and previously hidden blog posts', async () => {
+  const response = await GET(new Request('http://localhost/api/blog?slug=draft-post'))
+  assert.equal(response.status, 404)
+  assert.deepEqual(calls[0][1].where, { slug: 'draft-post', status: 'essay_published', deleted_at: null })
 })
 
 test('authenticated admin blog list can query drafts', async () => {
@@ -79,4 +91,19 @@ test('authenticated admin can still load retained blog content', async () => {
   }))
   assert.equal(response.status, 200)
   assert.equal((await response.json()).slug, 'draft-post')
+})
+
+test('essays can be saved without a manual slug and only publishing sets the date', async () => {
+  for (const status of ['draft', 'essay_published']) {
+    const response = await POST(new Request('http://localhost/api/blog', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${createJwt(process.env.ADMIN_SECRET)}` },
+      body: JSON.stringify({ title_zh: '阶段回顾', content_zh: '正文', slug: '', status }),
+    }))
+    assert.equal(response.status, 200)
+    const saved = await response.json()
+    assert.match(saved.slug, /^note-[a-f0-9-]+$/)
+    assert.equal(Boolean(saved.published_at), status === 'essay_published')
+  }
+  assert.notEqual(calls[0][1].slug, calls[1][1].slug)
 })

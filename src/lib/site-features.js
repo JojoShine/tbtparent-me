@@ -1,2 +1,2 @@
-// Blog content and admin editing are retained while the public section is paused.
-export const PUBLIC_BLOG_ENABLED = false
+// Legacy blog posts marked 'published' remain private until explicitly published as essays.
+export const PUBLIC_ESSAY_STATUS = 'essay_published'

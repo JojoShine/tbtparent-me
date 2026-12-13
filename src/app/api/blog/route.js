@@ -1,4 +1,4 @@
-import { PUBLIC_BLOG_ENABLED } from '@/lib/site-features'
+import { PUBLIC_ESSAY_STATUS } from '@/lib/site-features'
 import { prisma } from '@/lib/prisma'
 import { isAdminRequest, withAuth } from '@/lib/auth'
 import { revalidateTag, unstable_cache } from 'next/cache.js'
@@ -14,12 +14,13 @@ function pickBlogFields(body) {
   for (const f of BLOG_FIELDS) {
     if (f in body) data[f] = body[f]
   }
+  if (data.status === PUBLIC_ESSAY_STATUS && !data.published_at) data.published_at = new Date()
   return data
 }
 
 const getCachedBlogBySlug = unstable_cache(
   slug => prisma.blog.findFirst({
-    where: { slug, status: 'published', deleted_at: null },
+    where: { slug, status: PUBLIC_ESSAY_STATUS, deleted_at: null },
     include: { images: true },
   }),
   ['blog-by-slug'],
@@ -28,7 +29,7 @@ const getCachedBlogBySlug = unstable_cache(
 
 const getCachedBlogList = unstable_cache(
   async (tag, page, pageSize) => {
-    const where = { status: 'published', deleted_at: null }
+    const where = { status: PUBLIC_ESSAY_STATUS, deleted_at: null }
     if (tag) {
       where.OR = [
         { tags_zh: { has: tag } },
@@ -38,13 +39,13 @@ const getCachedBlogList = unstable_cache(
 
     const [tagBlogs, total, blogs] = await Promise.all([
       prisma.blog.findMany({
-        where: { status: 'published', deleted_at: null },
+        where: { status: PUBLIC_ESSAY_STATUS, deleted_at: null },
         select: { tags_zh: true, tags_en: true },
       }),
       prisma.blog.count({ where }),
       prisma.blog.findMany({
         where,
-        orderBy: [{ pinned: 'desc' }, { createdAt: 'desc' }],
+        orderBy: [{ pinned: 'desc' }, { published_at: 'desc' }, { id: 'desc' }],
         skip: (page - 1) * pageSize,
         take: pageSize,
         select: {
@@ -83,14 +84,12 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url)
     const slug = searchParams.get('slug')
     const isAdmin = isAdminRequest(request)
-    if (!PUBLIC_BLOG_ENABLED && !isAdmin) {
-      return Response.json({ error: 'Not found' }, { status: 404, headers: { 'Cache-Control': 'no-store' } })
-    }
 
     if (slug) {
       const blog = isAdmin
         ? await prisma.blog.findFirst({ where: { slug, deleted_at: null }, include: { images: true } })
         : await getCachedBlogBySlug(slug)
+      if (!blog) return Response.json(null, { status: 404 })
       return Response.json(blog)
     }
 
@@ -113,7 +112,7 @@ export async function GET(request) {
     }
     const [tagBlogs, total, blogs] = await Promise.all([
       prisma.blog.findMany({
-        where: { status: 'published', deleted_at: null },
+        where: { status: PUBLIC_ESSAY_STATUS, deleted_at: null },
         select: { tags_zh: true, tags_en: true },
       }),
       prisma.blog.count({ where }),
@@ -145,9 +144,7 @@ export const POST = withAuth(async (request) => {
   try {
     const body = await request.json()
     const data = pickBlogFields(body)
-    if (data.status === 'published' && !data.published_at) {
-      data.published_at = new Date()
-    }
+    if (!data.slug) data.slug = 'note-' + crypto.randomUUID().slice(0, 12)
     const blog = await prisma.blog.create({ data })
     revalidateTag('blog-data', { expire: 0 })
     return Response.json(blog)
@@ -162,9 +159,6 @@ export const PUT = withAuth(async (request) => {
     const body = await request.json()
     const { id } = body
     const data = pickBlogFields(body)
-    if (data.status === 'published' && !data.published_at) {
-      data.published_at = new Date()
-    }
     const blog = await prisma.blog.update({ where: { id }, data })
     revalidateTag('blog-data', { expire: 0 })
     return Response.json(blog)

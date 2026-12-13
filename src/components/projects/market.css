@@ -1,6 +1,6 @@
 .site-main:has(.am-root) { padding: 0; background: var(--bg); border-top: 1px solid var(--border); }
 .site-page-shell:has(.am-root) { max-width: 1680px; }
-body:has(.am-root) .cat-duty, body:has(.am-work:not([hidden]), .am-home:not([hidden])) .site-main + div { display: none; }
+body:has(.am-work:not([hidden]), .am-home:not([hidden])) .site-main + div { display: none; }
 body:has(.am-home:not([hidden])) { height: 100dvh; overflow: hidden; }
 .site-main:has(.am-home) { min-height: 0; }
 .site-page-shell:has(.am-home), .am-root:has(.am-home), .am-shell.am-home, .am-catalog { height: 100%; min-height: 0; }

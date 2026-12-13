@@ -101,12 +101,6 @@ body {
 }
 
 /* 公共站点页面统一框架 */
-:root {
-  --cat-duty-width: 280px;
-  --cat-duty-right: clamp(16px, 4vw, 60px);
-  --cat-duty-gap: 32px;
-}
-
 .site-main {
   padding: 1.5rem clamp(1.25rem, 5vw, 8rem) 0;
 }

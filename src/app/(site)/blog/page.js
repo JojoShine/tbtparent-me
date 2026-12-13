@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useLang } from '@/hooks/useLang'
 import { localizedField } from '@/lib/i18n-helpers'
-import EmptyState from '@/components/ui/EmptyState'
+import { NotebookPen } from 'lucide-react'
 
 const fadeUp = {
   initial: { opacity: 0, y: 10 },
@@ -31,29 +31,29 @@ export default function BlogPage() {
   const [blogs, setBlogs] = useState([])
   const [allTags, setAllTags] = useState([])
   const [activeTag, setActiveTag] = useState('')
+  const [failed, setFailed] = useState(false)
   const [loaded, setLoaded] = useState(false)
 
-  const loadBlogs = (tag = '') => {
-    const params = new URLSearchParams({ status: 'published', page: '1', pageSize: '100' })
-    if (tag) params.set('tag', tag)
-    fetch(`/api/blog?${params}`)
-      .then(r => r.json())
-      .then(data => {
-        const list = data.blogs || data
-        setBlogs(Array.isArray(list) ? list : [])
-        if (data.allTags) setAllTags(data.allTags)
-        setLoaded(true)
+  useEffect(() => {
+    const params = new URLSearchParams({ pageSize: '100' })
+    if (activeTag) params.set('tag', activeTag)
+    const controller = new AbortController()
+    fetch(`/api/blog?${params}`, { signal: controller.signal })
+      .then(r => {
+        if (!r.ok) throw new Error()
+        return r.json()
       })
-      .catch(console.error)
-  }
+      .then(data => {
+        setBlogs(data.blogs)
+        setAllTags(data.allTags)
+        setLoaded(true)
+        setFailed(false)
+      })
+      .catch(() => { if (!controller.signal.aborted) setFailed(true) })
+    return () => controller.abort()
+  }, [activeTag])
 
-  useEffect(() => { loadBlogs() }, [])
-
-  const handleTagClick = (tag) => {
-    const newTag = activeTag === tag ? '' : tag
-    setActiveTag(newTag)
-    loadBlogs(newTag)
-  }
+  const handleTagClick = tag => setActiveTag(activeTag === tag ? '' : tag)
 
   const formatShortDate = (dateStr) => {
     if (!dateStr) return ''
@@ -84,6 +84,9 @@ export default function BlogPage() {
         <h1 className="text-3xl md:text-4xl font-mono font-bold" style={{ color: 'var(--fg)' }}>
           {t('nav.blog')}
         </h1>
+        <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+          {lang === 'zh' ? '工作总结、阶段回顾，还有日常的所思所想。' : 'Notes on work, personal milestones and everyday thoughts.'}
+        </p>
       </motion.section>
 
       {/* 标签筛选 */}
@@ -251,15 +254,15 @@ export default function BlogPage() {
         </motion.section>
       ))}
 
-      {!loaded && blogs.length === 0 && (
-        <p style={{ color: 'var(--muted)', fontFamily: 'monospace' }}>Loading...</p>
-      )}
-      {loaded && years.length === 0 && (
-        <EmptyState
-          message={activeTag ? (lang === 'zh' ? `「${activeTag}」下暂无文章` : `No posts tagged "${activeTag}"`) : (lang === 'zh' ? '暂无文章' : 'No posts yet')}
-          actionLabel={activeTag ? (lang === 'zh' ? '查看全部' : 'View all') : null}
-          onAction={activeTag ? () => handleTagClick('') : null}
-        />
+      {failed ? (
+        <p role="alert">{lang === 'zh' ? '随笔加载失败，请刷新重试。' : 'Unable to load essays. Please refresh.'}</p>
+      ) : !loaded ? (
+        <p className="text-[var(--muted)]">{lang === 'zh' ? '正在读取随笔…' : 'Loading…'}</p>
+      ) : years.length === 0 && (
+        <div className="flex flex-col items-center gap-4 border-t border-[var(--border)] py-20 text-sm text-[var(--muted)]">
+          <NotebookPen size={32} strokeWidth={1.3} />
+          <p>{lang === 'zh' ? '还没有发布随笔' : 'No essays published yet.'}</p>
+        </div>
       )}
     </motion.div>
   )

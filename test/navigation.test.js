@@ -5,6 +5,8 @@ import test from 'node:test'
 import { translations } from '../src/data/translations.js'
 
 test('public navigation uses the approved section names in both languages', () => {
+  assert.equal(translations.zh.nav.blog, '随笔')
+  assert.equal(translations.en.nav.blog, 'Essays')
   assert.deepEqual(
     [translations.zh.nav.projects, translations.zh.nav.game, translations.zh.nav.hobbies],
     ['应用', '游戏', '书影'],

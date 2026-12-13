@@ -72,7 +72,7 @@ export default function BlogDetailPage() {
     fetch(`/api/blog?slug=${slug}`)
       .then(r => r.json())
       .then(data => {
-        setBlog(data)
+        setBlog(data?.id ? data : null)
         setLoading(false)
       })
       .catch(e => {
@@ -268,7 +268,7 @@ export default function BlogDetailPage() {
   if (!blog) {
     return (
       <div style={{ maxWidth: '896px', margin: '0 auto', padding: '4rem 0' }}>
-        <p className="font-mono" style={{ color: 'var(--muted)' }}>404 - Article not found</p>
+        <p className="font-mono" style={{ color: 'var(--muted)' }}>{lang === 'zh' ? '没有找到这篇随笔' : 'Essay not found'}</p>
       </div>
     )
   }
@@ -353,7 +353,7 @@ export default function BlogDetailPage() {
           <line x1="19" y1="12" x2="5" y2="12" />
           <polyline points="12 19 5 12 12 5" />
         </svg>
-        {lang === 'zh' ? '返回博客' : 'Back'}
+        {lang === 'zh' ? '返回随笔' : 'Back to essays'}
       </button>
 
       {/* 标题 */}

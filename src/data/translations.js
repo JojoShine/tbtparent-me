@@ -4,7 +4,7 @@ export const translations = {
   zh: {
     nav: {
       home: '首页',
-      blog: '博客',
+      blog: '随笔',
       projects: '应用',
       tools: '工具',
       game: '游戏',
@@ -28,7 +28,7 @@ export const translations = {
   en: {
     nav: {
       home: 'Home',
-      blog: 'Blog',
+      blog: 'Essays',
       projects: 'Apps',
       tools: 'Tools',
       game: 'Games',
