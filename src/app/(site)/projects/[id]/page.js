@@ -1,16 +1,16 @@
 'use client'
 
 import { useContext, useEffect, useState } from 'react'
-import { useParams, useSearchParams } from 'next/navigation'
+import { redirect, useParams, useSearchParams } from 'next/navigation'
 import AppIntro from '@/components/projects/AppIntro'
 import { Market } from '@/components/projects/MarketUI'
 import { shouldShowProjectVideo } from '@/lib/project-showcase'
 
 export default function ProjectDetailPage() {
-  const { apps, zh } = useContext(Market)
+  const { apps, collectionKey, zh } = useContext(Market)
   const { id } = useParams()
   const fromHome = useSearchParams().get('from') === 'home'
-  const app = apps.find(item => item.key === id && !item.tool)
+  const app = apps.find(item => item.key === id)
   const [desktop, setDesktop] = useState(false)
 
   useEffect(() => {
@@ -21,6 +21,7 @@ export default function ProjectDetailPage() {
     return () => media.removeEventListener('change', update)
   }, [])
 
+  if (id === collectionKey) redirect('/projects?group=mobile')
   if (!app) return <p className="p-12 text-center">{zh ? '未找到应用' : 'App not found'}</p>
   return <>
     <AppIntro app={app} fromHome={fromHome} />

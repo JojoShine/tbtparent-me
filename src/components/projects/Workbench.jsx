@@ -1,23 +1,10 @@
 'use client'
 
 import { useContext, useEffect, useRef, useState } from 'react'
-import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ExternalLink, LayoutGrid, Maximize, Minimize, Plus, RotateCw, X } from 'lucide-react'
 import { AppIcon, Market, QRPanel } from './MarketUI'
-
-const tools = {
-  'image-compressor': dynamic(() => import('@/app/(site)/tools/ImageCompressor')),
-  'qrcode-generator': dynamic(() => import('@/app/(site)/tools/QRCodeGenerator')),
-  'photo-tool': dynamic(() => import('@/app/(site)/tools/PhotoTool')),
-  'background-remover': dynamic(() => import('@/app/(site)/tools/BackgroundRemover')),
-  'ip-query': dynamic(() => import('@/app/(site)/tools/IPQuery')),
-  'ip-calculator': dynamic(() => import('@/app/(site)/tools/IPCalculator')),
-  'network-planning': dynamic(() => import('@/app/(site)/tools/NetworkPlanning')),
-  'network-latency': dynamic(() => import('@/app/(site)/tools/NetworkLatency')),
-  'dns-lookup': dynamic(() => import('@/app/(site)/tools/DNSLookup')),
-}
 
 function PhonePreview({ app }) {
   const screen = useRef(null)
@@ -59,8 +46,6 @@ function PhonePreview({ app }) {
 function Panel({ app }) {
   const { zh } = useContext(Market)
   const [revision, refresh] = useState(0)
-  const Tool = tools[app.tool]
-  if (Tool) return <div className="am-tool"><Tool /></div>
   if (app.mode === 'web') return <iframe title={app.name} src={app.url} allowFullScreen />
   return <div className="am-simulator">
     <PhonePreview key={revision} app={app} />

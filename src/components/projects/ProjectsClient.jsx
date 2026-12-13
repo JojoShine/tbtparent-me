@@ -5,16 +5,12 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Clock3, LayoutGrid, Star, X } from 'lucide-react'
 import { useLang } from '@/hooks/useLang'
-import { marketApps } from '@/lib/app-market'
+import { isAppCollection, marketApps } from '@/lib/app-market'
 import { projectCategories } from '@/lib/project-categories'
 import { AppIcon, Market, QRPanel, categoryIcons } from './MarketUI'
 import Workbench from './Workbench'
 
-const categories = [
-  { id: 'office', zh: '效率办公', en: 'Productivity' },
-  ...projectCategories.map(c => c.id === 'other' ? { ...c, zh: '其他应用', en: 'Other apps' } : c),
-  { id: 'network', zh: '网络工具', en: 'Network' },
-]
+const categories = projectCategories.map(c => c.id === 'other' ? { ...c, zh: '其他应用', en: 'Other apps' } : c)
 
 function useSavedKeys(name) {
   const [keys, setKeys] = useState([])
@@ -48,7 +44,9 @@ export default function ProjectsClient({ projects, children }) {
   const [qr, scan] = useState(null)
   const dialog = useRef(null)
   const active = apps.find(app => app.key === params.get('open') && app.mode !== 'external')
-  const group = params.get('group') || 'all'
+  const collection = projects.find(isAppCollection)
+  const collectionKey = collection ? String(collection.id) : null
+  const group = collectionKey && params.get('open') === collectionKey ? 'mobile' : params.get('group') || 'all'
   const groups = [
     { id: 'all', title: zh ? '全部应用' : 'All apps', Icon: LayoutGrid },
     { id: 'recent', title: zh ? '最近使用' : 'Recent', Icon: Clock3 },
@@ -59,7 +57,7 @@ export default function ProjectsClient({ projects, children }) {
   const toggle = key => saveFavorites(favorites.includes(key) ? favorites.filter(k => k !== key) : [key, ...favorites])
   const href = id => id === 'all' ? '/projects' : '/projects?group=' + id
   const recentApps = recent.map(key => apps.find(a => a.key === key)).filter(app => app?.url).slice(0, 4)
-  const home = pathname === '/projects' && !params.get('info')
+  const home = pathname === '/projects'
 
   useEffect(() => {
     if (qr) dialog.current.showModal()
@@ -71,7 +69,7 @@ export default function ProjectsClient({ projects, children }) {
     </Link>
   }
 
-  return <Market.Provider value={{ apps, zh, lang, group, groups, filters, favorites, toggle, recent, record, scan }}>
+  return <Market.Provider value={{ apps, collectionKey, zh, lang, group, groups, filters, favorites, toggle, recent, record, scan }}>
     <div className="am-root">
       <div className={'am-shell' + (home ? ' am-home' : '')} hidden={!!active}>
         <aside className="am-sidebar">

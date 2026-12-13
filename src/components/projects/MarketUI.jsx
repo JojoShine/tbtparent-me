@@ -3,16 +3,16 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { AppWindow, ArrowUpRight, Box, Database, Eye, FileText, Globe, ImageIcon, KeyRound, NotebookPen, QrCode, Shield, Smartphone, Sparkles, Star, Terminal, UserRound } from 'lucide-react'
+import { AppWindow, ArrowUpRight, BookOpen, Box, ClipboardList, Database, Eye, FileText, GraduationCap, KeyRound, NotebookPen, QrCode, ScanSearch, Shield, ShoppingBag, Smartphone, Sparkles, Star, Terminal, Ticket } from 'lucide-react'
 import { getProjectQrCode } from '@/lib/project-qr-code'
 
 export const Market = createContext(null)
 
 const icons = {
   qingwen: 'qingwen/logo.svg', flowcraft: 'flowcraft/logo.svg', owl: 'owl/logo.png',
-  custom_app: 'custom-app/logo.svg', 'app-portfolio': 'app-portfolio/brand-mark.png',
-  'image-compressor': [ImageIcon, '#3388ec'], 'qrcode-generator': [QrCode, '#fafafa'],
-  'background-remover': [UserRound, '#f57553'], 'photo-tool': [UserRound, '#9270df'],
+  custom_app: 'custom-app/logo.svg',
+  library: [BookOpen, '#257764'], quiz: [ClipboardList, '#3274cc'], 'green-points': [ShoppingBag, '#348245'],
+  coupon: [Ticket, '#bb4639'], enrollment: [GraduationCap, '#5955ba'], 'policy-match': [ScanSearch, '#206c98'],
   datamesh: [Database, '#466ae5'], ocula: [Eye, '#13868a'], 'ant-eyes': [Terminal, '#274531'],
   lockora: [KeyRound, '#a26638'], inkflow: [NotebookPen, '#455c72'], wisp: [FileText, '#6b70ce'],
   wisper: [Box, '#937143'], 'task sprite': [Sparkles, '#b45180'], custom_wechat_app: [Smartphone, '#259252'],
@@ -21,8 +21,8 @@ const icons = {
 export function AppIcon({ app }) {
   const icon = icons[app.slug]
   if (typeof icon === 'string') return <Image unoptimized src={'/images/projects/' + icon} alt="" width={80} height={80} className="am-icon" />
-  const [Glyph, background] = icon || [app.tool ? Globe : AppWindow, '#48647e']
-  return <span className="am-icon" style={{ backgroundColor: background, color: app.slug === 'qrcode-generator' ? '#111' : 'white' }}>
+  const [Glyph, background] = icon || [AppWindow, '#48647e']
+  return <span className="am-icon" style={{ backgroundColor: background, color: 'white' }}>
     <Glyph size="62%" strokeWidth={2.1} />
   </span>
 }
@@ -72,4 +72,4 @@ export function Launch({ app, large = false }) {
   </>
 }
 
-export const categoryIcons = { personal: NotebookPen, development: Terminal, data: Database, security: Shield, office: AppWindow, network: Globe, other: Box }
+export const categoryIcons = { personal: NotebookPen, development: Terminal, data: Database, security: Shield, mobile: Smartphone, other: Box }

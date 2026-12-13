@@ -46,34 +46,32 @@ export default function AppIntro({ app, fromHome = false }) {
       <div><h1>{app.name}</h1><p>{app.summary}</p></div>
       <div className="am-buttons"><Launch app={app} large /></div>
     </header>
-    {!app.tool && <>
-      <div className="am-switch">
-        <button aria-pressed={!features} onClick={() => setFeatures(false)}>{zh ? '产品介绍' : 'Overview'}</button>
-        {!!app.capabilities.length && <button aria-pressed={features} onClick={() => setFeatures(true)}>{zh ? '功能预览' : 'Features'}</button>}
-        {landing && landing !== app.url && <a href={landing} target="_blank" rel="noopener noreferrer">{zh ? '产品主页' : 'Website'}<ArrowUpRight size={15} /></a>}
-        {app.github && <a href={app.github} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={15} /></a>}
-      </div>
-      <div className={'am-overview' + (features ? ' am-features' : '')}>
-        {cover && !features && <button className="am-cover" type="button" style={{ cursor: IMAGE_ZOOM_CURSOR }}
-          onClick={() => setPreviewImage({ src: cover.src, alt })}>
-          <Image {...cover} alt={alt} sizes="(max-width: 900px) 95vw, 48vw" loading="eager" /><ZoomIn size={32} />
-        </button>}
-        {!!app.capabilities.length && <div className="am-caps">
-          <h2>{zh ? '核心功能' : 'Features'}</h2>
-          {app.capabilities.map(cap => {
-            const Icon = icons[cap.icon] || Circle
-            return <div key={cap.id}><Icon size={30} strokeWidth={1.6} /><div><h3>{cap.title}</h3><p>{cap.description}</p></div></div>
-          })}
-        </div>}
-      </div>
-      <div className="am-meta">
-        <ProjectStatusBadge status={app.status} lang={lang} />
-        <ProjectOpenSourceBadge isOpenSource={app.is_open_source} lang={lang} />
-        {app.deadline && app.deadline !== getProjectStatusLabel(app.status, lang) && <span>{app.deadline}</span>}
-        {app.tags.map(tag => <span key={tag}>{tag}</span>)}
-      </div>
-      {app.description !== app.summary && <p>{app.description}</p>}
-      <ImageLightbox image={previewImage} onClose={() => setPreviewImage(null)} lang={lang} />
-    </>}
+    <div className="am-switch">
+      <button aria-pressed={!features} onClick={() => setFeatures(false)}>{zh ? '产品介绍' : 'Overview'}</button>
+      {cover && !!app.capabilities.length && <button aria-pressed={features} onClick={() => setFeatures(true)}>{zh ? '功能预览' : 'Features'}</button>}
+      {landing && landing !== app.url && <a href={landing} target="_blank" rel="noopener noreferrer">{zh ? '产品主页' : 'Website'}<ArrowUpRight size={15} /></a>}
+      {app.github && <a href={app.github} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={15} /></a>}
+    </div>
+    <div className={'am-overview' + (features ? ' am-features' : '')}>
+      {cover && !features && <button className="am-cover" type="button" style={{ cursor: IMAGE_ZOOM_CURSOR }}
+        onClick={() => setPreviewImage({ src: cover.src, alt })}>
+        <Image {...cover} alt={alt} sizes="(max-width: 900px) 95vw, 48vw" loading="eager" /><ZoomIn size={32} />
+      </button>}
+      {!!app.capabilities.length && <div className="am-caps">
+        <h2>{zh ? '核心功能' : 'Features'}</h2>
+        {app.capabilities.map(cap => {
+          const Icon = icons[cap.icon] || Circle
+          return <div key={cap.id}><Icon size={30} strokeWidth={1.6} /><div><h3>{cap.title}</h3><p>{cap.description}</p></div></div>
+        })}
+      </div>}
+    </div>
+    <div className="am-meta">
+      <ProjectStatusBadge status={app.status} lang={lang} />
+      <ProjectOpenSourceBadge isOpenSource={app.is_open_source} lang={lang} />
+      {app.deadline && app.deadline !== getProjectStatusLabel(app.status, lang) && <span>{app.deadline}</span>}
+      {app.tags.map(tag => <span key={tag}>{tag}</span>)}
+    </div>
+    {app.description !== app.summary && <p>{app.description}</p>}
+    <ImageLightbox image={previewImage} onClose={() => setPreviewImage(null)} lang={lang} />
   </section>
 }

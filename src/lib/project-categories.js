@@ -1,4 +1,5 @@
 export const projectCategories = [
+  { id: 'mobile', zh: '移动应用', en: 'Mobile Apps' },
   { id: 'personal', zh: '个人工具与创作', en: 'Personal & Creative' },
   { id: 'development', zh: '产品与开发底座', en: 'Product & Development' },
   { id: 'data', zh: '数据与业务服务', en: 'Data & Business' },

@@ -1,7 +1,6 @@
 'use client'
 
 import { useContext, useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, ChevronRight, LayoutGrid, List, Search, Zap } from 'lucide-react'
@@ -9,7 +8,6 @@ import { featured, selectApps } from '@/lib/app-market'
 import { getProjectYear } from '@/lib/project-showcase'
 import ProjectYearFilter from './ProjectYearFilter'
 import { AppIcon, Favorite, Launch, Market } from './MarketUI'
-import AppIntro from './AppIntro'
 
 function Card({ app }) {
   const { zh } = useContext(Market)
@@ -32,7 +30,7 @@ function Card({ app }) {
 function Spotlight() {
   const { apps, zh } = useContext(Market)
   const [index, setIndex] = useState(0)
-  const slides = ['qingwen','app-portfolio','flowcraft'].map(slug => apps.find(app => app.slug === slug && app.url)).filter(Boolean)
+  const slides = ['qingwen','library','quiz'].map(slug => apps.find(app => app.slug === slug && app.url)).filter(Boolean)
   if (!slides.length) return null
   const app = slides[index % slides.length]
   const survey = app.slug === 'qingwen'
@@ -54,8 +52,6 @@ function Spotlight() {
 
 export default function MarketCatalog() {
   const { apps, group, groups, filters, favorites, recent, lang, zh } = useContext(Market)
-  const info = useSearchParams().get('info')
-  const tool = apps.find(app => app.tool && app.tool === info)
   const [query, setQuery] = useState('')
   const [year, setYear] = useState('')
   const [layout, setLayout] = useState('')
@@ -80,7 +76,6 @@ export default function MarketCatalog() {
     return () => window.removeEventListener('keydown', shortcut)
   }, [])
 
-  if (tool) return <AppIntro app={tool} />
   const toggleView = <div className="am-toggle">
     <button aria-label={zh ? '网格视图' : 'Grid'} aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}><LayoutGrid size={18} /></button>
     <button aria-label={zh ? '列表视图' : 'List'} aria-pressed={layout === 'list'} onClick={() => setLayout('list')}><List size={18} /></button>
@@ -101,14 +96,16 @@ export default function MarketCatalog() {
       </div>
     </header>
     {home && <Spotlight />}
-    <div className="am-section">
-      <h2>{home && <Zap size={23} />}{home ? (zh ? '常用应用' : 'Popular apps') : (query || year ? (zh ? '搜索与筛选' : 'Results') : title)}</h2>
-      {!home && <span role="status">{results.length}</span>}
-      <div className="am-wide">{toggleView}</div>
+    <div className="am-results" key={[group, query, year, layout].join(':')} tabIndex={0} role="region" aria-label={zh ? '应用列表' : 'App list'}>
+      <div className="am-section">
+        <h2>{home && <Zap size={23} />}{home ? (zh ? '常用应用' : 'Popular apps') : (query || year ? (zh ? '搜索与筛选' : 'Results') : title)}</h2>
+        {!home && <span role="status">{results.length}</span>}
+        <div className="am-wide">{toggleView}</div>
+      </div>
+      {popular.length > 0 && <div className="am-cards">{popular.map(app => <Card key={app.key} app={app} />)}</div>}
+      {home && rest.length > 0 && <div className="am-section"><h2>{zh ? '更多应用' : 'More apps'}</h2></div>}
+      <div className="am-cards">{rest.map(app => <Card key={app.key} app={app} />)}</div>
+      {!results.length && <p className="am-empty">{zh ? '暂无符合条件的应用' : 'No matching apps'}</p>}
     </div>
-    {popular.length > 0 && <div className="am-cards">{popular.map(app => <Card key={app.key} app={app} />)}</div>}
-    {home && rest.length > 0 && <div className="am-section"><h2>{zh ? '更多应用' : 'More apps'}</h2></div>}
-    <div className="am-cards">{rest.map(app => <Card key={app.key} app={app} />)}</div>
-    {!results.length && <p className="am-empty">{zh ? '暂无符合条件的应用' : 'No matching apps'}</p>}
   </div>
 }

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { marketApps, selectApps } from '../src/lib/app-market.js'
 
-const mobile = { id: 2, name_en: 'app-portfolio', project_type: 'mobile', mobile_url: 'https://tbtparent.me/app-portfolio/' }
+const mobile = { id: 2, name_en: 'Library', project_type: 'mobile', mobile_url: 'https://tbtparent.me/app-portfolio/library' }
 const survey = { id: 15, name_en: 'Qingwen', name_zh: '轻问', pc_url: 'https://tbtparent.me/surveys' }
 
 test('H5, QR-only and desktop products keep their distinct destinations', () => {
@@ -11,7 +11,7 @@ test('H5, QR-only and desktop products keep their distinct destinations', () => 
   assert.equal(apps.find(a => a.id === 14).mode, 'external')
   assert.equal(apps.find(a => a.id === 14).mobileQrUrl, '/code.png')
   assert.equal(apps.find(a => a.id === 15).mode, 'web')
-  assert.equal(apps.find(a => a.tool === 'image-compressor').mode, 'tool')
+  assert.equal(apps.length, 3)
 })
 
 test('untrusted destinations cannot enter the workbench and archived apps stay hidden', () => {
@@ -26,7 +26,7 @@ test('the market filters localized items and respects recency and project order'
   assert.deepEqual(selectApps(apps,'security').map(a=>a.id), [21,22])
   assert.deepEqual(selectApps(apps,'recent','',['22','21','999']).map(a=>a.id), [22,21])
   assert.equal(selectApps(apps,'all','轻问')[0].id, 15)
-  assert.equal(selectApps(apps,'all','图片压缩')[0].tool, 'image-compressor')
+  assert.deepEqual(selectApps(apps,'all','图片压缩'), [])
 })
 
 test('a QR attachment takes precedence without replacing the interactive H5 destination', () => {
@@ -45,4 +45,23 @@ test('installers and QR-only entries do not get an empty phone frame', () => {
   assert.equal(apk.mode, 'external')
   assert.equal(qrOnly.url, '')
   assert.equal(qrOnly.mobileQrUrl, '/mini.png')
+})
+
+test('individual mobile services have their own detail, workbench, search and QR destinations', () => {
+  const slugs = ['library', 'quiz', 'green-points', 'coupon', 'enrollment', 'policy-match']
+  const rows = slugs.map((slug, i) => ({
+    id: 23 + i, category: 'mobile', name_en: slug, name_zh: i === 1 ? '通用答题' : slug,
+    mobile_url: 'https://tbtparent.me/app-portfolio/' + slug,
+  }))
+  const apps = marketApps([{ id: 2, name_en: 'app-portfolio' }, ...rows], 'zh')
+  assert.deepEqual(apps.map(app => app.slug), slugs)
+  assert.deepEqual(selectApps(apps, 'mobile', '答题').map(a => a.key), ['24'])
+  assert.deepEqual(selectApps(apps, 'favorites', '', ['2', '24', 'image-compressor']).map(a => a.key), ['24'])
+  for (const [i, app] of apps.entries()) {
+    assert.equal(app.mode, 'phone')
+    assert.equal(app.url, rows[i].mobile_url)
+    assert.equal(app.mobile_url, app.url)
+    assert.equal(app.detail, '/projects/' + rows[i].id)
+    assert.equal(app.mobileQrUrl, '')
+  }
 })

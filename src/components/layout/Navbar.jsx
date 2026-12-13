@@ -11,6 +11,7 @@ import GithubIcon from '@/components/ui/GithubIcon'
 import { useLang } from '@/hooks/useLang'
 import { PUBLIC_BLOG_ENABLED } from '@/lib/site-features'
 import { BUILTIN_TOOLS as builtinTools, getToolPath } from '@/lib/tool-catalog'
+import { isAppCollection } from '@/lib/app-market'
 import { getLibraryPath } from '@/lib/public-routes'
 
 export default function Navbar() {
@@ -192,7 +193,7 @@ function SearchModal({ onClose }) {
     ]).then(([blogs, projects, tools, novels]) => {
       setCache({
         blogs: Array.isArray(blogs) ? blogs : [],
-        projects: Array.isArray(projects) ? projects : [],
+        projects: Array.isArray(projects) ? projects.filter(p => !isAppCollection(p)) : [],
         tools: Array.isArray(tools) ? tools : [],
         novels: Array.isArray(novels) ? novels : [],
       })
