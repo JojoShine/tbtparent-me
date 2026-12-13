@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import { visitDate } from '@/lib/traffic'
+import TrafficDatePicker from './TrafficDatePicker'
+
+const table = 'w-full table-fixed text-sm text-right tabular-nums whitespace-nowrap [&_th]:h-8 [&_th]:font-medium [&_th]:text-[var(--muted)] [&_tr]:border-b [&_tr]:border-[var(--border)] [&_td]:h-11'
+const nameCell = 'truncate pr-3 text-left'
 
 export default function TrafficPage() {
   const [date, setDate] = useState(visitDate)
@@ -23,8 +27,7 @@ export default function TrafficPage() {
   return <section className="max-w-6xl">
     <header className="flex items-center justify-between gap-4 flex-wrap">
       <h1 className="text-2xl font-bold">访问统计</h1>
-      <input type="date" aria-label="统计日期" value={date} max={visitDate()}
-        onChange={e => setDate(e.target.value || visitDate())} className="border rounded px-3 py-2" />
+      <TrafficDatePicker value={date} onChange={setDate} />
     </header>
     <p className="my-4 text-sm text-[var(--muted)]">按北京时间统计。访客按浏览器每日去重，浏览量按页面打开次数计算。疑似机器和内部访问单独列出。</p>
     {report?.date !== date ? <p>正在读取统计…</p> : report.error ? <p role="alert">读取失败，请刷新重试。</p> : <>
@@ -35,22 +38,29 @@ export default function TrafficPage() {
             <dd className="font-mono text-3xl mt-2">{value ?? 0}</dd></div>)}
       </dl>
       {!report.pages.length ? <p className="my-8">当天暂无有效浏览明细。历史访客总数保留，明细从功能上线后开始记录。</p> :
-        <div className="grid xl:grid-cols-[2fr_1fr] gap-10 mt-10">
+        <div className="grid xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-10 mt-10">
           <section className="overflow-auto">
             <h2 className="text-lg font-bold mb-4">热门页面</h2>
-            <table className="w-full text-sm text-right">
-              <thead><tr><th className="text-left">页面</th><th>浏览量</th><th>平均停留</th><th>时长样本</th></tr></thead>
-              <tbody>{report.pages.map(row => <tr key={row.path} className="border-b border-[var(--border)]">
-                <td className="text-left font-mono py-3 break-all">{row.path}</td><td>{row._count._all}</td>
+            <table aria-label="热门页面" className={table + ' min-w-[440px]'}>
+              <thead><tr><th className="text-left">页面</th><th className="w-[14%]">浏览量</th><th className="w-[20%]">平均停留</th><th className="w-[16%]">时长样本</th></tr></thead>
+              <tbody>{report.pages.map(row => <tr key={row.path}>
+                <td className={nameCell + ' font-mono'} title={row.path}>{row.path}</td><td>{row._count._all}</td>
                 <td>{row._avg.activeMs === null ? '—' : (row._avg.activeMs / 1000).toFixed(1) + ' 秒'}</td>
                 <td>{row._count.activeMs}</td></tr>)}</tbody>
             </table>
             <p className="text-xs text-[var(--muted)] mt-4">仅统计页面可见时间，切换页面或标签后回传。未回传的浏览不参与平均。</p>
           </section>
-          <section><h2 className="text-lg font-bold mb-4">访问来源</h2>
-            {report.sources.map(row => <div className="flex justify-between gap-3 py-3 text-sm border-b border-[var(--border)]" key={row.source}>
-              <span className="break-all">{row.source === 'direct' ? '直接访问或未知' : row.source === 'site' ? '站内来源' : row.source}</span>
-              <span>{row._count}</span></div>)}
+          <section>
+            <h2 className="text-lg font-bold mb-4">访问来源</h2>
+            <table aria-label="访问来源" className={table}>
+              <thead><tr><th className="text-left">来源</th><th className="w-20">浏览量</th></tr></thead>
+              <tbody>{report.sources.map(row => <tr key={row.source}>
+                <td className={nameCell} title={row.source}>
+                  {row.source === 'direct' ? '直接访问或未知' : row.source === 'site' ? '站内来源' : row.source}
+                </td>
+                <td>{row._count}</td>
+              </tr>)}</tbody>
+            </table>
           </section>
         </div>}
     </>}

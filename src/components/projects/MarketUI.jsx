@@ -58,7 +58,8 @@ export function Launch({ app, large = false }) {
   const { zh, record, scan } = useContext(Market)
   const external = app.mode === 'external'
   const phone = app.mode === 'phone'
-  const action = external ? (zh ? '访问' : 'Visit') : large ? (zh ? '打开应用' : 'Open app') : (zh ? '打开' : 'Open')
+  const action = app.url?.startsWith('https://www.npmjs.com/package/') ? 'npm'
+    : external ? (zh ? '访问' : 'Visit') : large ? (zh ? '打开应用' : 'Open app') : (zh ? '打开' : 'Open')
   return <>
     {app.url && (external
       ? <a className="am-action" href={app.url} onClick={() => record(app.key)} target="_blank" rel="noopener noreferrer">{action} <ArrowUpRight size={14} /></a>
