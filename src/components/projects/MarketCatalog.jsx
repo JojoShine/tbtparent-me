@@ -95,8 +95,8 @@ export default function MarketCatalog() {
         <ProjectYearFilter years={years} value={year} onChange={setYear} lang={lang} />
       </div>
     </header>
-    {home && <Spotlight />}
     <div className="am-results" key={[group, query, year, layout].join(':')} tabIndex={0} role="region" aria-label={zh ? '应用列表' : 'App list'}>
+      {home && <Spotlight />}
       <div className="am-section">
         <h2>{home && <Zap size={23} />}{home ? (zh ? '常用应用' : 'Popular apps') : (query || year ? (zh ? '搜索与筛选' : 'Results') : title)}</h2>
         {!home && <span role="status">{results.length}</span>}
