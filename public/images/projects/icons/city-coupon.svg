@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>消费券-通用场景</title>
+  <defs>
+    <linearGradient id="bg" x2=".35" y2="1"><stop stop-color="#ffae5e"/><stop offset=".49" stop-color="#ff5041"/><stop offset="1" stop-color="#cc1139"/></linearGradient>
+    <linearGradient id="ticket" x2=".3" y2="1"><stop stop-color="#fffdea"/><stop offset="1" stop-color="#ffcd6b"/></linearGradient>
+    <linearGradient id="wallet" x2=".3" y2="1"><stop stop-color="#ff6c39"/><stop offset="1" stop-color="#e90728"/></linearGradient>
+    <linearGradient id="coin" x2=".25" y2="1"><stop stop-color="#fffcb7"/><stop offset="1" stop-color="#ffb52b"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <rect x="17" y="39" width="94" height="72" rx="14" fill="#a80f2c"/>
+  <path d="M18 53Q18 40 30 40H98Q110 40 110 53V81H18Z" fill="#bd1825"/>
+  <g transform="rotate(-18 44 53)">
+    <rect x="25" y="24" width="41" height="58" rx="6" fill="#ffb239" stroke="#fff4b3" stroke-width="2.5"/>
+    <path d="M33 35H55M33 44H46" stroke="#fff5ca" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(12 75 46)">
+    <path d="M50 23Q50 16 57 16H93Q100 16 100 23V30A5 5 0 0 0 100 40V77H50V40A5 5 0 0 0 50 30Z" fill="url(#ticket)" stroke="#fffbd4" stroke-width="2"/>
+    <path d="M65 28L75 40L85 28M66 40H84M66 48H84M75 40V55" fill="none" stroke="#f08a1a" stroke-linecap="round" stroke-width="5"/>
+  </g>
+  <path d="M18 52Q64 83 110 52V94Q110 106 98 106H30Q18 106 18 94Z" fill="url(#wallet)" stroke="#ffa56c" stroke-width="2"/>
+  <circle cx="64" cy="78" r="17" fill="#af1626"/>
+  <circle cx="64" cy="75" r="17" fill="url(#coin)" stroke="#fff9ad" stroke-width="2"/>
+  <path d="M64 63L68 71L76 72L70 78L71 86L64 82L57 86L58 78L52 72L60 71Z" fill="#eb6c0d"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>雀喜自助麻将</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop stop-color="#95ed91"/><stop offset=".48" stop-color="#15c579"/><stop offset="1" stop-color="#007458"/></linearGradient>
+    <linearGradient id="edge" x2=".2" y2="1"><stop stop-color="#97ffe2"/><stop offset="1" stop-color="#18cfa2"/></linearGradient>
+    <linearGradient id="tile" x2=".45" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#fffceb"/><stop offset="1" stop-color="#ffedbe"/></linearGradient>
+    <linearGradient id="ink" x2=".2" y2="1"><stop stop-color="#ff6240"/><stop offset="1" stop-color="#d51d2c"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <g transform="rotate(-13 64 64)">
+    <rect x="29" y="28" width="73" height="87" rx="14" fill="#005848" opacity=".55"/>
+    <rect x="29" y="24" width="73" height="86" rx="14" fill="url(#edge)"/>
+    <rect x="27" y="19" width="74" height="85" rx="14" fill="#e1c793"/>
+    <rect x="26" y="15" width="74" height="85" rx="14" fill="url(#tile)" stroke="#fffdf2" stroke-width="2"/>
+    <path d="M42 43H84V71H42ZM63 30V86" fill="none" stroke="url(#ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M100 12Q101 23 111 24Q101 25 100 36Q98 25 89 24Q98 23 100 12M18 69Q19 76 25 77Q19 78 18 85Q17 78 11 77Q17 76 18 69" fill="#fff8bc"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <title>消费券</title>
+  <title>消费券-专项场景</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#ff9676"/><stop offset="50%" stop-color="#ff4957"/><stop offset="100%" stop-color="#c51a46"/></linearGradient>
     <linearGradient id="ticket" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#fffdf2"/><stop offset="100%" stop-color="#ffe2b8"/></linearGradient>
