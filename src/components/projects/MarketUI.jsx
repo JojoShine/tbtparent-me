@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { AppWindow, ArrowUpRight, Box, Database, NotebookPen, QrCode, Shield, Smartphone, Star, Terminal } from 'lucide-react'
+import { AppWindow, ArrowUpRight, Box, Database, Monitor, NotebookPen, QrCode, Shield, Smartphone, Star, Terminal } from 'lucide-react'
 import { getProjectQrCode } from '@/lib/project-qr-code'
 
 export const Market = createContext(null)
@@ -52,7 +52,7 @@ export function Favorite({ app, label }) {
     onClick={() => toggle(app.key)}><Star size={19} fill={saved ? 'currentColor' : 'none'} />{label && title}</button>
 }
 
-export function QRPanel({ app }) {
+export function QRImage({ app, download = false }) {
   const { zh } = useContext(Market)
   const [src, setSrc] = useState('')
   useEffect(() => {
@@ -61,11 +61,16 @@ export function QRPanel({ app }) {
       .catch(() => { if (live) setSrc(null) })
     return () => { live = false }
   }, [app])
+  if (!src) return <span>{src === null ? (zh ? '二维码暂不可用' : 'QR unavailable') : '…'}</span>
+  const image = <Image unoptimized src={src} width={192} height={192} alt={app.name + (zh ? ' 二维码' : ' QR code')} />
+  return download ? <a href={src} download={app.mobileQrUrl ? undefined : app.slug + '-qr.png'} target="_blank" rel="noopener noreferrer">{image}</a> : image
+}
+
+export function QRPanel({ app }) {
+  const { zh } = useContext(Market)
   return <div className="am-qr">
     <strong>{zh ? '扫码体验' : 'Scan on your phone'}</strong>
-    {src ? <a href={src} download={app.mobileQrUrl ? undefined : app.slug + '-qr.png'} target="_blank" rel="noopener noreferrer">
-      <Image unoptimized src={src} width={192} height={192} alt={app.name + (zh ? ' 二维码' : ' QR code')} />
-    </a> : <span>{src === null ? (zh ? '二维码暂不可用' : 'QR unavailable') : '…'}</span>}
+    <QRImage key={app.key} app={app} download />
     <span>{app.name}</span>
     {app.mobileUrl && <a href={app.mobileUrl} target="_blank" rel="noopener noreferrer">{zh ? '直接打开' : 'Open link'} <ArrowUpRight size={15} /></a>}
   </div>
@@ -73,15 +78,14 @@ export function QRPanel({ app }) {
 
 export function Launch({ app, large = false }) {
   const { zh, record, scan } = useContext(Market)
-  const external = app.mode === 'external'
-  const phone = app.mode === 'phone'
+  const external = app.mode !== 'phone'
   const action = app.url?.startsWith('https://www.npmjs.com/package/') ? 'npm'
-    : external ? (zh ? '访问' : 'Visit') : large ? (zh ? '打开应用' : 'Open app') : (zh ? '打开' : 'Open')
+    : app.mode === 'external' ? (zh ? '访问' : 'Visit') : large ? (zh ? '打开应用' : 'Open app') : (zh ? '打开' : 'Open')
   return <>
     {app.url && (external
       ? <a className="am-action" href={app.url} onClick={() => record(app.key)} target="_blank" rel="noopener noreferrer">{action} <ArrowUpRight size={14} /></a>
       : <Link className="am-action" href={'/projects?open=' + app.key} prefetch={false} onClick={() => record(app.key)}>
-          {phone ? <><span className="am-wide">{zh ? '电脑体验' : 'Try on PC'}</span><span className="am-small">{action}</span></> : action}
+          <span className="am-wide">{zh ? '电脑体验' : 'Try on PC'}</span><span className="am-small">{action}</span>
         </Link>)}
     {(app.mobileUrl || app.mobileQrUrl) && <button type="button" className={'am-scan' + (app.mobileUrl ? ' am-wide' : '')}
       onClick={() => scan(app)}><QrCode size={16} />{zh ? '扫码体验' : 'Scan QR'}</button>}
@@ -89,4 +93,4 @@ export function Launch({ app, large = false }) {
   </>
 }
 
-export const categoryIcons = { personal: NotebookPen, development: Terminal, data: Database, security: Shield, mobile: Smartphone, other: Box }
+export const categoryIcons = { desktop: Monitor, personal: NotebookPen, development: Terminal, data: Database, security: Shield, mobile: Smartphone, other: Box }

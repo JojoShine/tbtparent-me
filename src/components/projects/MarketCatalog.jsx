@@ -1,60 +1,26 @@
 'use client'
 
-import { useContext, useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowLeft, ArrowRight, ChevronRight, LayoutGrid, List, Search, Zap } from 'lucide-react'
-import { featured, selectApps } from '@/lib/app-market'
+import { useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Columns2, LayoutGrid, Search } from 'lucide-react'
+import { featured, hasMobileEntry, selectApps } from '@/lib/app-market'
 import { getProjectYear } from '@/lib/project-showcase'
 import ProjectYearFilter from './ProjectYearFilter'
-import { AppIcon, Favorite, Launch, Market } from './MarketUI'
+import MarketSection from './MarketShowcase'
+import { Market } from './MarketUI'
 
-function Card({ app }) {
-  const { zh } = useContext(Market)
-  return <article className="am-card">
-    <AppIcon app={app} />
-    <div className="am-copy">
-      <h3><Link href={app.detail} prefetch={false}>{app.name}</Link></h3>
-      <p>{app.summary}</p>
-    </div>
-    <Favorite app={app} />
-    <div className="am-buttons">
-      <Launch app={app} />
-      <Link className={'am-more' + (app.url || app.mobileQrUrl ? ' am-wide' : '')} prefetch={false} href={app.detail}>
-        {zh ? '查看详情' : 'Details'}<ChevronRight size={14} />
-      </Link>
-    </div>
-  </article>
-}
-
-function Spotlight() {
-  const { apps, zh } = useContext(Market)
-  const [index, setIndex] = useState(0)
-  const slides = ['qingwen','library','quiz'].map(slug => apps.find(app => app.slug === slug && app.url)).filter(Boolean)
-  if (!slides.length) return null
-  const app = slides[index % slides.length]
-  const survey = app.slug === 'qingwen'
-  return <section className={'am-banner am-' + app.slug} aria-label={zh ? '编辑推荐' : 'Featured'}>
-    {survey ? <Image src="/images/projects/qingwen/market.png" fill sizes="(max-width: 900px) 100vw, 80vw" loading="eager" alt="" />
-      : <AppIcon app={app} />}
-    <div className="am-banner-copy">
-      <small>{zh ? '编辑推荐' : 'Featured'}</small>
-      <h2>{app.name}</h2>
-      <p>{survey ? (zh ? '从创建问卷到收集反馈' : 'From surveys to feedback') : app.summary}</p>
-      <div className="am-buttons"><Launch large app={app} /><Link href={app.detail}>{zh ? '查看详情' : 'Details'}<ChevronRight size={16} /></Link></div>
-    </div>
-    {slides.length > 1 && <div className="am-arrows">
-      <button aria-label={zh ? '上一项' : 'Previous'} onClick={() => setIndex((index + slides.length - 1) % slides.length)}><ArrowLeft size={16} /></button>
-      <button aria-label={zh ? '下一项' : 'Next'} onClick={() => setIndex((index + 1) % slides.length)}><ArrowRight size={16} /></button>
-    </div>}
-  </section>
+function watchWidth(update) {
+  const media = window.matchMedia('(min-width: 768px)')
+  media.addEventListener('change', update)
+  return () => media.removeEventListener('change', update)
 }
 
 export default function MarketCatalog() {
   const { apps, group, groups, filters, favorites, recent, lang, zh } = useContext(Market)
   const [query, setQuery] = useState('')
   const [year, setYear] = useState('')
-  const [layout, setLayout] = useState('')
+  const [layout, setLayout] = useState('split')
+  const wide = useSyncExternalStore(watchWidth, () => window.matchMedia('(min-width: 768px)').matches, () => true)
+  const split = wide && layout === 'split'
   const [searching, setSearching] = useState(false)
   const input = useRef(null)
   const title = groups.find(g => g.id === group)?.title || filters.find(f => f.id === group)?.[lang] || groups[0].title
@@ -62,7 +28,10 @@ export default function MarketCatalog() {
   const results = selectApps(apps, group, query, group === 'recent' ? recent : favorites, year)
   const home = group === 'all' && !query.trim() && !year
   const popular = home ? featured.map(slug => results.find(app => app.slug === slug)).filter(Boolean) : []
-  const rest = results.filter(app => !popular.includes(app))
+  const ordered = [...popular, ...results.filter(app => !popular.includes(app))]
+  const desktop = group === 'mobile' ? [] : ordered.filter(app => app.pcUrl)
+  const mobile = group === 'desktop' ? [] : ordered.filter(hasMobileEntry)
+  const other = ordered.filter(app => !app.pcUrl && !hasMobileEntry(app))
 
   useEffect(() => {
     const shortcut = event => {
@@ -76,11 +45,7 @@ export default function MarketCatalog() {
     return () => window.removeEventListener('keydown', shortcut)
   }, [])
 
-  const toggleView = <div className="am-toggle">
-    <button aria-label={zh ? '网格视图' : 'Grid'} aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}><LayoutGrid size={18} /></button>
-    <button aria-label={zh ? '列表视图' : 'List'} aria-pressed={layout === 'list'} onClick={() => setLayout('list')}><List size={18} /></button>
-  </div>
-  return <div className={'am-catalog am-' + layout}>
+  return <div className={'am-catalog ' + (split ? 'am-split' : 'am-stacked')}>
     <header className="am-heading">
       <h1 className="am-wide">{title}</h1><h1 className="am-small">{zh ? '应用市场' : 'App Market'}</h1>
       <button className="am-small" aria-label={zh ? '搜索' : 'Search'} onClick={() => {
@@ -88,23 +53,22 @@ export default function MarketCatalog() {
         if (searching) { setQuery(''); setYear('') }
         else requestAnimationFrame(() => input.current?.focus())
       }}><Search /></button>
-      <div className="am-small">{toggleView}</div>
       <div className={'am-search' + (searching ? ' is-open' : '')}>
         <label><Search size={18} /><input type="search" ref={input} value={query} onChange={e => setQuery(e.target.value)}
           placeholder={zh ? '搜索应用或功能' : 'Search apps or features'} /><kbd>⌘ K</kbd></label>
         <ProjectYearFilter years={years} value={year} onChange={setYear} lang={lang} />
+        <div className="am-toggle am-wide">
+          <button aria-pressed={!split} onClick={() => setLayout('grid')}><LayoutGrid size={16} />{zh ? '分区' : 'Grid'}</button>
+          <button aria-pressed={split} onClick={() => setLayout('split')}><Columns2 size={16} />{zh ? '并排' : 'Split'}</button>
+        </div>
       </div>
     </header>
     <div className="am-results" key={[group, query, year, layout].join(':')} tabIndex={0} role="region" aria-label={zh ? '应用列表' : 'App list'}>
-      {home && <Spotlight />}
-      <div className="am-section">
-        <h2>{home && <Zap size={23} />}{home ? (zh ? '常用应用' : 'Popular apps') : (query || year ? (zh ? '搜索与筛选' : 'Results') : title)}</h2>
-        {!home && <span role="status">{results.length}</span>}
-        <div className="am-wide">{toggleView}</div>
+      <div className="am-groups">
+        {desktop.length > 0 && <MarketSection key={'pc-' + desktop.map(a => a.key)} device="desktop" apps={desktop} split={split} />}
+        {mobile.length > 0 && <MarketSection key={'phone-' + split + mobile.map(a => a.key)} device="mobile" apps={mobile} split={split} />}
       </div>
-      {popular.length > 0 && <div className="am-cards">{popular.map(app => <Card key={app.key} app={app} />)}</div>}
-      {home && rest.length > 0 && <div className="am-section"><h2>{zh ? '更多应用' : 'More apps'}</h2></div>}
-      <div className="am-cards">{rest.map(app => <Card key={app.key} app={app} />)}</div>
+      {other.length > 0 && <MarketSection key={'other-' + other.map(a => a.key)} device="other" apps={other} />}
       {!results.length && <p className="am-empty">{zh ? '暂无符合条件的应用' : 'No matching apps'}</p>}
     </div>
   </div>

@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Clock3, LayoutGrid, Star, X } from 'lucide-react'
 import { useLang } from '@/hooks/useLang'
-import { isAppCollection, marketApps } from '@/lib/app-market'
+import { hasMobileEntry, isAppCollection, marketApps } from '@/lib/app-market'
 import { projectCategories } from '@/lib/project-categories'
 import { AppIcon, Market, QRPanel, categoryIcons } from './MarketUI'
 import Workbench from './Workbench'
@@ -52,7 +52,12 @@ export default function ProjectsClient({ projects, children }) {
     { id: 'recent', title: zh ? '最近使用' : 'Recent', Icon: Clock3 },
     { id: 'favorites', title: zh ? '我的收藏' : 'Favorites', Icon: Star },
   ]
-  const filters = categories.filter(c => apps.some(a => a.category === c.id))
+  const devices = [
+    { id: 'desktop', zh: '电脑系统', en: 'Desktop' },
+    { id: 'mobile', zh: '移动应用', en: 'Mobile apps' },
+  ].filter(c => c.id === 'desktop' ? apps.some(a => a.pcUrl) : apps.some(hasMobileEntry))
+  const categoriesInUse = categories.filter(c => c.id !== 'mobile' && apps.some(a => a.category === c.id))
+  const filters = [...devices, ...categoriesInUse]
   const record = key => saveRecent([key, ...recent.filter(k => k !== key)].slice(0, 30))
   const toggle = key => saveFavorites(favorites.includes(key) ? favorites.filter(k => k !== key) : [key, ...favorites])
   const href = id => id === 'all' ? '/projects' : '/projects?group=' + id
@@ -81,11 +86,12 @@ export default function ProjectsClient({ projects, children }) {
               {filters.map(c => <option key={c.id} value={c.id}>{c[lang]}</option>)}
             </select>
           </nav>
-          <nav><small>{zh ? '分类' : 'Categories'}</small>{filters.map(c => item(c.id, c[lang], categoryIcons[c.id]))}</nav>
-          {recentApps.length > 0 && <nav><small>{zh ? '最近打开' : 'Recently opened'}</small>
+          {devices.length > 0 && <nav><small>{zh ? '使用设备' : 'Devices'}</small>{devices.map(c => item(c.id, c[lang], categoryIcons[c.id]))}</nav>}
+          <nav><small>{zh ? '分类' : 'Categories'}</small>{categoriesInUse.map(c => item(c.id, c[lang], categoryIcons[c.id]))}</nav>
+          {recentApps.length > 0 && <nav className="am-recent"><small>{zh ? '最近打开' : 'Recently opened'}</small>
             {recentApps.map(app => <Link key={app.key} onClick={() => record(app.key)}
-              href={app.mode === 'external' ? app.url : '/projects?open=' + app.key}
-              target={app.mode === 'external' ? '_blank' : undefined} rel="noopener noreferrer"><AppIcon app={app} />{app.name}</Link>)}
+              href={app.url}
+              target="_blank" rel="noopener noreferrer"><AppIcon app={app} />{app.name}</Link>)}
           </nav>}
         </aside>
         <div className="am-body">{children}</div>

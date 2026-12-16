@@ -6,6 +6,11 @@ import { isValidUrl } from './validate-url.js'
 
 const summaries = {
   qingwen: ['创建问卷与收集反馈', 'Create surveys and collect responses'],
+  ocula: ['API 发现与敏感数据追踪', 'API discovery and sensitive data tracking'],
+  'ant-eyes': ['Linux 服务器巡检与故障排查', 'Linux server checks and troubleshooting'],
+  wisp: ['Mac 纯文本与 Markdown 编辑器', 'Plain text and Markdown editor for Mac'],
+  wisper: ['双链笔记与知识复习', 'Linked notes and review'],
+  owl: ['企业级管理后台开发框架', 'Admin dashboard framework'],
   flowcraft: ['项目与任务协作', 'Coordinate projects and tasks'],
   datamesh: ['数据管理与分析', 'Manage and analyze data'],
 }
@@ -44,10 +49,18 @@ export function marketApps(projects, lang) {
   return projects.filter(raw => !isAppCollection(raw)).map(raw => projectApp(raw, lang)).filter(app => !app.archived)
 }
 
+export function hasMobileEntry(app) {
+  return Boolean(app.mobileUrl || (app.mobileQrUrl && !app.pcUrl))
+}
+
 export function selectApps(apps, group, query = '', keys = [], year = '') {
   const list = ['recent', 'favorites'].includes(group)
     ? keys.map(key => apps.find(app => app.key === key)).filter(Boolean)
-    : apps.filter(app => group === 'all' || app.category === group)
+    : apps.filter(app => {
+      if (group === 'desktop') return app.pcUrl
+      if (group === 'mobile') return hasMobileEntry(app)
+      return group === 'all' || app.category === group
+    })
   const term = query.trim().toLowerCase()
   return list.filter(app => (!year || getProjectYear(app) === Number(year)) &&
     (app.search + ' ' + app.summary).toLowerCase().includes(term))

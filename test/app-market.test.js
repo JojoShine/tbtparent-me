@@ -67,3 +67,16 @@ test('individual mobile services have their own detail, workbench, search and QR
     assert.equal(app.mobileQrUrl, '')
   }
 })
+
+test('device counts follow actual entrances and preserve products with only a landing page', () => {
+  const apps = marketApps([survey, mobile,
+    { id: 3, name_en: 'Documentation', pc_url: 'https://example.org/docs', demo_qr_url: '/code.png' },
+    { id: 4, name_en: 'Mini', demo_qr_url: '/mini.png' },
+    { id: 5, name_en: 'Both', pc_url: 'https://example.org/pc', mobile_url: 'https://example.org/mobile' },
+    { id: 6, name_en: 'custom_wechat_app' },
+  ], 'zh')
+  assert.deepEqual(selectApps(apps, 'desktop').map(a => a.id), [15, 3, 5])
+  assert.deepEqual(selectApps(apps, 'mobile').map(a => a.id), [2, 4, 5])
+  assert.deepEqual(selectApps(apps, 'desktop', '问').map(a => a.id), [15])
+  assert.deepEqual(selectApps(apps, 'all').filter(a => !a.pcUrl && !a.mobileUrl && !a.mobileQrUrl).map(a => a.id), [6])
+})
