@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>租房服务</title>
+  <defs>
+    <linearGradient id="bg" x2=".35" y2="1"><stop stop-color="#ffe887"/><stop offset=".5" stop-color="#ffa834"/><stop offset="1" stop-color="#ff5815"/></linearGradient>
+    <linearGradient id="key" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff1bc"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <defs>
+    <path id="shape" fill-rule="evenodd" d="M51 54a31 31 0 1 1 23 23L65 86H54V97H43V108H22V85ZM63 48L82 32L101 48H96V63H86V52H78V63H68V48Z"/>
+  </defs>
+  <use href="#shape" y="5" fill="#cc470b" opacity=".55"/>
+  <use href="#shape" fill="url(#key)"/>
+  <path d="M31 91L57 65" stroke="#ffc450" stroke-width="5" stroke-linecap="round"/>
+  <path d="M30 18Q32 32 46 34Q32 36 30 50Q28 36 14 34Q28 32 30 18M95 85Q96 94 105 95Q96 96 95 105Q94 96 85 95Q94 94 95 85" fill="#fffad0"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

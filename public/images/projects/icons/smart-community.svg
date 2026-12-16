@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>智慧社区</title>
+  <defs>
+    <linearGradient id="bg" x2=".35" y2="1"><stop stop-color="#9df5cd"/><stop offset=".5" stop-color="#22c898"/><stop offset="1" stop-color="#008172"/></linearGradient>
+    <linearGradient id="home" x2=".3" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#dcfff4"/></linearGradient>
+    <linearGradient id="leaf" x2=".4" y2="1"><stop stop-color="#efff76"/><stop offset="1" stop-color="#6ed942"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <circle cx="93" cy="31" r="14" fill="#ffe67e"/>
+  <path d="M16 99Q58 88 112 99L107 108H21Z" fill="#006954" opacity=".4"/>
+  <rect x="27" y="26" width="47" height="76" rx="7" fill="url(#home)"/>
+  <path d="M41 44h6m8 0h6M41 59h6m8 0h6M41 74h6" stroke="#22b695" stroke-width="8" stroke-linecap="round"/>
+  <path d="M58 69L84 47L110 69V96Q110 103 103 103H58Z" fill="url(#home)" stroke="#1cb88b" stroke-width="4"/>
+  <path d="M54 69L84 44L114 69" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M76 102V84a8 8 0 0 1 16 0v18" fill="#00a67b"/>
+  <path d="M12 99a14 14 0 0 1 10-16a16 16 0 0 1 31 4a12 12 0 0 1 11 12Q41 105 12 99" fill="url(#leaf)"/>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

@@ -48,7 +48,7 @@ test('installers and QR-only entries do not get an empty phone frame', () => {
 })
 
 test('individual mobile services have their own detail, workbench, search and QR destinations', () => {
-  const slugs = ['library', 'quiz', 'green-points', 'coupon', 'enrollment', 'policy-match', 'city-coupon', 'home-service', 'mahjong']
+  const slugs = ['library', 'quiz', 'green-points', 'coupon', 'enrollment', 'policy-match', 'city-coupon', 'home-service', 'mahjong', 'smart-community', 'first-aid', 'rental']
   const rows = slugs.map((slug, i) => ({
     id: 23 + i, category: 'mobile', name_en: slug, name_zh: i === 1 ? '通用答题' : slug,
     mobile_url: 'https://tbtparent.me/app-portfolio/' + slug,
@@ -56,7 +56,7 @@ test('individual mobile services have their own detail, workbench, search and QR
   const apps = marketApps([{ id: 2, name_en: 'app-portfolio' }, ...rows], 'zh')
   assert.deepEqual(apps.map(app => app.slug), slugs)
   const more = selectApps(apps, 'all').filter(app => !featured.includes(app.slug))
-  assert.deepEqual(more.map(app => app.slug), ['coupon', 'policy-match', 'city-coupon', 'home-service', 'mahjong'])
+  assert.deepEqual(more.map(app => app.slug), ['coupon', 'policy-match', 'city-coupon', 'home-service', 'mahjong', 'smart-community', 'first-aid', 'rental'])
   assert.deepEqual(selectApps(apps, 'mobile', '答题').map(a => a.key), ['24'])
   assert.deepEqual(selectApps(apps, 'favorites', '', ['2', '24', 'image-compressor']).map(a => a.key), ['24'])
   for (const [i, app] of apps.entries()) {
