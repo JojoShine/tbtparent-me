@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>零拍舞蹈工作室</title>
+  <defs>
+    <linearGradient id="wine" x2=".45" y2="1">
+      <stop stop-color="#d73744"/><stop offset=".6" stop-color="#a41624"/><stop offset="1" stop-color="#60111e"/>
+    </linearGradient>
+    <path id="zb" fill-rule="evenodd" d="M1 3h28l-2 6-16 15h14l-3 6H0l2-6L18 9H0Zm30 0h15q10 0 7 8-1 4-6 6 5 0 3 6-2 7-11 7H22Zm6 6-1.5 5h6q3 0 3.6-2.5.8-2.5-2.2-2.5Zm-3 10-1.6 5h6.5q3 0 3.8-2.5.7-2.5-2.3-2.5Z"/>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#wine)"/>
+  <path d="M9 102Q50 85 115 86L45 102L60 94Z" fill="#ff6651"/>
+  <g transform="translate(23 31) scale(1.8) skewX(-9)">
+    <use href="#zb" y="2" fill="#600a1c"/><use href="#zb" fill="#fff7ea"/>
+  </g>
+  <rect x=".75" y=".75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"/>
+</svg>

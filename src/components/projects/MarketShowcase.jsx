@@ -8,7 +8,7 @@ import { AppIcon, Favorite, Market, QRImage } from './MarketUI'
 
 const previews = new Set([
   'library', 'quiz', 'green-points', 'coupon', 'enrollment', 'policy-match',
-  'city-coupon', 'home-service', 'mahjong', 'smart-community', 'first-aid', 'rental',
+  'city-coupon', 'home-service', 'mahjong', 'smart-community', 'first-aid', 'rental', 'dance-studio',
 ])
 
 function PreviewLink({ app, children }) {
