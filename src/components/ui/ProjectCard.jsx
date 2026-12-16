@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
+import { getProductExploreUrl } from '@/lib/product-home'
 import { ArrowUpRight, Monitor, Play, Smartphone, Tv } from 'lucide-react'
 import { getProjectEntrypoints, shouldShowProjectVideo } from '@/lib/project-showcase'
 import ProjectEntrypoints from '@/components/ui/ProjectEntrypoints'
@@ -33,6 +34,7 @@ export default function ProjectCard({ project, fromHome = false }) {
   const [videoFailed, setVideoFailed] = useState(false)
   const TypeIcon = typeIconMap[project.project_type] || Monitor
   const isArchived = Boolean(project.archived)
+  const exploreUrl = getProductExploreUrl(project)
   const { mobileUrl, mobileQrUrl, pcUrl } = getProjectEntrypoints(project)
   const hasDemo = Boolean(mobileUrl || mobileQrUrl || pcUrl) && !isArchived
   const hasVideo = shouldShowProjectVideo(project) && !videoFailed
@@ -130,7 +132,9 @@ export default function ProjectCard({ project, fromHome = false }) {
             <span className="project-archived-action">项目已下架</span>
           ) : (
             <>
-              <ProjectEntrypoints project={project} lang={lang} />
+              {exploreUrl ? (
+                <a href={exploreUrl} target="_blank" rel="noopener noreferrer">{lang === 'zh' ? '查看作品' : 'View project'} <ArrowUpRight size={14} /></a>
+              ) : <ProjectEntrypoints project={project} lang={lang} />}
               <a href={detailUrl}>查看详情 <ArrowUpRight size={14} /></a>
               {project.github && (
                 <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub">

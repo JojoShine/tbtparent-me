@@ -16,7 +16,7 @@ const covers = [
   { aliases: ['Owl'], filename: 'owl.png', width: 1536, height: 1024 },
   { aliases: ['app-portfolio'], filename: 'app-portfolio.png', width: 1536, height: 1024 },
   { aliases: ['PasswordManager', 'password_manager'], filename: 'password-manager.png', width: 1672, height: 941 },
-  { aliases: ['ant-eyes'], filename: 'ant-eyes.png', width: 1536, height: 1024 },
+  { aliases: ['ant-eyes'], filename: 'ant-eyes-20261213-terminal.png', width: 1536, height: 1024 },
 ]
 
 async function main() {

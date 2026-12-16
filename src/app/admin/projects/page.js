@@ -535,7 +535,7 @@ export default function AdminProjects() {
           <div>
             <label style={labelStyle} htmlFor="demo-qr-upload">移动端入口二维码（二维码或小程序码原图，可选）</label>
             <p style={{ color: 'var(--muted)', fontSize: '0.8rem', marginBottom: '10px' }}>
-              移动端可填写链接或上传二维码；两者都有时使用原图扫码，并保留直接打开链接。PC 端填写网页链接。填写哪一端就展示哪一端，两端都有则同时展示，不受项目类型或访问设备影响。图片保持原样。
+              填写 tbtparent.me 的 HTTPS 移动网页地址后，电脑用户可在手机框里操作，也可扫码。外部地址提供跳转和扫码。上传二维码或小程序码后优先展示原图，只有图片时仅支持扫码。PC 端链接单独保留。
             </p>
             {editing.demo_qr_url && <img src={editing.demo_qr_url} alt="移动端入口二维码预览" style={{ display: 'block', width: '180px', height: '180px', objectFit: 'contain', background: '#fff', marginBottom: '10px' }} />}
             <input id="demo-qr-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleQrUpload} disabled={uploadingQr} />
