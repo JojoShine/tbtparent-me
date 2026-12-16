@@ -37,7 +37,35 @@ function AppRow({ app, mobile }) {
   </article>
 }
 
-function Showcase({ app, items, choose, setHover }) {
+function MobilePages({ strip, paging, children }) {
+  const start = useRef(null)
+  function begin(event) {
+    if (!paging || !event.isPrimary || event.button !== 0) return
+    start.current = { x: event.clientX, y: event.clientY }
+  }
+  function move(event) {
+    if (!start.current || !event.isPrimary) return
+    if (event.buttons && Math.abs(event.clientX - start.current.x) > 12) {
+      // Capture on the strip so a drag ending on an icon won't also open it.
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
+  }
+  function end(event) {
+    if (!start.current || !event.isPrimary) return
+    const dx = event.clientX - start.current.x
+    const dy = event.clientY - start.current.y
+    start.current = null
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) paging.turn(dx < 0 ? 1 : -1)
+  }
+  return <div className={strip ? 'am-strip' : 'am-mobile-list'} onPointerDown={begin} onPointerMove={move}
+    onPointerUp={end} onPointerCancel={() => { start.current = null }} onDragStart={event => event.preventDefault()}>
+    {strip && paging?.previous}
+    {children}
+    {strip ? paging?.next : paging && <div className="am-pages">{paging.previous}{paging.label}{paging.next}</div>}
+  </div>
+}
+
+function Showcase({ app, items, choose, setHover, paging }) {
   const { zh, scan } = useContext(Market)
   const visual = previews.has(app.slug)
     ? <Image key={app.key} className="am-shot" loading="eager" unoptimized src={'/images/projects/previews/' + app.slug + '.jpg'} width={390} height={844}
@@ -59,11 +87,13 @@ function Showcase({ app, items, choose, setHover }) {
         </div>
       </div>
     </div>
-    <div className="am-strip">
-      {items.map(item => <button key={item.key} title={item.name} aria-pressed={item.key === app.key} onClick={() => choose(item)}>
-        <AppIcon app={item} /><span>{zh ? item.name.replace('消费券-专项场景', '专项消费券').replace('消费券-通用场景', '通用消费券') : item.name}</span>
-      </button>)}
-    </div>
+    <MobilePages strip paging={paging}>
+      <div className="am-strip-items">
+        {items.map(item => <button key={item.key} title={item.name} aria-pressed={item.key === app.key} onClick={() => choose(item)}>
+          <AppIcon app={item} /><span>{zh ? item.name.replace('消费券-专项场景', '专项消费券').replace('消费券-通用场景', '通用消费券') : item.name}</span>
+        </button>)}
+      </div>
+    </MobilePages>
   </div>
 }
 
@@ -107,6 +137,14 @@ export default function MarketSection({ apps, device, split }) {
     setIndex(next)
     if (carousel) setPaused(true)
   }
+  const turn = direction => select(((page + pages + direction) % pages) * size)
+  const paging = pages > 1 ? {
+    turn,
+    label: <span>{zh ? '第 ' + (page + 1) + ' 页' : 'Page ' + (page + 1)}</span>,
+    previous: <button aria-label={zh ? '上一页' : 'Previous page'} onClick={() => turn(-1)}><ChevronLeft size={18} /></button>,
+    next: <button aria-label={zh ? '下一页' : 'Next page'} onClick={() => turn(1)}><ChevronRight size={18} /></button>,
+  } : null
+  const rows = <div className="am-rows">{items.map(app => <AppRow key={app.key} app={app} mobile={mobile} />)}</div>
   const label = mobile ? (zh ? '移动应用' : 'Mobile apps') : device === 'desktop' ? (zh ? '电脑系统' : 'Desktop') : (zh ? '其他项目' : 'Other projects')
   const Icon = mobile ? Smartphone : device === 'desktop' ? Monitor : Box
   const pauseLabel = paused ? (zh ? '继续轮播' : 'Resume rotation') : (zh ? '暂停轮播' : 'Pause rotation')
@@ -116,15 +154,11 @@ export default function MarketSection({ apps, device, split }) {
       {device !== 'other' && <small>{mobile ? (zh ? '选择应用，扫码体验' : 'Scan to try') : (zh ? '在新标签页打开' : 'Opens in a new tab')}</small>}
       <div className="am-pages">
         {carousel && <button aria-label={pauseLabel} title={pauseLabel} onClick={() => setPaused(!paused)}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>}
-        {pages > 1 && <>
-          <span>{zh ? '第 ' + (page + 1) + ' 页' : 'Page ' + (page + 1)}</span>
-          <button aria-label={zh ? '上一页' : 'Previous page'} onClick={() => select(((page + pages - 1) % pages) * size)}><ChevronLeft size={17} /></button>
-          <button aria-label={zh ? '下一页' : 'Next page'} onClick={() => select(((page + 1) % pages) * size)}><ChevronRight size={17} /></button>
-        </>}
+        {!mobile && paging && <>{paging.label}{paging.previous}{paging.next}</>}
       </div>
     </div>
     {mobile && split
-      ? <Showcase app={apps[index]} items={items} setHover={setHover} choose={app => select(apps.indexOf(app))} />
-      : <div className="am-rows">{items.map(app => <AppRow key={app.key} app={app} mobile={mobile} />)}</div>}
+      ? <Showcase paging={paging} app={apps[index]} items={items} setHover={setHover} choose={app => select(apps.indexOf(app))} />
+      : mobile ? <MobilePages paging={paging}>{rows}</MobilePages> : rows}
   </section>
 }

@@ -86,7 +86,7 @@ body:has(.am-home:not([hidden])) { height: 100dvh; overflow: hidden; }
     radial-gradient(ellipse at 23% 32%,#193e59,transparent 78%),#101215;
 }
 .am-shelf { display: flex; align-items: center; justify-content: space-evenly; gap: 10px; padding: clamp(22px,calc(8vh - 40px),34px) 12px; }
-.am-shot { width: min(43cqw,clamp(163px,calc(42dvh - 172px),218px)); aspect-ratio: 440 / 956; height: auto; object-fit: cover; border: 7px solid #080808; border-radius: 34px; box-shadow: 0 0 0 2px #797e82,0 0 0 4px #343638,0 15px 28px #0008; }
+.am-shot { width: min(43cqw,clamp(169px,calc(42dvh - 166px),224px)); height: auto; object-fit: contain; border: 8px solid #080808; border-radius: clamp(17px,4cqw,23px); box-shadow: 0 0 0 2px #797e82,0 0 0 4px #343638,0 15px 28px #0008; }
 .am-info { width: min(44cqw,215px); text-align: center; }
 .am-info h3 { font-size: clamp(20px,4.5cqw,25px); font-weight: 650; line-height: 1.25; }
 .am-info p { margin: 9px 0 20px; font-size: 13px; color: #c7cfd9; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -96,11 +96,22 @@ body:has(.am-home:not([hidden])) { height: 100dvh; overflow: hidden; }
 .am-preview-actions { display: flex; align-items: center; justify-content: center; gap: 17px; border-top: 1px solid #ffffff22; width: var(--qr); margin: 18px auto 0; padding-top: 16px; color: #ced5dd; font-size: 14px; }
 .am-preview-actions .am-fav { color: inherit; }
 .am-preview-actions [aria-pressed=true] { color: #82ebce; }
-.am-strip { --size: clamp(38px,8.4cqw,46px); display: flex; justify-content: space-evenly; padding: 19px 5px 16px; border-top: 1px solid var(--border); background: var(--surface); color: var(--subtle); }
-.am-strip button { display: grid; justify-items: center; grid-template-columns: minmax(0,1fr); width: 16%; gap: 11px; font-size: 12px; }
+.am-strip, .am-mobile-list { touch-action: pan-y pinch-zoom; user-select: none; }
+.am-mobile-list .am-pages { justify-content: center; padding-top: 14px; }
+.am-mobile-list .am-pages button { width: 40px; height: 40px; }
+.am-strip { --size: clamp(36px,7.8cqw,46px); display: flex; align-items: center; padding: 19px 5px 16px; border-top: 1px solid var(--border); background: var(--surface); color: var(--subtle); }
+.am-strip > button { display: grid; place-items: center; width: 36px; height: 48px; border-radius: 8px; }
+.am-strip > button:hover { background: var(--border); color: var(--fg); }
+.am-strip-items { flex: 1; display: flex; justify-content: space-evenly; min-width: 0; }
+.am-strip-items button { display: grid; justify-items: center; grid-template-columns: minmax(0,1fr); width: 16.66%; gap: 11px; font-size: 12px; }
 .am-strip span { max-width: 100%; }
 .am-strip [aria-pressed=true] .am-icon { outline: 2px solid var(--mint); outline-offset: 3px; }
 .am-empty { padding: 80px 0; text-align: center; color: var(--muted); }
+@container (max-width: 535px) {
+  .am-strip { padding-inline: 0; }
+  .am-strip > button { width: 32px; }
+  .am-strip-items button { font-size: 11px; }
+}
 @container (max-width: 475px) {
   .am-section small { display: none; }
   .am-row { gap: 10px; --size: 41px; }
