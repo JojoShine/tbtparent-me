@@ -5,11 +5,25 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Box, ChevronLeft, ChevronRight, Monitor, Pause, Play, ScanLine, Smartphone } from 'lucide-react'
 import { AppIcon, Favorite, Market, QRImage } from './MarketUI'
+import library from '../../../public/images/projects/previews/library.jpg'
+import quiz from '../../../public/images/projects/previews/quiz.jpg'
+import greenPoints from '../../../public/images/projects/previews/green-points.jpg'
+import coupon from '../../../public/images/projects/previews/coupon.jpg'
+import enrollment from '../../../public/images/projects/previews/enrollment.jpg'
+import policyMatch from '../../../public/images/projects/previews/policy-match.jpg'
+import cityCoupon from '../../../public/images/projects/previews/city-coupon.jpg'
+import homeService from '../../../public/images/projects/previews/home-service.jpg'
+import mahjong from '../../../public/images/projects/previews/mahjong.jpg'
+import smartCommunity from '../../../public/images/projects/previews/smart-community.jpg'
+import firstAid from '../../../public/images/projects/previews/first-aid.jpg'
+import rental from '../../../public/images/projects/previews/rental.jpg'
+import danceStudio from '../../../public/images/projects/previews/dance-studio.jpg'
 
-const previews = new Set([
-  'library', 'quiz', 'green-points', 'coupon', 'enrollment', 'policy-match',
-  'city-coupon', 'home-service', 'mahjong', 'smart-community', 'first-aid', 'rental', 'dance-studio',
-])
+const previews = {
+  library, quiz, 'green-points': greenPoints, coupon, enrollment,
+  'policy-match': policyMatch, 'city-coupon': cityCoupon, 'home-service': homeService, mahjong,
+  'smart-community': smartCommunity, 'first-aid': firstAid, rental, 'dance-studio': danceStudio,
+}
 
 function PreviewLink({ app, children }) {
   const { record } = useContext(Market)
@@ -67,8 +81,9 @@ function MobilePages({ strip, paging, children }) {
 
 function Showcase({ app, items, choose, setHover, paging }) {
   const { zh, scan } = useContext(Market)
-  const visual = previews.has(app.slug)
-    ? <Image key={app.key} className="am-shot" loading="eager" unoptimized src={'/images/projects/previews/' + app.slug + '.jpg'} width={390} height={844}
+  const preview = Object.hasOwn(previews, app.slug) && previews[app.slug]
+  const visual = preview
+    ? <Image key={app.key} className="am-shot" loading="eager" unoptimized src={preview} width={390} height={844}
         alt={app.name + (zh ? '首页' : ' home screen')} />
     : <AppIcon app={app} />
   return <div className="am-stage" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
