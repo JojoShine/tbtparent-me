@@ -30,6 +30,8 @@ const icons = {
   'first-aid': 'icons/first-aid.svg',
   rental: 'icons/rental.svg',
   'dance-studio': 'icons/dance-studio.svg',
+  'pet-service': 'icons/pet-service.svg',
+  sports: 'icons/sports.svg',
   'policy-match': 'icons/policy-match.svg',
   custom_wechat_app: 'icons/custom-wechat-app.svg',
   owl: 'icons/owl.svg',

@@ -18,11 +18,14 @@ import smartCommunity from '../../../public/images/projects/previews/smart-commu
 import firstAid from '../../../public/images/projects/previews/first-aid.jpg'
 import rental from '../../../public/images/projects/previews/rental.jpg'
 import danceStudio from '../../../public/images/projects/previews/dance-studio.jpg'
+import petService from '../../../public/images/projects/previews/pet-service.jpg'
+import sports from '../../../public/images/projects/previews/sports.jpg'
 
 const previews = {
   library, quiz, 'green-points': greenPoints, coupon, enrollment,
   'policy-match': policyMatch, 'city-coupon': cityCoupon, 'home-service': homeService, mahjong,
   'smart-community': smartCommunity, 'first-aid': firstAid, rental, 'dance-studio': danceStudio,
+  'pet-service': petService, sports,
 }
 
 function PreviewLink({ app, children }) {
