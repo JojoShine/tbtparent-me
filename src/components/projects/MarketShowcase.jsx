@@ -20,12 +20,14 @@ import rental from '../../../public/images/projects/previews/rental.jpg'
 import danceStudio from '../../../public/images/projects/previews/dance-studio.jpg'
 import petService from '../../../public/images/projects/previews/pet-service.jpg'
 import sports from '../../../public/images/projects/previews/sports.jpg'
+import canteen from '../../../public/images/projects/previews/canteen.jpg'
+import carCare from '../../../public/images/projects/previews/car-care.jpg'
 
 const previews = {
   library, quiz, 'green-points': greenPoints, coupon, enrollment,
   'policy-match': policyMatch, 'city-coupon': cityCoupon, 'home-service': homeService, mahjong,
   'smart-community': smartCommunity, 'first-aid': firstAid, rental, 'dance-studio': danceStudio,
-  'pet-service': petService, sports,
+  'pet-service': petService, sports, canteen, 'car-care': carCare,
 }
 
 function PreviewLink({ app, children }) {
