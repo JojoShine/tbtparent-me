@@ -22,12 +22,13 @@ import petService from '../../../public/images/projects/previews/pet-service.jpg
 import sports from '../../../public/images/projects/previews/sports.jpg'
 import canteen from '../../../public/images/projects/previews/canteen.jpg'
 import carCare from '../../../public/images/projects/previews/car-care.jpg'
+import aiQuote from '../../../public/images/projects/previews/ai-quote.jpg'
 
 const previews = {
   library, quiz, 'green-points': greenPoints, coupon, enrollment,
   'policy-match': policyMatch, 'city-coupon': cityCoupon, 'home-service': homeService, mahjong,
   'smart-community': smartCommunity, 'first-aid': firstAid, rental, 'dance-studio': danceStudio,
-  'pet-service': petService, sports, canteen, 'car-care': carCare,
+  'pet-service': petService, sports, canteen, 'car-care': carCare, 'ai-quote': aiQuote,
 }
 
 function PreviewLink({ app, children }) {
