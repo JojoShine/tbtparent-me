@@ -35,6 +35,8 @@ const icons = {
   canteen: 'icons/canteen.svg',
   'car-care': 'icons/car-care.svg',
   'ai-quote': 'icons/ai-quote.svg',
+  'haian-food': 'icons/haian-food.svg',
+  'haian-tour': 'icons/haian-tour.svg',
   'policy-match': 'icons/policy-match.svg',
   custom_wechat_app: 'icons/custom-wechat-app.svg',
   owl: 'icons/owl.svg',

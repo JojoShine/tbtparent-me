@@ -23,12 +23,15 @@ import sports from '../../../public/images/projects/previews/sports.jpg'
 import canteen from '../../../public/images/projects/previews/canteen.jpg'
 import carCare from '../../../public/images/projects/previews/car-care.jpg'
 import aiQuote from '../../../public/images/projects/previews/ai-quote.jpg'
+import haianFood from '../../../public/images/projects/previews/haian-food.jpg'
+import haianTour from '../../../public/images/projects/previews/haian-tour.jpg'
 
 const previews = {
   library, quiz, 'green-points': greenPoints, coupon, enrollment,
   'policy-match': policyMatch, 'city-coupon': cityCoupon, 'home-service': homeService, mahjong,
   'smart-community': smartCommunity, 'first-aid': firstAid, rental, 'dance-studio': danceStudio,
   'pet-service': petService, sports, canteen, 'car-care': carCare, 'ai-quote': aiQuote,
+  'haian-food': haianFood, 'haian-tour': haianTour,
 }
 
 function PreviewLink({ app, children }) {
