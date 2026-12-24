@@ -123,9 +123,16 @@ body:has(.am-home:not([hidden])) { height: 100dvh; overflow: hidden; }
   .am-pages span { margin: 0; font-size: 12px; }
 }
 @media (min-width: 768px) {
-  .am-home .am-sidebar { overflow-y: auto; scrollbar-width: thin; }
-  .am-home .am-sidebar nav { padding-block: 18px; }
-  .am-home .am-sidebar a { min-height: 39px; }
+  body:has(.am-shell:not([hidden])) .site-main + div { display: none; }
+  body:has(.am-shell:not([hidden])) { height: 100dvh; overflow: hidden; }
+  .site-main:has(.am-shell:not([hidden])) { min-height: 0; }
+  .site-page-shell:has(.am-shell:not([hidden])), .am-root:has(.am-shell:not([hidden])), .am-shell:not([hidden]) { height: 100%; min-height: 0; }
+  .am-shell { grid-template-rows: minmax(0, 1fr); }
+  .am-body { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .am-home .am-body { overflow: hidden; padding-bottom: 0; }
+  .am-sidebar { overflow-y: auto; scrollbar-width: thin; }
+  .am-sidebar nav { padding-block: 18px; }
+  .am-sidebar a { min-height: 39px; }
   .am-stacked .am-rows { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(410px,100%),1fr)); column-gap: 24px; }
   .am-mobile .am-row { --qr: 96px; height: 126px; font-size: 13px; }
   .am-mobile .am-row .am-code { width: var(--qr); flex: none; }
@@ -284,15 +291,15 @@ body:has(.am-expanded:not([hidden])) .site-main { z-index: 60; }
 }
 
 @media (min-width: 768px) and (max-height: 965px) {
-  .am-home .am-sidebar .am-recent { display: none; }
+  .am-sidebar .am-recent { display: none; }
 }
 @media (min-width: 768px) and (max-height: 748px) {
-  .am-home .am-sidebar nav { padding: 12px 0; gap: 2px; }
-  .am-home .am-sidebar a { min-height: 34px; }
-  .am-home .am-body, .am-home .am-sidebar { padding-top: 16px; }
+  .am-sidebar nav { padding: 12px 0; gap: 2px; }
+  .am-sidebar a { min-height: 34px; }
+  .am-body, .am-sidebar { padding-top: 16px; }
   .am-heading { margin-bottom: 14px; }
 }
 @media (max-height: 590px) and (min-width: 768px) {
-  .am-home .am-sidebar nav + nav { display: none; }
-  .am-home .am-sidebar select { display: block; background: var(--bg); min-height: 34px; }
+  .am-sidebar nav + nav { display: none; }
+  .am-sidebar select { display: block; background: var(--bg); min-height: 34px; }
 }

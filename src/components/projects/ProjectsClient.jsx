@@ -43,6 +43,7 @@ export default function ProjectsClient({ projects, children }) {
   const [recent, saveRecent] = useSavedKeys('market.recent')
   const [qr, scan] = useState(null)
   const dialog = useRef(null)
+  const body = useRef(null)
   const active = apps.find(app => app.key === params.get('open') && app.mode !== 'external')
   const collection = projects.find(isAppCollection)
   const collectionKey = collection ? String(collection.id) : null
@@ -67,6 +68,10 @@ export default function ProjectsClient({ projects, children }) {
   useEffect(() => {
     if (qr) dialog.current.showModal()
   }, [qr])
+
+  useEffect(() => {
+    if (body.current) body.current.scrollTop = 0
+  }, [pathname])
 
   function item(id, title, Icon) {
     return <Link key={id} href={href(id)} aria-current={group === id ? 'page' : undefined}>
@@ -94,7 +99,7 @@ export default function ProjectsClient({ projects, children }) {
               target="_blank" rel="noopener noreferrer"><AppIcon app={app} />{app.name}</Link>)}
           </nav>}
         </aside>
-        <div className="am-body">{children}</div>
+        <div ref={body} className="am-body">{children}</div>
       </div>
       <Workbench active={active} />
       <dialog ref={dialog} className="am-dialog" onClose={() => scan(null)} onClick={event => {
