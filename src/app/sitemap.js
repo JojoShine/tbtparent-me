@@ -1,7 +1,6 @@
 import { PUBLIC_ESSAY_STATUS } from '@/lib/site-features'
 import { prisma } from '@/lib/prisma'
 import { getLibraryPath } from '@/lib/public-routes'
-import { getProductHomePath } from '@/lib/product-home'
 
 export const dynamic = 'force-dynamic'
 
@@ -50,15 +49,10 @@ export default async function sitemap() {
 
   // 动态页面：项目
   let projectEntries = []
-  let productEntries = []
   try {
     const projects = await prisma.project.findMany({
       where: { deleted_at: null },
-      select: { id: true, name_zh: true, name_en: true, updatedAt: true },
-    })
-    productEntries = projects.flatMap(project => {
-      const path = getProductHomePath(project)
-      return path ? [{ url: `${SITE_URL}${path}`, lastModified: project.updatedAt?.toISOString() || now, changeFrequency: 'monthly', priority: 0.7 }] : []
+      select: { id: true, updatedAt: true },
     })
     projectEntries = projects.map(p => ({
       url: `${SITE_URL}/projects/${p.id}`,
@@ -82,5 +76,5 @@ export default async function sitemap() {
     }))
   } catch (e) {}
 
-  return [...staticEntries, ...blogEntries, ...projectEntries, ...productEntries, ...chapterEntries]
+  return [...staticEntries, ...blogEntries, ...projectEntries, ...chapterEntries]
 }

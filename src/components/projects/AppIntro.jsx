@@ -5,7 +5,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, Box, Circle, Database, Layers, Monitor, Share2, Shield, Smartphone, Workflow, ZoomIn } from 'lucide-react'
 import { getProjectCover, getProjectStatusLabel } from '@/lib/project-showcase'
-import { getProductHomePath } from '@/lib/product-home'
 import ImageLightbox, { IMAGE_ZOOM_CURSOR } from '@/components/ui/ImageLightbox'
 import ProjectOpenSourceBadge from '@/components/ui/ProjectOpenSourceBadge'
 import ProjectStatusBadge from '@/components/ui/ProjectStatusBadge'
@@ -19,7 +18,6 @@ export default function AppIntro({ app, fromHome = false }) {
   const [message, setMessage] = useState('')
   const [features, setFeatures] = useState(false)
   const cover = getProjectCover(app)
-  const landing = getProductHomePath(app)
   const alt = app.name + (zh ? ' 项目封面' : ' project cover')
   async function share() {
     const url = window.location.href
@@ -49,7 +47,6 @@ export default function AppIntro({ app, fromHome = false }) {
     <div className="am-switch">
       <button aria-pressed={!features} onClick={() => setFeatures(false)}>{zh ? '产品介绍' : 'Overview'}</button>
       {cover && !!app.capabilities.length && <button aria-pressed={features} onClick={() => setFeatures(true)}>{zh ? '功能预览' : 'Features'}</button>}
-      {landing && landing !== app.url && <a href={landing} target="_blank" rel="noopener noreferrer">{zh ? '产品主页' : 'Website'}<ArrowUpRight size={15} /></a>}
       {app.github && <a href={app.github} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={15} /></a>}
     </div>
     <div className={'am-overview' + (features ? ' am-features' : '')}>

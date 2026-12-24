@@ -1,7 +1,6 @@
 import { localizeProject } from './i18n-helpers.js'
 import { getProjectCategory } from './project-categories.js'
 import { getProjectEntrypoints, getProjectYear } from './project-showcase.js'
-import { getProductHomePath } from './product-home.js'
 import { isValidUrl } from './validate-url.js'
 
 const summaries = {
@@ -27,7 +26,7 @@ export function projectApp(raw, lang) {
   const entry = getProjectEntrypoints(project)
   const mobileUrl = isValidUrl(entry.mobileUrl) ? entry.mobileUrl : ''
   const pcUrl = isValidUrl(entry.pcUrl) ? entry.pcUrl : ''
-  const url = mobileUrl || pcUrl || getProductHomePath(raw) || ''
+  const url = mobileUrl || pcUrl || ''
   const site = url && new URL(url, 'https://tbtparent.me')
   const mobileSlug = mobileUrl && site.origin === 'https://tbtparent.me' && site.pathname.match(/^\/app-portfolio\/([a-z-]+)\/?$/)?.[1]
   const slug = mobileSlug || (raw.name_en || raw.name_zh || '').toLowerCase()
