@@ -1,47 +1,76 @@
 'use client'
 
-import { useSyncExternalStore, useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
-// 外部主题存储，在组件外部维护状态
-let currentTheme = typeof window !== 'undefined'
-  ? (localStorage.getItem('theme') || 'dark')
-  : 'dark'
+const query = '(prefers-color-scheme: dark)'
 const listeners = new Set()
+let media, timer, temporary
 
-function subscribe(cb) {
-  listeners.add(cb)
-  return () => { listeners.delete(cb) }
+function nextSwitch() {
+  const now = new Date()
+  const hour = now.getHours()
+  return now.setHours(hour < 7 ? 7 : hour < 20 ? 20 : 31, 0, 0, 0)
 }
 
-function getSnapshot() {
-  return currentTheme
+function preference() {
+  let value = temporary
+  if (!value) {
+    try {
+      value = { mode: localStorage.getItem('theme'), until: Number(localStorage.getItem('themeUntil')) }
+    } catch { return 'auto' }
+  }
+  return value.mode === 'system' || value.until > Date.now() ? value.mode : 'auto'
 }
 
-function getServerSnapshot() {
-  return 'dark'
+function snapshot() {
+  const mode = preference()
+  const hour = new Date().getHours()
+  const dark = mode === 'system' ? matchMedia(query).matches
+    : mode === 'auto' ? hour >= 20 || hour < 7 : mode === 'dark'
+  return mode + (dark ? ':dark' : ':light')
+}
+
+function refresh() {
+  clearTimeout(timer)
+  timer = setTimeout(refresh, nextSwitch() - Date.now())
+  document.documentElement.classList.toggle('dark', snapshot().endsWith(':dark'))
+  listeners.forEach(update => update())
+}
+
+function subscribe(update) {
+  listeners.add(update)
+  if (listeners.size === 1) {
+    media = matchMedia(query)
+    media.addEventListener('change', refresh)
+    window.addEventListener('storage', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    refresh()
+  }
+  return () => {
+    listeners.delete(update)
+    if (listeners.size) return
+    clearTimeout(timer)
+    media.removeEventListener('change', refresh)
+    window.removeEventListener('storage', refresh)
+    document.removeEventListener('visibilitychange', refresh)
+  }
+}
+
+function setTheme(mode) {
+  const until = mode === 'light' || mode === 'dark' ? nextSwitch() : 0
+  try {
+    localStorage.setItem('theme', mode)
+    localStorage.setItem('themeUntil', String(until))
+    temporary = undefined
+  } catch {
+    temporary = { mode, until }
+  }
+  refresh()
 }
 
 export function useTheme() {
-  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (mounted) {
-      document.documentElement.classList.toggle('dark', theme === 'dark')
-      localStorage.setItem('theme', theme)
-    }
-  }, [theme, mounted])
-
-  const toggleTheme = () => {
-    currentTheme = currentTheme === 'light' ? 'dark' : 'light'
-    localStorage.setItem('theme', currentTheme)
-    document.documentElement.classList.toggle('dark', currentTheme === 'dark')
-    listeners.forEach(listener => listener())
-  }
-
-  return { theme, toggleTheme, mounted }
+  const state = useSyncExternalStore(subscribe, snapshot, () => '')
+  const [mode, theme = 'light'] = state.split(':')
+  const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light')
+  return { theme, mode, toggleTheme, setTheme, mounted: !!state }
 }

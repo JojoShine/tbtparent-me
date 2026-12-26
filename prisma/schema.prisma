@@ -296,3 +296,10 @@ model PageView {
 
   @@index([date, kind])
 }
+
+model Inquiry {
+  id        Int      @id @default(autoincrement())
+  message   String   @db.VarChar(2000)
+  contact   String?  @db.VarChar(150)
+  createdAt DateTime @default(now())
+}

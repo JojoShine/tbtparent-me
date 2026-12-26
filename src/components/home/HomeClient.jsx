@@ -1,231 +1,72 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { ExternalLink, Mail, MessageCircle, Cat } from 'lucide-react'
+import { ArrowUpRight, MessageCircleMore } from 'lucide-react'
 import { useLang } from '@/hooks/useLang'
-import { localizedField, localizeProject } from '@/lib/i18n-helpers'
-import ProjectCard from '@/components/ui/ProjectCard'
+import { useTheme } from '@/hooks/useTheme'
+import { Market, QRImage } from '@/components/projects/MarketUI'
+import Contact, { Popup } from '@/components/inn/Contact'
+import Artwork from '@/components/inn/Artwork'
 
-// 图标映射
-const iconMap = {
-  github: Cat,
-  mail: Mail,
-  wechat: MessageCircle,
+const captions = {
+  'pet-service': ['爪邻', 'Paw Neighbor', '预约宠物洗护、上门喂养和寄养服务', 'Book pet grooming, home visits and boarding'],
+  'haian-tour': ['乐游海安', 'Explore Hai’an', '城市旅游与文化服务，一站式畅游海安', 'A local guide to Hai’an'],
+  wisp: ['Wisp', 'Wisp', '简洁高效的 Markdown 写作工具，专为专注而生', 'A distraction-free Markdown editor'],
 }
 
-// 动画配置
-const fadeUp = {
-  initial: { opacity: 0, y: 10 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.28, ease: 'easeOut' }
-}
+export default function HomeClient({ featured, count }) {
+  const zh = useLang().lang === 'zh'
+  const { toggleTheme } = useTheme()
+  const [scan, setScan] = useState(null)
 
-const stagger = {
-  animate: {
-    transition: {
-      staggerChildren: 0.06
-    }
-  }
-}
-
-export default function HomeClient({ home, socialLinks, projects }) {
-  const { lang, t } = useLang()
-  const [copied, setCopied] = useState(false)
-
-  const copyId = (id) => {
-    navigator.clipboard.writeText(id)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
-  }
-
-  const renderParagraph = (text) => {
-    // 处理「关于」链接、ID 复制、OPC 链接
-    const parts = text.split(/(「关于」|ID: 甜枣0818|ID：甜枣0818|OPC)/)
-    return parts.map((part, j) => {
-      if (part === '「关于」') {
-        return <span key={j}>&nbsp;&nbsp;<Link href="/about" style={{ fontWeight: 700, textDecoration: 'underline', color: 'var(--fg)' }}>关于</Link>&nbsp;&nbsp;</span>
-      }
-      if (part === 'ID: 甜枣0818' || part === 'ID：甜枣0818') {
-        return (
-          <span key={j} style={{ position: 'relative', display: 'inline-block' }}>
-            <button
-              onClick={() => copyId('甜枣0818')}
-              style={{ fontWeight: 600, color: 'var(--fg)', cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', textDecoration: 'underline dotted' }}
-              title="点击复制 ID"
-            >
-              {part}
-            </button>
-            {copied && <span style={{ position: 'absolute', top: '-24px', left: '50%', transform: 'translateX(-50%)', fontSize: '12px', color: 'var(--muted)', whiteSpace: 'nowrap' }}>已复制!</span>}
-          </span>
-        )
-      }
-      if (part === 'OPC') {
-        return (
-          <a key={j} href="https://baike.baidu.com/item/%E4%B8%80%E4%BA%BA%E5%85%AC%E5%8F%B8/67142772" target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600, textDecoration: 'underline', color: 'var(--fg)' }}>
-            OPC
+  return <div className="inn-page">
+    <section className="inn-hero inn-desk">
+      <div className="inn-copy">
+        <p className="inn-script">{zh ? '你好，我是 ' : 'Hello, I’m '}<i>tbtparent</i></p>
+        <h1>{zh ? '甜宝塔的技术客栈' : 'The Tech Inn'}<small>甜宝塔</small></h1>
+        <p>{zh ? '我是一名独立技术解决方案工程师。' : 'I’m an independent technology solutions engineer.'}<br />
+          {zh ? '设计、开发、运维、数据和 AI，都可以聊。' : 'Let’s talk design, software, operations, data or AI.'}</p>
+        <div className="inn-row">
+          <Contact><MessageCircleMore />{zh ? '和我聊聊' : 'Let’s talk'}</Contact>
+          <span className="inn-status">{zh ? '可接新项目' : 'Available for projects'}</span>
+        </div>
+      </div>
+      <div className="inn-illustration">
+        <Artwork name="desk" />
+        <button className="inn-lamp" title={zh ? '点台灯切换昼夜' : 'Toggle the lamp'} onClick={toggleTheme} />
+      </div>
+    </section>
+    <div className="inn-section">
+      <h2>{zh ? '客栈作品簿' : 'Selected work'}</h2>
+      <Link href="/projects">{zh ? '查看全部 ' + count + ' 个项目' : 'All ' + count + ' projects'} ↗</Link>
+    </div>
+    <div className="inn-grid">
+      {featured.map(app => {
+        const [cn, en, description, subtitle] = captions[app.slug]
+        const title = zh ? cn : en
+        const mobile = !!app.mobile_url
+        return <article key={app.key}>
+          <a className="inn-preview" data-app={app.slug} aria-label={title} href={app.url} target="_blank" rel="noopener noreferrer">
+            <Artwork name={app.slug} />
           </a>
-        )
-      }
-      return part
-    })
-  }
-
-  const name = localizedField(home, 'name', lang)
-  const nameZh = home.nameZh || ''
-  const title = localizedField(home, 'title', lang)
-  const bio = localizedField(home, 'bio', lang)
-
-  return (
-    <motion.div
-      className="site-page-reading pb-8 md:pb-20"
-      variants={stagger}
-      initial="initial"
-      animate="animate"
-    >
-      {/* 姓名区域 */}
-      <motion.section variants={fadeUp} style={{ padding: '16px 0' }}>
-        <h2 className="text-3xl md:text-5xl font-mono font-bold" style={{ color: 'var(--fg)', marginBottom: '8px' }}>
-          {name} {nameZh && <span style={{ color: 'var(--muted)', fontSize: '0.6em', fontWeight: 400 }}>({nameZh})</span>}
-        </h2>
-        <p className="text-base md:text-lg font-mono" style={{ color: 'var(--muted)', marginTop: '8px' }}>
-          {title}
-        </p>
-        
-        {/* 个人标签 */}
-        <div className="flex flex-wrap gap-2" style={{ marginTop: '20px' }}>
-          <span 
-            className="font-mono text-xs rounded inline-block" 
-            style={{ 
-              backgroundColor: 'var(--muted)', 
-              color: 'var(--bg)', 
-              fontWeight: 500,
-              padding: '4px 12px',
-              opacity: 0.8
-            }}
-          >
-            INTJ-A
-          </span>
-          <span 
-            className="font-mono text-xs rounded inline-block" 
-            style={{ 
-              backgroundColor: 'var(--muted)', 
-              color: 'var(--bg)', 
-              fontWeight: 500,
-              padding: '4px 12px',
-              opacity: 0.8
-            }}
-          >
-            摩羯
-          </span>
-          <span 
-            className="font-mono text-xs rounded inline-block" 
-            style={{ 
-              backgroundColor: 'var(--muted)', 
-              color: 'var(--bg)', 
-              fontWeight: 500,
-              padding: '4px 12px',
-              opacity: 0.8
-            }}
-          >
-            宅
-          </span>
-          <span 
-            className="font-mono text-xs rounded inline-block" 
-            style={{ 
-              backgroundColor: 'var(--muted)', 
-              color: 'var(--bg)', 
-              fontWeight: 500,
-              padding: '4px 12px',
-              opacity: 0.8
-            }}
-          >
-            铲屎官
-          </span>
-          <span 
-            className="font-mono text-xs rounded inline-block" 
-            style={{ 
-              backgroundColor: 'var(--muted)', 
-              color: 'var(--bg)', 
-              fontWeight: 500,
-              padding: '4px 12px',
-              opacity: 0.8
-            }}
-          >
-            王者荣耀
-          </span>
-        </div>
-      </motion.section>
-
-      {/* 简介 */}
-      <motion.section variants={fadeUp} style={{ padding: '16px 0' }}>
-        {bio.split('\n\n').map((paragraph, i, arr) => (
-          <p key={i} className="text-base leading-loose max-w-[80ch]" style={{ color: 'var(--fg)', marginBottom: i < arr.length - 1 ? '16px' : 0 }}>
-            {renderParagraph(paragraph)}
-          </p>
-        ))}
-      </motion.section>
-
-      {/* 社交链接 */}
-      <motion.section variants={fadeUp} style={{ padding: '24px 0' }}>
-        <h2 className="text-2xl font-mono font-bold" style={{ color: 'var(--fg)', marginBottom: '16px' }}>
-          {t('home.contact')}
-        </h2>
-        <div className="flex gap-4 md:gap-6 flex-wrap">
-          {socialLinks.map(link => {
-            const Icon = iconMap[link.icon]
-            return (
-              <a
-                key={link.id || link.name}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative flex items-center gap-2 font-mono hover:opacity-70 transition-opacity social-link"
-                style={{ color: 'var(--fg)' }}
-              >
-                {Icon && <Icon className="w-4 h-4" />}
-                {link.name}
-                <span
-                  className="absolute bottom-0 left-0 h-px w-0 transition-all duration-200 ease-out social-link-underline"
-                  style={{ backgroundColor: 'var(--fg)' }}
-                />
-              </a>
-            )
-          })}
-        </div>
-      </motion.section>
-
-      {/* 项目卡片 */}
-      {projects.length > 0 && (
-        <motion.section variants={fadeUp} style={{ padding: '24px 0' }}>
-          <h2 className="text-2xl font-mono font-bold" style={{ color: 'var(--fg)', marginBottom: '16px' }}>
-            {t('home.projects')}
-          </h2>
-          <div className="grid gap-4 md:gap-6">
-            {projects.map(project => (
-              <ProjectCard key={project.id} project={localizeProject(project, lang)} fromHome />
-            ))}
+          <div className="inn-caption">
+            <Link href={'/projects/' + app.key}>{title}</Link>
+            {mobile && <button className="inn-scan" onClick={() => setScan({ ...app, name: title })}>
+              {zh ? '扫码体验' : 'Scan'} <ArrowUpRight />
+            </button>}
+            <a className={mobile ? 'inn-touch' : ''} href={app.url} target="_blank" rel="noopener noreferrer">
+              {zh ? (mobile ? '直接体验' : '查看应用') : 'Open'} <ArrowUpRight />
+            </a>
           </div>
-          <Link
-            href="/projects"
-            className="inline-block font-mono text-sm relative hover:opacity-70 transition-opacity social-link"
-            style={{ color: 'var(--muted)', marginTop: '24px' }}
-          >
-            {t('home.viewAllProjects')}
-            <span
-              className="absolute bottom-0 left-0 h-px w-0 transition-all duration-200 ease-out social-link-underline"
-              style={{ backgroundColor: 'var(--muted)' }}
-            />
-          </Link>
-        </motion.section>
-      )}
-
-      <style jsx>{`
-        .social-link:hover .social-link-underline {
-          width: 100% !important;
-        }
-      `}</style>
-    </motion.div>
-  )
+          <p>{zh ? description : subtitle}</p>
+        </article>
+      })}
+    </div>
+    {scan && <Popup title={scan.name} onClose={() => setScan(null)}>
+      <p>{zh ? '手机扫码体验' : 'Scan on your phone'}</p>
+      <Market.Provider value={{ zh }}><QRImage app={scan} /></Market.Provider>
+      <Link href={'/projects?open=' + scan.key}>{zh ? '电脑预览' : 'Preview here'} ↗</Link>
+    </Popup>}
+  </div>
 }

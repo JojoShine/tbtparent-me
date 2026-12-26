@@ -7,6 +7,7 @@ import { usePathname, useRouter } from 'next/navigation'
 const navItems = [
   { label: '首页', path: '/admin/home' },
   { label: '访问统计', path: '/admin/traffic' },
+  { label: '项目留言', path: '/admin/inquiries' },
   { label: '作品', path: '/admin/projects' },
   { label: '工具', path: '/admin/tools' },
   { label: '书影', path: '/admin/archive' },

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Artwork from '@/components/inn/Artwork'
 import { useLang } from '@/hooks/useLang'
 import { ArrowLeft, RotateCcw, CheckCircle } from 'lucide-react'
 import GameRules from '@/components/ui/GameRules'
@@ -119,6 +120,7 @@ export default function GuessNumberPage() {
     const dl = _dl || dailyLimit
     const counts = dl.date === today ? dl.counts : {}
     const usedToday = counts[d] || 0
+    setInlineMsg('')
     setLevel(targetLevel)
     if (usedToday >= DAILY_MAX) {
       setSecretNumber('')
@@ -188,18 +190,19 @@ export default function GuessNumberPage() {
 
   return (
     <div
-      className="max-w-3xl"
-      style={{ margin: '0 auto', minHeight: '100vh', padding: '0 16px 32px' }}
+      className="inn-game inn-numbers max-w-3xl"
+      style={{ margin: '0 auto', paddingBottom: '32px' }}
     >
       {/* 头部 */}
-      <div style={{ marginBottom: '24px' }}>
+      <div className="inn-game-head">
+        <Artwork name="guess-number" />
         <Link
           href="/game"
           className="inline-flex items-center gap-2 font-mono text-sm relative hover:opacity-70 transition-opacity social-link"
           style={{ color: 'var(--muted)', marginBottom: '24px' }}
         >
           <ArrowLeft className="w-4 h-4" />
-          {lang === 'zh' ? '返回游戏' : 'Back'}
+          {lang === 'zh' ? '返回游戏角' : 'Back'}
           <span className="absolute bottom-0 left-0 h-px w-0 transition-all duration-200 ease-out social-link-underline" style={{ backgroundColor: 'var(--muted)' }} />
         </Link>
 
@@ -222,10 +225,11 @@ export default function GuessNumberPage() {
       </div>
 
       {/* 关卡选择 */}
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
+      <div className="number-levels">
         {LEVELS.map((lvl, idx) => (
           <button
             key={idx}
+            aria-pressed={level === idx}
             onClick={() => startNewGame(idx)}
             className="font-mono text-xs"
             style={{
@@ -244,21 +248,14 @@ export default function GuessNumberPage() {
         ))}
       </div>
 
-      {/* 计时器 */}
-      <div className="font-mono text-sm" style={{ color: 'var(--muted)', marginBottom: '16px' }}>
-        {formatTime(timer)}
-      </div>
-
-      {/* 操作提示 */}
-      <div className="font-mono text-xs" style={{ color: 'var(--muted)', marginBottom: '12px' }}>
-        {lang === 'zh' 
-          ? `从0-9中输入${digits}位无重复数字，反馈 xAyB` 
-          : `Enter ${digits} unique digits from 0-9, get xAyB feedback`}
+      <div className="number-info text-xs">
+        <span>{lang === 'zh' ? `点击数字盘，输入${digits}位不重复的数字` : `Tap to enter ${digits} unique digits`}</span>
+        <span>{formatTime(timer)}</span>
       </div>
 
       {/* 猜测历史 */}
       {guessHistory.length > 0 && (
-        <div style={{ marginBottom: '20px' }}>
+        <div className="number-history">
           <div className="font-mono text-sm font-bold" style={{ color: 'var(--fg)', marginBottom: '12px' }}>
             {lang === 'zh' ? '猜测记录' : 'Guess History'}
           </div>
@@ -276,12 +273,8 @@ export default function GuessNumberPage() {
               <div className="font-mono text-xs md:text-sm" style={{ color: 'var(--muted)' }}>
                 #{index + 1}
               </div>
-              <div className="font-mono text-base md:text-lg font-bold" style={{ color: 'var(--fg)', letterSpacing: '2px' }}>
-                {item.guess}
-              </div>
-              <div className="font-mono text-xs md:text-sm font-bold" style={{ color: 'var(--fg)' }}>
-                {item.feedback}
-              </div>
+              <strong>{item.guess}</strong>
+              <output>{item.feedback}</output>
             </div>
           ))}
         </div>
@@ -336,54 +329,28 @@ export default function GuessNumberPage() {
         const counts = dailyLimit.date === today ? dailyLimit.counts : {}
         return (counts[digits] || 0) < DAILY_MAX
       })() && (
-        <form onSubmit={handleSubmit} className="mt-8">
+        <form onSubmit={handleSubmit} className="number-form" style={{ '--digits': digits }}>
           <div className="mb-5">
-            <input
-              type="text"
-              value={userInput}
-              onChange={(e) => {
-                const val = e.target.value.replace(/[^0-9]/g, '').slice(0, digits)
-                setUserInput(val)
-                setInlineMsg('')
-              }}
-              placeholder={lang === 'zh' ? `输入${digits}位无重复数字...` : `Enter ${digits} unique digits...`}
-              maxLength={digits}
-              className="font-mono text-lg"
-              style={{
-                width: '100%',
-                maxWidth: '320px',
-                margin: '0 auto',
-                display: 'block',
-                padding: '0',
-                border: 'none',
-                outline: 'none',
-                textAlign: 'center',
-                backgroundColor: 'transparent',
-                color: 'var(--fg)',
-                fontSize: '1.5rem',
-                letterSpacing: '8px',
-                fontFamily: 'monospace',
-              }}
-            />
-            
-            {/* 底部横线 */}
-            <div style={{
-              display: 'flex',
-              gap: '8px',
-              justifyContent: 'center',
-              marginTop: '8px',
-            }}>
-              {Array.from({ length: digits }).map((_, index) => (
-                <div
-                  key={index}
-                  style={{
-                    width: '60px',
-                    height: '2px',
-                    backgroundColor: userInput[index] ? 'var(--fg)' : 'var(--border)',
-                    transition: 'background-color 0.15s',
+            <div className="number-case">
+              <div className="game-slots">
+                {Array.from({ length: digits }, (_, index) => (
+                  <span key={index} className="number-wheel" aria-hidden="true" data-active={index === userInput.length}>
+                    {!userInput[index] && '?'}
+                  </span>
+                ))}
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  aria-label={lang === 'zh' ? '输入数字' : 'Enter digits'}
+                  value={userInput}
+                  onChange={(e) => {
+                    setUserInput(e.target.value.replace(/[^0-9]/g, '').slice(0, digits))
+                    setInlineMsg('')
                   }}
+                  maxLength={digits}
+                  autoComplete="off"
                 />
-              ))}
+              </div>
             </div>
 
             {/* 实时重复提示 */}
@@ -409,7 +376,7 @@ export default function GuessNumberPage() {
             )}
           </div>
 
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+          <div className="game-guess-actions">
             <button
               type="submit"
               disabled={!userInput || userInput.length !== digits || new Set(userInput.split('')).size !== digits}

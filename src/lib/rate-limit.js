@@ -21,10 +21,10 @@ function getToday() {
  * @param {number} dailyLimit - 每日限额
  * @returns {{ allowed: boolean, remaining: number }}
  */
-export function checkRateLimit(request, dailyLimit) {
+export function checkRateLimit(request, dailyLimit, scope = 'tools') {
   const ip = getIP(request)
   const today = getToday()
-  const key = `${ip}_${today}`
+  const key = `${scope}_${ip}_${today}`
   const entry = limitMap.get(key) || { count: 0 }
 
   if (entry.count >= dailyLimit) {

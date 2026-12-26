@@ -1,14 +1,18 @@
 import "./globals.css";
+import "@/components/inn/inn.css";
 
 // 在 React hydrate 前同步设置主题和语言，避免闪烁
 const initScript = `
   (function() {
     try {
       var theme = localStorage.getItem('theme');
-      // 默认暗黑模式：只有明确设置为 light 才不加 dark class
-      if (!theme || theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
+      var until = Number(localStorage.getItem('themeUntil'));
+    } catch(e) {}
+    var hour = new Date().getHours();
+    var dark = theme === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches
+      : until > Date.now() ? theme === 'dark' : hour >= 20 || hour < 7;
+    document.documentElement.classList.toggle('dark', dark);
+    try {
       var lang = localStorage.getItem('lang');
       if (!lang) {
         var browserLang = navigator.language || (navigator.languages && navigator.languages[0]) || 'zh';
@@ -20,6 +24,7 @@ const initScript = `
 `;
 
 const SITE_URL = 'https://tbtparent.me'
+const SITE_DESCRIPTION = '甜宝塔的技术客栈。独立技术解决方案工程师，提供软件开发、网络工程、系统运维、信息安全、数据治理与建模、人工智能与大模型、嵌入式技术服务。也欢迎体验应用、阅读原创小说和玩小游戏。'
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -27,7 +32,7 @@ export const metadata = {
     default: '甜宝塔家长 | tbtparent',
     template: '%s | 甜宝塔家长',
   },
-  description: '极简黑白个人站 - 作品展示、在线工具、小游戏。涵盖运维、开发、AI、数据等领域。',
+  description: SITE_DESCRIPTION,
   keywords: ['tbtparent', '甜宝塔家长', '个人作品', '运维', '开发', 'AI', '在线工具', '小游戏'],
   authors: [{ name: 'tbtparent', url: SITE_URL }],
   creator: 'tbtparent',
@@ -46,13 +51,13 @@ export const metadata = {
     url: SITE_URL,
     siteName: '甜宝塔家长',
     title: '甜宝塔家长 | tbtparent',
-    description: '极简黑白个人站 - 作品展示、在线工具、小游戏',
+    description: SITE_DESCRIPTION,
     images: [{ url: '/assets/logo.jpg', width: 512, height: 512, alt: '甜宝塔家长' }],
   },
   twitter: {
     card: 'summary',
     title: '甜宝塔家长 | tbtparent',
-    description: '极简黑白个人站 - 作品展示、在线工具、小游戏',
+    description: SITE_DESCRIPTION,
     images: ['/assets/logo.jpg'],
   },
   icons: {
@@ -64,8 +69,8 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: '#fff6eb' },
+    { media: '(prefers-color-scheme: dark)', color: '#211610' },
   ],
 };
 
@@ -89,7 +94,7 @@ export default function RootLayout({ children }) {
               name: '甜宝塔家长',
               alternateName: 'tbtparent',
               url: SITE_URL,
-              description: '极简黑白个人站 - 作品展示、在线工具、小游戏',
+              description: SITE_DESCRIPTION,
               author: { '@type': 'Person', name: 'tbtparent', url: SITE_URL },
               potentialAction: {
                 '@type': 'SearchAction',

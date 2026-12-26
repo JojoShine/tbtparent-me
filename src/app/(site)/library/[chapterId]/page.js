@@ -35,13 +35,7 @@ export default function ChapterPage() {
           if (novelFound) {
             setNovel(novelFound)
             
-            // 获取该小说的所有章节（用于上下章导航）
-            const novelChapters = await fetch(`/api/archive/chapters?novelId=${novelFound.id}`).then(r => r.json())
-            if (Array.isArray(novelChapters)) {
-              // 按 chapter_number 升序排序
-              const sorted = novelChapters.sort((a, b) => a.chapter_number - b.chapter_number)
-              setAllChapters(sorted)
-            }
+            setAllChapters([...novelFound.chapters].sort((a, b) => a.chapter_number - b.chapter_number))
           }
         }
         setLoading(false)
@@ -76,7 +70,7 @@ export default function ChapterPage() {
   const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentIndex + 1] : null
 
   return (
-    <div className="max-w-4xl pb-8 md:pb-12" style={{ margin: '0 auto' }}>
+    <div className="inn-reader max-w-3xl pb-8 md:pb-12" style={{ margin: '0 auto' }}>
       {/* 返回按钮 */}
       <button
         onClick={() => router.push(getLibraryPath())}
@@ -101,7 +95,7 @@ export default function ChapterPage() {
           <line x1="19" y1="12" x2="5" y2="12" />
           <polyline points="12 19 5 12 12 5" />
         </svg>
-        {lang === 'zh' ? '返回书影' : 'Back to Library'}
+        {lang === 'zh' ? '返回创作空间' : 'Stories & Games'}
       </button>
 
       {/* 小说标题 */}
@@ -113,10 +107,9 @@ export default function ChapterPage() {
 
       {/* 章节标题 */}
       <h1
-        className="font-mono font-bold"
+        className="font-mono font-bold text-2xl md:text-3xl"
         style={{
           color: 'var(--fg)',
-          fontSize: '1.5rem',
           marginBottom: '16px',
           lineHeight: 1.3,
         }}
@@ -215,7 +208,7 @@ export default function ChapterPage() {
         .chapter-content h2 { font-family: monospace; font-weight: 700; font-size: 1.3rem; margin: 1.8rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
         .chapter-content h3 { font-family: monospace; font-weight: 700; font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
         .chapter-content h4 { font-family: monospace; font-weight: 600; font-size: 1rem; margin: 1.2rem 0 0.4rem; }
-        .chapter-content p { margin: 1rem 0; font-size: 0.95rem; white-space: pre-wrap; }
+        .chapter-content p { margin: 1rem 0; white-space: pre-wrap; }
         .chapter-content ul, .chapter-content ol { margin: 0.6rem 0; padding-left: 1.5rem; }
         .chapter-content li { margin: 0.3rem 0; font-size: 0.95rem; }
         .chapter-content a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }

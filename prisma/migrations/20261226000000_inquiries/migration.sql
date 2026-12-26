@@ -1,0 +1,6 @@
+CREATE TABLE "Inquiry" (
+    "id" SERIAL PRIMARY KEY,
+    "message" VARCHAR(2000) NOT NULL,
+    "contact" VARCHAR(150),
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

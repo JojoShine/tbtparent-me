@@ -3,11 +3,12 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Search } from 'lucide-react'
-import ThemeToggle from '@/components/ui/ThemeToggle'
+import { Menu, X, Search, ArrowLeft, ArrowUpRight } from 'lucide-react'
 import Logo from '@/components/ui/Logo'
+import ThemeToggle from '@/components/ui/ThemeToggle'
+import Contact from '@/components/inn/Contact'
 import LanguageSwitch from '@/components/ui/LanguageSwitch'
-import GithubIcon from '@/components/ui/GithubIcon'
+import { useTheme } from '@/hooks/useTheme'
 import { useLang } from '@/hooks/useLang'
 import { BUILTIN_TOOLS as builtinTools, getToolPath } from '@/lib/tool-catalog'
 import { isAppCollection } from '@/lib/app-market'
@@ -15,148 +16,65 @@ import { getLibraryPath } from '@/lib/public-routes'
 
 export default function Navbar() {
   const pathname = usePathname()
-  const { t } = useLang()
+  const zh = useLang().lang === 'zh'
+  const { mode, setTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  
+  const menu = useRef(null)
+  const homeLabel = pathname.startsWith('/projects')
+    ? <span className="inline-flex items-center gap-1 whitespace-nowrap text-[var(--accent)]">
+        <ArrowLeft size="1em" aria-hidden="true" />{zh ? '返回首页' : 'Home'}
+      </span>
+    : (zh ? '技术客栈' : 'Studio')
   const navItems = [
-    { key: 'nav.home', path: '/' },
-    { key: 'nav.projects', path: '/projects' },
-    { key: 'nav.tools', path: '/tools' },
-    { key: 'nav.game', path: '/game' },
-    { key: 'nav.hobbies', path: getLibraryPath() },
-    { key: 'nav.blog', path: '/blog' },
+    ['/', homeLabel, pathname === '/'],
+    [getLibraryPath(), zh ? '创作空间' : 'Stories & Games', /^\/(library|game)(\/|$)/.test(pathname)],
+    ['/services', zh ? '技术服务' : 'Services'],
+    ['/about', zh ? '关于我' : 'About'],
+    ['/blog', zh ? '随笔' : 'Essays'],
   ]
+  useEffect(() => {
+    if (!menuOpen) return
+    const outside = e => { if (!menu.current?.contains(e.target)) setMenuOpen(false) }
+    const escape = e => { if (e.key === 'Escape') setMenuOpen(false) }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [menuOpen])
 
-  const isActive = path => pathname === path || ((path === '/projects' || path === '/blog') && pathname.startsWith(path + '/'))
-
-  // 点击导航链接后关闭菜单
-  const handleNavClick = () => setMenuOpen(false)
-
-  return (
-    <>
-      <nav className="z-50 flex justify-between items-center navbar-padding" style={{
-        backgroundColor: 'var(--bg)'
-      }}>
-        <Logo />
-        
-        {/* 桌面端导航 */}
-        <div className="hidden xl:flex gap-8 items-center shrink-0">
-          {navItems.map(item => (
-            <Link
-              key={item.path}
-              href={item.path}
-              className="relative transition-colors hover:opacity-70 font-mono flex items-center"
-              style={{
-                color: isActive(item.path) ? 'var(--fg)' : 'var(--muted)',
-                fontSize: '0.9rem',
-                height: '32px',
-                lineHeight: '1',
-              }}
-            >
-              <span className="relative" style={{ lineHeight: '1.4' }}>
-                {t(item.key)}
-                {isActive(item.path) && (
-                  <span className="absolute left-0 right-0 h-0.5" style={{ backgroundColor: 'var(--fg)', bottom: '-4px' }} />
-                )}
-              </span>
-            </Link>
-          ))}
-          <LanguageSwitch />
-
-          <a
-            href="https://github.com/JojoShine"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="GitHub"
-            className="flex items-center justify-center hover:opacity-70 transition-opacity cursor-pointer"
-            style={{ color: 'var(--fg)', width: '32px', height: '32px' }}
-          >
-            <GithubIcon />
-          </a>
-          <ThemeToggle />
-          <a
-            href="/api/rss"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="RSS Feed"
-            className="flex items-center justify-center hover:opacity-70 transition-opacity cursor-pointer"
-            style={{ color: 'var(--fg)', width: '32px', height: '32px' }}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 11a9 9 0 0 1 9 9" />
-              <path d="M4 4a16 16 0 0 1 16 16" />
-              <circle cx="5" cy="19" r="1" />
-            </svg>
-          </a>
-
-          {/* 搜索按钮 */}
-          <button
-            onClick={() => setSearchOpen(true)}
-            title="搜索"
-            className="flex items-center justify-center hover:opacity-70 transition-opacity cursor-pointer"
-            style={{ color: 'var(--fg)', width: '32px', height: '32px' }}
-          >
-            <Search className="w-[18px] h-[18px]" />
+  const links = navItems.map(([path, label, active]) =>
+    <Link key={path} href={path} onClick={() => setMenuOpen(false)}
+      aria-current={(active ?? pathname.startsWith(path)) ? 'page' : undefined}>{label}</Link>)
+  return <>
+    <header className="inn-header">
+      <Logo />
+      <nav>{links}</nav>
+      <div className="inn-actions">
+        <ThemeToggle />
+        <Contact>{zh ? '聊聊需求' : 'Contact'} <ArrowUpRight size={18} /></Contact>
+        <div ref={menu} className="inn-extra">
+          <button aria-label={zh ? '更多菜单' : 'Menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X /> : <Menu />}
           </button>
+          {menuOpen && <div className="inn-menu">
+            <button onClick={() => { setMenuOpen(false); setSearchOpen(true) }}><Search size={17} />{zh ? '搜索' : 'Search'}</button>
+            <label><input type="checkbox" checked={mode === 'system'}
+              onChange={e => setTheme(e.target.checked ? 'system' : 'auto')} />{zh ? '跟随系统主题' : 'Use system theme'}</label>
+            {mode !== 'system' && <button disabled={mode === 'auto'} onClick={() => setTheme('auto')}>
+              {mode === 'auto' ? (zh ? '20:00 – 07:00 深色' : 'Dark 20:00 – 07:00') : (zh ? '恢复定时切换' : 'Resume schedule')}
+            </button>}
+            <LanguageSwitch />
+            <a href="https://github.com/JojoShine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="/api/rss">RSS ↗</a>
+          </div>}
         </div>
-
-        {/* 移动端汉堡菜单按钮 */}
-        <button
-          className="xl:hidden p-2 -mr-2"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="菜单"
-          style={{ color: 'var(--fg)' }}
-        >
-          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </nav>
-
-      {/* 移动端菜单 */}
-      {menuOpen && (
-        <div
-          className="mobile-nav-panel xl:hidden fixed inset-0 z-40"
-          style={{ backgroundColor: 'var(--bg)' }}
-        >
-          <div className="flex flex-col" style={{ padding: '24px 24px 0' }}>
-            {navItems.map(item => (
-              <Link
-                key={item.path}
-                href={item.path}
-                onClick={handleNavClick}
-                className="py-3 border-b transition-colors"
-                style={{
-                  color: isActive(item.path) ? 'var(--fg)' : 'var(--muted)',
-                  borderColor: 'var(--border)',
-                  fontWeight: isActive(item.path) ? 700 : 400,
-                }}
-              >
-                {t(item.key)}
-              </Link>
-            ))}
-            <div className="flex items-center gap-4 py-4">
-              <LanguageSwitch />
-              <ThemeToggle />
-              <button
-                onClick={() => {
-                  setSearchOpen(true)
-                  setMenuOpen(false)
-                }}
-                title="搜索"
-                className="p-2 hover:opacity-70 transition-opacity cursor-pointer"
-                style={{ color: 'var(--fg)' }}
-              >
-                <Search className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-      
-      {/* 搜索弹窗 */}
-      {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
-    </>
-  )
+      </div>
+    </header>
+    {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
+  </>
 }
 
 // 搜索弹窗组件

@@ -3,8 +3,10 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { ExternalLink, Play, BookOpen, FileText, ChevronDown, ChevronUp, Film, X } from 'lucide-react'
+import { ExternalLink, Play, BookOpen, Feather, PanelsTopLeft, Clapperboard, List, Gamepad2, Film, X } from 'lucide-react'
 import { useLang } from '@/hooks/useLang'
+import GameShelf from '@/components/inn/GameShelf'
+import Artwork from '@/components/inn/Artwork'
 import EmptyState from '@/components/ui/EmptyState'
 import { getLibraryPath } from '@/lib/public-routes'
 
@@ -24,8 +26,7 @@ export default function LibraryPage() {
   const [novels, setNovels] = useState([])
   const [mangas, setMangas] = useState([])
   const [loaded, setLoaded] = useState(false)
-  const [activeCategory, setActiveCategory] = useState('novels')
-  const [activeMangaId, setActiveMangaId] = useState(null)
+  const [activeCategory, setActiveCategory] = useState('all')
   const [mangaPage, setMangaPage] = useState(1)
   const mangaPageSize = 20
   const [playingEpisode, setPlayingEpisode] = useState(null)
@@ -57,82 +58,55 @@ export default function LibraryPage() {
         episodes: manga.episodes ? manga.episodes.sort((a, b) => a.episode_number - b.episode_number) : []
       })) : []
       setMangas(sortedMangas)
-      // 默认选中第一个漫剧系列
-      if (sortedMangas.length > 0) { setActiveMangaId(sortedMangas[0].id); setMangaPage(1) }
       setLoaded(true)
     }).catch(console.error)
   }, [])
 
 
-  const hasContent = videos.length > 0 || novels.length > 0 || mangas.length > 0
-  const activeManga = mangas.find(m => m.id === activeMangaId) || null
-  const mangaEpisodes = activeManga?.episodes || []
-  const mangaTotalPages = Math.ceil(mangaEpisodes.length / mangaPageSize)
-  const mangaPageItems = mangaEpisodes.slice((mangaPage - 1) * mangaPageSize, mangaPage * mangaPageSize)
-
-  if (!loaded) {
-    return (
-      <div className="site-page-reading pb-8 md:pb-20">
-        <p style={{ color: 'var(--muted)', fontFamily: 'monospace' }}>Loading...</p>
-      </div>
-    )
-  }
-
-  if (!hasContent) {
-    return (
-      <div className="site-page-reading pb-8 md:pb-20">
-        <h1 className="text-3xl md:text-4xl font-mono font-bold" style={{ color: 'var(--fg)', marginBottom: '16px' }}>
-          {lang === 'zh' ? '书影' : 'Library'}
-        </h1>
-        <p className="font-mono text-lg" style={{ color: 'var(--muted)' }}>
-          {lang === 'zh' ? '内容建设中...' : 'Coming soon...'}
-        </p>
-      </div>
-    )
-  }
+  const zh = lang === 'zh'
+  const featured = novels.find(book => book.title_zh === '十叶花') || novels[0]
+  const tenLeaves = featured?.title_zh === '十叶花'
+  const firstChapter = featured?.chapters?.[0]
+  const categories = [
+    ['all', BookOpen, zh ? '全部创作' : 'All'],
+    ['novels', Feather, zh ? '小说' : 'Novels'],
+    ['mangas', PanelsTopLeft, zh ? '漫剧' : 'Comics'],
+    ['games', Gamepad2, zh ? '小游戏' : 'Games'],
+    ['videos', Clapperboard, zh ? '视频' : 'Videos'],
+  ]
 
   return (
-    <motion.div
-      className="site-page-reading pb-8 md:pb-20"
-      variants={stagger}
-      initial="initial"
-      animate="animate"
-    >
-      {/* 标题 */}
-      <motion.section variants={fadeUp} style={{ marginBottom: '24px' }}>
-        <h1 className="text-3xl md:text-4xl font-mono font-bold" style={{ color: 'var(--fg)' }}>
-          {lang === 'zh' ? '书影' : 'Library'}
-        </h1>
-      </motion.section>
-
-      {/* 分类筛选 */}
-      <motion.section variants={fadeUp} style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {[
-            { key: 'novels', label: lang === 'zh' ? '小说' : 'Novels' },
-            { key: 'mangas', label: lang === 'zh' ? '漫剧' : 'Manga' },
-            { key: 'videos', label: lang === 'zh' ? '视频' : 'Videos' },
-          ].map(cat => (
-            <button
-              key={cat.key}
-              onClick={() => setActiveCategory(cat.key)}
-              style={{
-                padding: '6px 16px',
-                border: '1px solid var(--border)',
-                backgroundColor: activeCategory === cat.key ? 'var(--fg)' : 'transparent',
-                color: activeCategory === cat.key ? 'var(--bg)' : 'var(--muted)',
-                cursor: 'pointer',
-                fontFamily: 'monospace',
-                fontSize: '0.85rem',
-              }}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* 根据分类显示内容 */}
+    <div className="inn-page inn-library">
+      <div className="inn-filters">
+        <nav aria-label={zh ? '创作分类' : 'Browse by format'}>
+          {categories.map(([key, Icon, title]) => <button key={key} aria-pressed={key === activeCategory}
+            onClick={() => setActiveCategory(key)}><Icon />{title}</button>)}
+        </nav>
+        <span className="inn-script">{zh ? '写故事，也做游戏。' : 'Stories and games.'}</span>
+      </div>
+      {activeCategory === 'all' && <>
+        {!loaded && <p className="inn-loading">…</p>}
+        {featured && <section className="inn-hero inn-story">
+          <div className="inn-copy">
+            <p className="inn-script">{zh ? '原创小说' : 'Novel'}　/　{featured.status === 'completed'
+              ? (zh ? '已完结' : 'Complete') : featured.status === 'discontinued' ? (zh ? '停更' : 'Paused') : (zh ? '连载中' : 'Ongoing')}
+              {firstChapter && (zh ? ' · ' + featured.chapters.length + ' 章' : ' · ' + featured.chapters.length + ' chapters')}</p>
+            <h1>{zh ? featured.title_zh : featured.title_en || featured.title_zh}</h1>
+            {tenLeaves ? <p>{zh ? '重阳夜，一道水影夺走了林晚的人生。' : 'A shadow steals Lin Wan’s life.'}<br />
+              {zh ? '她在十世轮回中，寻找一线生机。' : 'Across ten lifetimes she fights for a way out.'}</p>
+              : <p>{(zh ? featured.description_zh : featured.description_en)?.slice(0, 90)}</p>}
+            <div className="inn-row">
+              {firstChapter && <Link className="inn-cta" href={getLibraryPath(firstChapter.id)}><BookOpen />{zh ? '开始阅读' : 'Read'}</Link>}
+              <button onClick={() => setActiveCategory('novels')}><List />{zh ? '章节目录' : 'Chapters'}</button>
+            </div>
+          </div>
+          {tenLeaves && <div className="inn-illustration"><Artwork name="story" /></div>}
+        </section>}
+        <GameShelf compact />
+      </>}
+      {activeCategory === 'games' && <GameShelf />}
+      {!loaded && !['games','all'].includes(activeCategory) && <p>…</p>}
+      {loaded && <motion.div key={activeCategory} variants={stagger} initial="initial" animate="animate" className="inn-archive">
       {/* 小说分类 */}
       {activeCategory === 'novels' && novels.length > 0 && (
         <motion.section variants={fadeUp} style={{ marginBottom: '40px' }}>
@@ -540,6 +514,7 @@ export default function LibraryPage() {
         </div>
       )}
 
-    </motion.div>
+      </motion.div>}
+    </div>
   )
 }

@@ -1,11 +1,9 @@
 import Navbar from "@/components/layout/Navbar";
-import ParticleBackground from "@/components/layout/ParticleBackground";
 import Footer from "@/components/layout/Footer";
 
 export default function GameLayout({ children }) {
   return (
     <>
-      <ParticleBackground />
       <Navbar />
       <main className="site-main game-main flex-1 relative z-10">
         {children}

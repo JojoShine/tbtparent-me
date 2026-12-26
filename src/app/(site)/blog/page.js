@@ -210,14 +210,10 @@ export default function BlogPage() {
                     </span>
                   )}
                   <span
-                    className="font-mono"
+                    className="font-mono text-lg md:text-xl line-clamp-2 md:line-clamp-1"
                     style={{
                       color: 'var(--fg)',
-                      fontSize: '0.9rem',
                       fontWeight: blog.pinned ? 700 : 400,
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
                     }}
                   >
                     {localizedField(blog, 'title', lang)}

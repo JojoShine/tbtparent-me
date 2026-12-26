@@ -1,9 +1,10 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useEffectEvent, useCallback } from 'react'
 import Link from 'next/link'
+import Artwork from '@/components/inn/Artwork'
 import { useLang } from '@/hooks/useLang'
-import { ArrowLeft, RotateCcw, CheckCircle, Undo2, FlaskConical } from 'lucide-react'
+import { ArrowLeft, RotateCcw, Undo2, FlaskConical } from 'lucide-react'
 import GameRules from '@/components/ui/GameRules'
 
 const LEVELS = [
@@ -13,6 +14,16 @@ const LEVELS = [
   { size: 10, name_zh: '10\u00d710', name_en: '10\u00d710', desktop: true },
   { size: 12, name_zh: '12\u00d712', name_en: '12\u00d712', desktop: true },
 ]
+
+const DAILY_MAX = 3
+const CHECK_SECONDS = 3
+const ADVANCE_SECONDS = 3
+
+function findPlayableLevel(counts, mobile, from = 0) {
+  return LEVELS.findIndex(({ size, desktop }, index) =>
+    index >= from && !(mobile && desktop) && (counts[size] || 0) < DAILY_MAX
+  )
+}
 
 // ============ 谜题生成算法 ============
 
@@ -148,7 +159,6 @@ export default function TakuzuGamePage() {
   const { lang } = useLang()
   const [level, setLevel] = useState(0)
   const [board, setBoard] = useState(null)
-  const [solution, setSolution] = useState(null)
   const [gameStatus, setGameStatus] = useState('playing') // playing, won, checking
   const [errors, setErrors] = useState(new Set()) // 错误的格子 key: "r,c"
   const [errorMessages, setErrorMessages] = useState([]) // 具体错误描述
@@ -159,8 +169,9 @@ export default function TakuzuGamePage() {
   const [trialMoves, setTrialMoves] = useState([]) // [{r, c, value}]
   const [sealedCells, setSealedCells] = useState(new Set()) // "r,c" keys
   const [dailyLimit, setDailyLimit] = useState({ date: '', counts: {} }) // 每日限制
-  const DAILY_MAX = 3
+  const [countdown, setCountdown] = useState(ADVANCE_SECONDS)
   const gridSize = LEVELS[level].size
+  const nextLevel = gameStatus === 'won' ? findPlayableLevel(dailyLimit.counts, isMobile, level) : level
 
   // 检测移动端
   useEffect(() => {
@@ -192,7 +203,7 @@ export default function TakuzuGamePage() {
 
   // 计时器
   useEffect(() => {
-    if (!isRunning || gameStatus === 'won') return
+    if (!isRunning || gameStatus !== 'playing') return
     const interval = setInterval(() => setTimer(t => t + 1), 1000)
     return () => clearInterval(interval)
   }, [isRunning, gameStatus])
@@ -214,8 +225,8 @@ export default function TakuzuGamePage() {
   useEffect(() => {
     const limit = loadDailyLimit()
     setDailyLimit(limit)
-    // 限额检查在 startNewGame 内进行，此处直接触发
-    startNewGame(0, limit)
+    const firstLevel = findPlayableLevel(limit.counts, window.innerWidth < 768)
+    startNewGame(Math.max(0, firstLevel), limit)
   }, [])
 
   // 开始新游戏（同步生成）
@@ -237,7 +248,6 @@ export default function TakuzuGamePage() {
     const fullBoard = generateFullBoard(size)
     const puzzle = createPuzzle(fullBoard, size)
     setLevel(targetLevel)
-    setSolution(fullBoard)
     setBoard(puzzle)
     setGameStatus('playing')
     setErrors(new Set())
@@ -249,6 +259,20 @@ export default function TakuzuGamePage() {
     setSealedCells(new Set())
   }, [level, dailyLimit])
 
+  const updateCell = (r, c, value) => {
+    const next = board.slice()
+    next[r] = board[r].slice()
+    next[r][c] = { ...board[r][c], value }
+    setBoard(next)
+    const full = next.every(row => row.every(cell => cell.value !== ''))
+    setGameStatus(full ? 'checking' : 'playing')
+    if (full) setCountdown(CHECK_SECONDS)
+    if (errors.size || errorMessages.length) {
+      setErrors(new Set())
+      setErrorMessages([])
+    }
+  }
+
   // 点击格子（锁定格子不可点击）
   const handleCellClick = (r, c) => {
     if (!board || gameStatus === 'won') return
@@ -257,28 +281,14 @@ export default function TakuzuGamePage() {
     // 试算模式下封存格子不可修改
     if (trialMode && sealedCells.has(`${r},${c}`)) return
     
-    const key = `${r},${c}`
     const currentVal = board[r][c].value
     const newVal = currentVal === '' ? 'X' : currentVal === 'X' ? 'O' : ''
-    
-    setBoard(prev => {
-      const next = prev.map(row => row.map(cell => ({ ...cell })))
-      next[r][c].value = newVal
-      return next
-    })
     
     // 试算模式下记录操作（每次点击都压栈）
     if (trialMode) {
       setTrialMoves(prev => [...prev, { r, c, value: newVal }])
     }
-    
-    // 清除该格子的错误标记
-    setErrors(prev => {
-      const next = new Set(prev)
-      next.delete(key)
-      return next
-    })
-    setErrorMessages([])
+    updateCell(r, c, newVal)
   }
 
   // 进入试算模式
@@ -296,7 +306,10 @@ export default function TakuzuGamePage() {
 
   // 退出试算模式
   const exitTrialMode = (keep) => {
-    if (!keep) {
+    if (!keep && trialMoves.length) {
+      setGameStatus('playing')
+      setErrors(new Set())
+      setErrorMessages([])
       // 回退所有试算操作：非封存格子恢复到进入试算时的状态（空）
       setBoard(prev => {
         const next = prev.map(row => row.map(cell => ({ ...cell })))
@@ -330,36 +343,16 @@ export default function TakuzuGamePage() {
       }
     }
     
-    setBoard(prev => {
-      const next = prev.map(row => row.map(cell => ({ ...cell })))
-      next[last.r][last.c].value = restoreVal
-      return next
-    })
     setTrialMoves(newMoves)
+    updateCell(last.r, last.c, restoreVal)
   }
 
-  // 检查当前答案
-  const checkAnswer = () => {
-    if (!board || !solution) return
-    if (isLimitReached()) return
-    
+  const checkAnswer = useEffectEvent(() => {
     const n = board.length
     const half = n / 2
     const newErrors = new Set()
     const rules = new Set() // 用 Set 去重，只记录违反了哪些规则
-    let allFilled = true
     let allCorrect = true
-
-    // 检查是否填满
-    for (let i = 0; i < n; i++)
-      for (let j = 0; j < n; j++)
-        if (!board[i][j].locked && board[i][j].value === '') allFilled = false
-
-    if (!allFilled) {
-      setGameStatus('playing')
-      setErrorMessages([lang === 'zh' ? '还有空格未填满' : 'Not all cells are filled'])
-      return
-    }
 
     // 检查连续3个（行）
     for (let i = 0; i < n; i++) {
@@ -558,19 +551,32 @@ export default function TakuzuGamePage() {
     setErrorMessages(msgs)
 
     if (allCorrect) {
+      if (trialMode) exitTrialMode(true)
+      setCountdown(ADVANCE_SECONDS)
       setGameStatus('won')
       setIsRunning(false)
       // 增加每日计数
       const today = new Date().toISOString().split('T')[0]
-      setDailyLimit(prev => {
-        const counts = prev.date === today ? { ...prev.counts } : {}
-        counts[gridSize] = (counts[gridSize] || 0) + 1
-        const updated = { date: today, counts }
-        localStorage.setItem('takuzu-daily', JSON.stringify(updated))
-        return updated
-      })
+      const counts = dailyLimit.date === today ? { ...dailyLimit.counts } : {}
+      counts[gridSize] = (counts[gridSize] || 0) + 1
+      const updated = { date: today, counts }
+      setDailyLimit(updated)
+      localStorage.setItem('takuzu-daily', JSON.stringify(updated))
+    } else {
+      setGameStatus('playing')
     }
-  }
+  })
+
+  // 棋盘变化时重新计时，即使本秒内连续切换 X 和 O。
+  useEffect(() => {
+    if (gameStatus === 'playing' || nextLevel < 0) return
+    const timeout = setTimeout(() => {
+      if (countdown > 1) setCountdown(seconds => seconds - 1)
+      else if (gameStatus === 'checking') checkAnswer()
+      else startNewGame(nextLevel)
+    }, 1000)
+    return () => clearTimeout(timeout)
+  }, [board, gameStatus, nextLevel, countdown, startNewGame])
 
   // 重置格子
   const resetBoard = () => {
@@ -595,51 +601,26 @@ export default function TakuzuGamePage() {
     return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`
   }
 
-  // 获取格子样式
-  const getCellStyle = (r, c) => {
-    if (!board) return {}
-    const cell = board[r][c]
-    const key = `${r},${c}`
-    const isError = errors.has(key)
-    const isWon = gameStatus === 'won'
-    const isSealed = sealedCells.has(key)
-    const isTrial = trialMode && !cell.locked && !isSealed && cell.value !== ''
-    
-    return {
-      width: '100%',
-      aspectRatio: '1',
-      border: isSealed ? '1px solid var(--border)' : '1px solid var(--border)',
-      borderRadius: '2px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: gridSize <= 6 ? '20px' : gridSize <= 8 ? '16px' : '13px',
-      fontWeight: cell.locked ? 800 : 'bold',
-      fontFamily: 'monospace',
-      cursor: (cell.locked && !isError) ? 'default' : 'pointer',
-      userSelect: 'none',
-      position: 'relative',
-      backgroundColor: isError 
-        ? 'rgba(239, 68, 68, 0.15)' 
-        : isWon 
-          ? cell.value === 'X' ? 'var(--fg)' : 'var(--fg)'
-          : cell.locked 
-            ? 'var(--cell-locked-bg)' 
-            : isSealed
-              ? 'var(--cell-sealed-bg)'
-              : 'transparent',
-      color: isWon
-        ? cell.value === 'X' ? 'var(--bg)' : 'var(--bg)'
-        : isError
-          ? '#ef4444'
-          : cell.locked
-            ? 'var(--cell-locked-fg)'
-            : isSealed
-              ? 'var(--cell-sealed-fg)'
-              : 'var(--fg)',
-      opacity: isSealed ? 0.85 : 1,
-      transition: 'none',
+  const successMessage = () => {
+    const zh = lang === 'zh'
+    if (nextLevel < 0) {
+      if (findPlayableLevel(dailyLimit.counts, isMobile) < 0) {
+        return zh ? '今日挑战全部完成，明天见！' : 'All challenges complete for today!'
+      }
+      return zh ? '本难度今日已完成，可选择其他难度' : 'Level complete. Choose another difficulty.'
     }
+    if (nextLevel === level) {
+      return zh ? `${countdown} 秒后进入下一题` : `Next puzzle in ${countdown}s`
+    }
+    const size = LEVELS[nextLevel].size
+    return zh ? `${countdown} 秒后进入 ${size}×${size} 挑战` : `Starting ${size}×${size} in ${countdown}s`
+  }
+
+  const getCellState = (r, c) => {
+    if (gameStatus === 'won') return 'won'
+    if (board[r][c].locked) return 'locked'
+    if (sealedCells.has(`${r},${c}`)) return 'sealed'
+    return 'open'
   }
 
   // 获取试算角标（显示该格子最近一次操作的序号）
@@ -659,18 +640,19 @@ export default function TakuzuGamePage() {
 
   return (
     <div
-      className="max-w-3xl pb-8 md:pb-12"
-      style={{ margin: '0 auto', minHeight: '100vh', padding: '0 16px 32px' }}
+      className="inn-game max-w-3xl pb-8 md:pb-12"
+      style={{ margin: '0 auto', paddingBottom: '32px' }}
     >
       {/* 头部 */}
-      <div style={{ marginBottom: '24px' }}>
+      <div className="inn-game-head">
+        <Artwork name="takuzu" />
         <Link
           href="/game"
           className="inline-flex items-center gap-2 font-mono text-sm relative hover:opacity-70 transition-opacity social-link"
           style={{ color: 'var(--muted)', marginBottom: '24px' }}
         >
           <ArrowLeft className="w-4 h-4" />
-          {lang === 'zh' ? '返回游戏' : 'Back'}
+          {lang === 'zh' ? '返回游戏角' : 'Back'}
           <span className="absolute bottom-0 left-0 h-px w-0 transition-all duration-200 ease-out social-link-underline" style={{ backgroundColor: 'var(--muted)' }} />
         </Link>
 
@@ -693,12 +675,13 @@ export default function TakuzuGamePage() {
       </div>
 
       {/* 关卡选择 */}
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
         {LEVELS.filter(lvl => !lvl.desktop || !isMobile).map((lvl, idx) => {
           const i = LEVELS.indexOf(lvl)
           return (
             <button
               key={i}
+              aria-pressed={level === i}
               onClick={() => startNewGame(i)}
               className="font-mono text-xs"
               style={{
@@ -716,11 +699,6 @@ export default function TakuzuGamePage() {
             </button>
           )
         })}
-      </div>
-
-      {/* 计时器 */}
-      <div className="font-mono text-sm" style={{ color: 'var(--muted)', marginBottom: '16px' }}>
-        {formatTime(timer)}
       </div>
 
       {/* 每日限额提示 */}
@@ -746,57 +724,52 @@ export default function TakuzuGamePage() {
         return null
       })()}
 
-      {/* 操作提示 */}
-      <div className="font-mono text-xs" style={{ color: 'var(--muted)', marginBottom: '12px' }}>
-        {lang === 'zh' ? '点击空格子切换: 空 → X → O → 空' : 'Click empty cell to cycle: empty → X → O → empty'}
+      <div className="takuzu-info font-mono text-xs">
+        <span>
+          {gameStatus === 'checking'
+            ? (lang === 'zh' ? `${countdown} 秒后检查，可继续修改` : `Checking in ${countdown}s · Still editable`)
+            : gameStatus === 'won'
+              ? (lang === 'zh' ? '本题用时' : 'Time taken')
+              : (lang === 'zh' ? '空 → X → O → 空 · 填满自动检查' : 'Empty → X → O → Empty · Auto-check when full')}
+        </span>
+        <span>{formatTime(timer)}</span>
       </div>
 
-      {/* 棋盘 + 规则 外边框容器 */}
       {board && (
-        <div style={{
-          border: '1px solid var(--border)',
-          borderRadius: '4px',
-          padding: '20px',
-          marginBottom: '20px',
-          maxWidth: '100%',
-        }}>
-          {/* 棋盘 */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: `repeat(${gridSize}, 1fr)`,
-            gap: gridSize <= 6 ? '3px' : '2px',
-            maxWidth: gridSize <= 4 ? '240px' : gridSize <= 6 ? '320px' : gridSize <= 8 ? '400px' : gridSize <= 10 ? '480px' : '540px',
-            margin: '0 auto 20px auto',
-          }}>
+        <div className="takuzu-board" style={{ '--size': gridSize }}>
+          <div className="takuzu-grid">
             {board.map((row, r) =>
               row.map((cell, c) => {
                 const order = getTrialOrder(r, c)
                 return (
                   <div
                     key={`${r}-${c}`}
+                    role="button" tabIndex={cell.locked ? -1 : 0}
+                    aria-label={`${r + 1}, ${c + 1} ${cell.value || "–"}`}
+                    onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleCellClick(r, c) } }}
                     onClick={() => handleCellClick(r, c)}
-                    style={getCellStyle(r, c)}
+                    className="takuzu-cell"
+                    data-state={getCellState(r, c)}
+                    data-error={errors.has(`${r},${c}`) || undefined}
+                    style={{ backgroundPosition: `${(c * 37 + r * 13) % 100}% ${(r * 43 + c * 17) % 100}%` }}
                   >
-                    {cell.locked ? cell.value : cell.value || ''}
-                    {order !== null && (
-                      <span style={{
-                        position: 'absolute',
-                        top: '1px',
-                        right: '2px',
-                        fontSize: '9px',
-                        fontWeight: 600,
-                        color: 'var(--muted)',
-                        lineHeight: 1,
-                        fontFamily: 'monospace',
-                      }}>{order}</span>
+                    {cell.value && (
+                      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
+                        {cell.value === 'X' ? <path d="M6 6L26 26M6 26L26 6" /> : <circle cx="16" cy="16" r="12" />}
+                      </svg>
                     )}
+                    {order !== null && <span>{order}</span>}
                   </div>
                 )
               })
             )}
           </div>
-
-
+          {gameStatus === 'won' && (
+            <div className="takuzu-success" role="status">
+              <strong>{lang === 'zh' ? '挑战成功！' : 'Solved!'}</strong>
+              <span>{successMessage()}</span>
+            </div>
+          )}
         </div>
       )}
 
@@ -818,17 +791,18 @@ export default function TakuzuGamePage() {
       )}
 
       {/* 操作按钮 */}
-      <div style={{ display: 'flex', gap: '12px', marginTop: '20px', marginBottom: '20px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginTop: '24px', marginBottom: '20px', flexWrap: 'wrap' }}>
         <button
           onClick={resetBoard}
-          className="inline-flex items-center gap-2 font-mono text-sm"
+          disabled={isLimitReached()}
+          className="inline-flex items-center gap-2 font-mono text-sm disabled:opacity-40"
           style={{
             padding: '8px 16px',
             border: '1px solid var(--border)',
             borderRadius: '3px',
             backgroundColor: 'transparent',
             color: 'var(--muted)',
-            cursor: 'pointer',
+            cursor: isLimitReached() ? 'not-allowed' : 'pointer',
           }}
         >
           <RotateCcw className="w-4 h-4" />
@@ -836,47 +810,16 @@ export default function TakuzuGamePage() {
         </button>
 
         <button
-          onClick={checkAnswer}
-          disabled={gameStatus === 'won'}
-          className="inline-flex items-center gap-2 font-mono text-sm"
-          style={{
-            padding: '8px 16px',
-            border: '1px solid var(--fg)',
-            borderRadius: '3px',
-            backgroundColor: 'var(--fg)',
-            color: 'var(--bg)',
-            cursor: gameStatus === 'won' ? 'default' : 'pointer',
-            opacity: gameStatus === 'won' ? 0.5 : 1,
-          }}
-        >
-          <CheckCircle className="w-4 h-4" />
-          {lang === 'zh' ? '检查' : 'Check'}
-        </button>
-
-        <button
-          onClick={() => startNewGame(level)}
-          disabled={(() => {
-            const today = new Date().toISOString().split('T')[0]
-            const counts = dailyLimit.date === today ? dailyLimit.counts : {}
-            return (counts[gridSize] || 0) >= DAILY_MAX
-          })()}
-          className="inline-flex items-center gap-2 font-mono text-sm"
+          onClick={() => startNewGame(nextLevel)}
+          disabled={nextLevel < 0 || !board}
+          className="inline-flex items-center gap-2 font-mono text-sm disabled:opacity-40"
           style={{
             padding: '8px 16px',
             border: '1px solid var(--border)',
             borderRadius: '3px',
             backgroundColor: 'transparent',
             color: 'var(--muted)',
-            cursor: (() => {
-              const today = new Date().toISOString().split('T')[0]
-              const counts = dailyLimit.date === today ? dailyLimit.counts : {}
-              return (counts[gridSize] || 0) >= DAILY_MAX ? 'not-allowed' : 'pointer'
-            })(),
-            opacity: (() => {
-              const today = new Date().toISOString().split('T')[0]
-              const counts = dailyLimit.date === today ? dailyLimit.counts : {}
-              return (counts[gridSize] || 0) >= DAILY_MAX ? 0.4 : 1
-            })(),
+            cursor: nextLevel < 0 || !board ? 'not-allowed' : 'pointer',
           }}
         >
           {lang === 'zh' ? '新题' : 'New'}

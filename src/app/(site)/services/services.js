@@ -1,0 +1,95 @@
+export const services = [
+  {
+    type: 'software',
+    title: ['软件开发与运维', 'Software & operations'],
+    intro: ['开发 Web 应用、小程序、移动 App 和桌面软件，提供后端部署、国产操作系统适配与日常运维。', 'Web, mini, mobile and desktop apps, backend deployment, OS migration and ongoing maintenance.'],
+    scope: [
+      ['Web 与小程序', 'Web & mini apps', '梳理页面、角色和操作流程，适配浏览器和小程序的交互方式。', 'Map screens, roles and workflows to browser and mini app interfaces.'],
+      ['移动端', 'Mobile', '围绕手机使用场景设计交互，处理设备能力调用和数据同步。', 'Design mobile workflows, integrate device features and sync data.'],
+      ['桌面端', 'Desktop', '开发 Windows 和 macOS 应用，处理本地文件、批量任务和系统集成。', 'Build Windows and macOS apps with file handling, batch jobs and OS integrations.'],
+      ['后端服务', 'Backend', '设计数据结构、接口和权限，让不同终端共享业务规则与数据。', 'Design data models, APIs and permissions shared across clients.'],
+      ['国产系统适配', 'OS compatibility', '核对软硬件环境和应用依赖，验证国产操作系统上的安装、运行与升级。', 'Check hardware and dependencies, then verify installation, operation and upgrades on Chinese operating systems.'],
+      ['部署与迁移', 'Deployment & migration', '在 Linux、Windows 上部署应用、数据库与中间件，规划迁移、切换和回退。', 'Deploy applications, databases and middleware on Linux and Windows. Plan cutover and rollback.'],
+      ['监控与自动化', 'Monitoring & automation', '汇总指标和日志，配置告警，将重复巡检和发布工作自动化。', 'Collect metrics and logs, configure alerts and automate routine checks and releases.'],
+      ['备份与恢复', 'Recovery', '制定备份策略，验证数据恢复，排查故障原因并整理运维手册。', 'Plan backups, test restores, diagnose incidents and document operating procedures.'],
+    ],
+  },
+  {
+    type: 'network',
+    title: ['网络工程', 'Networking'],
+    intro: ['规划有线与无线网络，打通多地办公环境，排查连接、覆盖和性能问题。', 'Plan wired and wireless networks, connect offices and troubleshoot coverage or performance issues.'],
+    scope: [
+      ['网络规划', 'Planning', '梳理现有拓扑、终端数量和访问关系，规划地址、网段与带宽。', 'Review topology, device counts and access needs to plan addressing and bandwidth.'],
+      ['路由与交换', 'Routing & switching', '配置路由、交换和网络分区，明确不同区域之间的访问规则。', 'Configure routing, switching, segmentation and access between networks.'],
+      ['无线与互联', 'Wireless & connectivity', '根据场地布局调整无线覆盖，配置跨地域互联和远程办公接入。', 'Tune Wi-Fi coverage and connect remote staff and branch offices.'],
+      ['性能排查', 'Troubleshooting', '定位断连、延迟、丢包和带宽瓶颈，调整后复测关键业务。', 'Isolate disconnects, latency, packet loss and bottlenecks, then retest key workflows.'],
+    ],
+  },
+  {
+    type: 'design',
+    title: ['设计与视觉制作', 'Design & visual media'],
+    intro: ['提供 CAD 制图、软件 UI 与交互设计、平面宣发设计和宣传视频制作。', 'CAD drafting, software UI and interaction design, promotional graphics and video production.'],
+    scope: [
+      ['CAD 制图', 'CAD drafting', '根据草图、尺寸或已有图纸绘制和修改二维图，整理图层、尺寸标注和出图版式。', 'Create and revise 2D drawings from sketches, measurements or existing plans. Organize layers, dimensions and print layouts.'],
+      ['软件 UI 与交互', 'UI & interaction design', '梳理操作流程，制作可交互原型，设计网页、移动端和桌面端界面，交付组件规范与切图。', 'Map user flows, build interactive prototypes and design web, mobile and desktop interfaces with component guidelines and assets.'],
+      ['平面宣发设计', 'Promotional graphics', '设计产品海报、活动主视觉、应用商店截图和社交媒体配图，适配不同渠道的尺寸。', 'Design product posters, campaign visuals, app store screenshots and social graphics in channel-specific formats.'],
+      ['宣发视频制作', 'Promotional videos', '从脚本、分镜到画面剪辑、字幕与动效，制作产品介绍、功能演示和短视频。', 'Write scripts, plan storyboards and edit product introductions, feature demos and short videos with captions and motion graphics.'],
+    ],
+  },
+  {
+    type: 'security',
+    title: ['信息安全', 'Security'],
+    intro: ['从账号权限、系统配置到数据保护和日志审计，梳理风险并跟进整改。', 'Review access, system settings, data protection and audit logs, then verify remediation.'],
+    scope: [
+      ['身份与权限', 'Identity & access', '梳理账号、角色及授权关系，收紧多余权限，完善账号交接流程。', 'Review accounts and roles, remove excess privileges and plan handovers.'],
+      ['系统加固', 'System hardening', '检查主机与应用的安全配置、补丁状态和服务访问范围。', 'Review host and application settings, patch status and service access.'],
+      ['数据保护', 'Data protection', '识别敏感数据，规划分级授权、脱敏、传输与备份保护。', 'Identify sensitive data and plan access, masking, transport and backup safeguards.'],
+      ['审计与整改', 'Audit & remediation', '完善操作日志和异常告警，按风险排序整改事项并复查结果。', 'Improve audit trails and alerts, prioritize fixes and verify outcomes.'],
+    ],
+  },
+  {
+    type: 'data',
+    title: ['数据治理与建模', 'Data governance & modeling'],
+    intro: ['整合多源数据，完成清洗加工、数据建模和质量检查，让报表与分析使用统一口径。', 'Integrate, clean and transform data, model warehouses and align metrics, quality checks and reporting.'],
+    scope: [
+      ['数据处理', 'Data processing', '接入数据库、接口与文件，清洗去重、匹配关联，建立可重复运行的 ETL 流程。', 'Ingest databases, APIs and files. Clean, deduplicate and join records in repeatable ETL pipelines.'],
+      ['数据建模', 'Data modeling', '梳理业务实体与关系，确定数据粒度，设计主题域、事实表和维度表。', 'Map business entities and relationships, define granularity and design fact and dimension tables.'],
+      ['标准与质量', 'Standards & quality', '建立数据字典、目录和血缘关系，检查完整性、唯一性与一致性。', 'Document definitions, catalogs and lineage. Check completeness, uniqueness and consistency.'],
+      ['指标与分析', 'Metrics & analytics', '统一指标定义和计算口径，建设分析数据集、报表与可视化看板。', 'Agree on metric definitions and calculations, then build datasets, reports and dashboards.'],
+    ],
+  },
+  {
+    type: 'agent',
+    title: ['人工智能与大模型', 'AI & large language models'],
+    intro: ['从 AI 应用、智能体和知识库开发，到模型训练、微调优化与私有化部署，覆盖数据、模型和业务应用。', 'AI applications, agents and knowledge bases, along with model training, fine-tuning and private deployment.'],
+    scope: [
+      ['AI 应用开发', 'AI applications', '将大模型接入业务系统，支持智能问答、文档解析和图文等多模态交互。', 'Integrate models into business software for Q&A, document processing and multimodal interactions.'],
+      ['智能体开发（AI Agent）', 'AI agents', '设计单智能体或多智能体协作流程，通过 MCP 等方式接入工具，配置任务编排与人工确认。', 'Build single-agent and multi-agent workflows, connect tools via MCP or other interfaces and add approval steps.'],
+      ['知识库与检索增强', 'Knowledge bases & RAG', '构建知识库和知识图谱，结合向量与关键词检索、重排和来源引用，实现检索增强生成（RAG）。', 'Build knowledge bases and graphs. Combine vector and keyword search, reranking and source citations for retrieval-augmented generation (RAG).'],
+      ['模型训练与优化', 'Model training & optimization', '构建数据集，训练小模型。监督微调（SFT）可用 LoRA 降低训练开销，另提供模型蒸馏、量化与评测。', 'Prepare datasets, train small models and use LoRA for parameter-efficient supervised fine-tuning (SFT). Evaluate distillation and quantization against quality targets.'],
+      ['模型部署与推理', 'Deployment & inference', '可直接部署现有模型，也可上线微调后的模型。支持私有化部署、端侧推理、推理加速与 API 服务。', 'Deploy existing or fine-tuned models on private infrastructure or edge devices. Optimize inference and expose models through APIs.'],
+    ],
+  },
+  {
+    type: 'embedded',
+    title: ['嵌入式与物联网', 'Embedded systems & IoT'],
+    intro: ['基于树莓派、ESP32 开发设备程序，连接传感器、网关、云端和控制终端。', 'Connect Raspberry Pi and ESP32 devices with sensors, gateways, cloud services and controls.'],
+    scope: [
+      ['树莓派', 'Raspberry Pi', '配置运行环境，开发采集程序、本地控制界面和边缘网关。', 'Set up the device, build data collectors, local controls and edge gateways.'],
+      ['ESP32', 'ESP32', '编写固件，接入传感器和外设，调试采样、通信与控制逻辑。', 'Develop firmware, integrate peripherals and test sampling and control logic.'],
+      ['设备通信', 'Connectivity', '通过串口、蓝牙和 Wi-Fi 连接设备，处理数据上报、断线与重连。', 'Use serial, Bluetooth and Wi-Fi links with reporting and reconnection handling.'],
+      ['端云联调', 'Device integration', '联调设备、服务端和操作界面，验证状态同步、指令响应和告警。', 'Verify status sync, commands and alerts across devices, services and interfaces.'],
+    ],
+  },
+  {
+    type: 'solution',
+    title: ['综合解决方案', 'Integrated solutions'],
+    intro: ['需求涉及多个领域，或还不确定该用哪种技术？可以从现状和目标开始聊。', 'If your needs span several areas or the technology is still open, start with your current situation and goals.'],
+    scope: [
+      ['现状梳理', 'Discovery', '梳理现有人员、流程、系统与设备，找出关键问题和约束。', 'Review people, processes, systems and devices to identify priorities and constraints.'],
+      ['方案设计', 'Design', '比较可行方案的实施成本、周期和维护要求，确定架构和选型。', 'Compare costs, timelines and maintenance needs before choosing an architecture.'],
+      ['集成与验证', 'Integration', '对接已有系统、数据和设备，先验证关键环节，再分阶段实施。', 'Connect systems, data and devices. Validate critical steps before a phased rollout.'],
+      ['交付与移交', 'Handover', '按约定目标验收，整理配置、操作说明和后续维护建议。', 'Verify agreed outcomes and hand over configuration, instructions and maintenance guidance.'],
+    ],
+  },
+]

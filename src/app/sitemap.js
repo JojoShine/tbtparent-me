@@ -9,6 +9,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tbtparent.me'
 // 静态页面
 const staticPages = [
   { url: '/', priority: 1.0, changeFrequency: 'weekly' },
+  { url: '/services', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/about', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/blog', priority: 0.9, changeFrequency: 'daily' },
   { url: '/projects', priority: 0.8, changeFrequency: 'weekly' },

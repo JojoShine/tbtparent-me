@@ -358,8 +358,8 @@ export default function BlogDetailPage() {
 
       {/* 标题 */}
       <h1
-        className="font-mono font-bold"
-        style={{ color: 'var(--fg)', fontSize: '1.8rem', lineHeight: 1.3, marginBottom: '12px' }}
+        className="font-mono font-bold text-[28px] md:text-4xl"
+        style={{ color: 'var(--fg)', lineHeight: 1.35, marginBottom: '12px' }}
       >
         {localizedField(blog, 'title', lang)}
       </h1>
@@ -389,7 +389,7 @@ export default function BlogDetailPage() {
       </div>
 
       {/* Markdown 内容 */}
-      <article className="blog-content" style={{ color: 'var(--fg)', lineHeight: 1.8 }}>
+      <article className="blog-content text-[17px] md:text-lg" style={{ color: 'var(--fg)', lineHeight: 1.85 }}>
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           rehypePlugins={[[rehypeSanitize, sanitizeSchema], rehypeSlug]}
@@ -526,15 +526,16 @@ export default function BlogDetailPage() {
             overflow-wrap: break-word;
           }
         }
-        .blog-content h1 { font-family: monospace; font-weight: 700; font-size: 1.5rem; margin: 2rem 0 0.8rem; }
-        .blog-content h2 { font-family: monospace; font-weight: 700; font-size: 1.3rem; margin: 1.8rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
-        .blog-content h3 { font-family: monospace; font-weight: 700; font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
-        .blog-content h4 { font-family: monospace; font-weight: 600; font-size: 1rem; margin: 1.2rem 0 0.4rem; }
-        .blog-content p { margin: 0.8rem 0; font-size: 0.95rem; }
+        .blog-content :is(h1, h2, h3, h4) { line-height: 1.5; font-weight: 700; }
+        .blog-content h1 { font-size: 30px; margin: 2rem 0 0.8rem; }
+        .blog-content h2 { font-size: 26px; margin: 1.8rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+        .blog-content h3 { font-size: 22px; margin: 1.5rem 0 0.5rem; }
+        .blog-content h4 { font-weight: 600; margin: 1.2rem 0 0.4rem; }
+        .blog-content p { margin: 0.8rem 0; }
         .blog-content ul, .blog-content ol { margin: 0.6rem 0; padding-left: 1.5rem; }
         .blog-content ul { list-style-type: disc; }
         .blog-content ol { list-style-type: decimal; }
-        .blog-content li { margin: 0.3rem 0; font-size: 0.95rem; }
+        .blog-content li { margin: 0.3rem 0; }
         .blog-content a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
         .blog-content a:hover { opacity: 0.7; }
         .blog-content blockquote {
@@ -580,6 +581,9 @@ export default function BlogDetailPage() {
           margin: 1rem 0;
         }
         @media (max-width: 767px) {
+          .blog-content h1 { font-size: 24px; }
+          .blog-content h2 { font-size: 22px; }
+          .blog-content h3 { font-size: 20px; }
           .code-copy-btn { display: none; }
         }
         .blog-content hr {

@@ -3,12 +3,26 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import Artwork from '@/components/inn/Artwork'
 import { useLang } from '@/hooks/useLang'
 import { pinyin } from 'pinyin-pro'
 import { ArrowLeft } from 'lucide-react'
 import GameRules from '@/components/ui/GameRules'
 
 import COMMON_IDIOMS from '@/data/common-idioms.json'
+
+function IdiomTile({ children, correct, active, showGrid }) {
+  return (
+    <span className="idiom-tile" data-correct={correct} data-active={active}>
+      {showGrid && (
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M30 0V60M0 30H60M0 0L60 60M60 0L0 60" stroke="currentColor" strokeDasharray="3 3" />
+        </svg>
+      )}
+      {children}
+    </span>
+  )
+}
 
 export default function IdiomGamePage() {
   const { lang } = useLang()
@@ -17,7 +31,6 @@ export default function IdiomGamePage() {
   const [userInput, setUserInput] = useState('')
   const [guessCount, setGuessCount] = useState(0)
   const [gameHistory, setGameHistory] = useState([])
-  const [showHint, setShowHint] = useState(false)
   const [hintChar, setHintChar] = useState('')
   const [gameStatus, setGameStatus] = useState('playing') // playing, won, lost
   const [stats, setStats] = useState({ 
@@ -28,6 +41,7 @@ export default function IdiomGamePage() {
   const [inlineMsg, setInlineMsg] = useState('') // 按钮下方提示信息
   const [usedIdioms, setUsedIdioms] = useState({}) // 记录每关已使用的成语
   const [isComposing, setIsComposing] = useState(false) // 跟踪输入法状态
+  const tileText = isComposing ? userInput.replace(/[^\p{Script=Han}]/gu, '') : userInput
   const [dailyLimit, setDailyLimit] = useState({ date: '', count: 0 }) // 每日限制
   const DAILY_MAX = 3
   const [countdown, setCountdown] = useState('')
@@ -39,21 +53,8 @@ export default function IdiomGamePage() {
     loadDailyLimit()
     loadStats()
     loadDevMode() // 加载开发者模式状态
-    // 只有在未达到限额时才生成新题目
-    const today = new Date().toISOString().split('T')[0]
-    const raw = localStorage.getItem('idiom-game-stats-daily')
-    if (raw) {
-      try {
-        const parsed = JSON.parse(raw)
-        if (parsed.date === today && parsed.count < DAILY_MAX) {
-          startNewGame()
-        }
-      } catch (e) {
-        startNewGame()
-      }
-    } else {
-      startNewGame()
-    }
+    // 限额只限制答题，切换到无限模式时也要有题目。
+    startNewGame()
   }, [])
 
   // 倒计时到第二天0点
@@ -160,7 +161,6 @@ export default function IdiomGamePage() {
     setUserInput('')
     setGuessCount(0)
     setGameHistory([])
-    setShowHint(false)
     setHintChar('')
     setGameStatus('playing')
   }
@@ -372,6 +372,7 @@ export default function IdiomGamePage() {
   // 处理提交
   const handleSubmit = (e) => {
     e.preventDefault()
+    if (isComposing || !targetIdiom || (!isDevMode && dailyLimit.count >= DAILY_MAX)) return
     
     if (userInput.length !== 4) {
       setInlineMsg(lang === 'zh' ? '请输入四字成语' : 'Please enter a 4-character idiom')
@@ -396,13 +397,6 @@ export default function IdiomGamePage() {
     const result = checkGuess(userInput)
     setGameHistory([...gameHistory, { guess: userInput, result }])
     setGuessCount(guessCount + 1)
-
-    // 首次猜测后可以提示
-    if (guessCount === 0 && !showHint) {
-      const chars = targetIdiom.split('')
-      const randomChar = chars[Math.floor(Math.random() * chars.length)]
-      setHintChar(randomChar)
-    }
 
     // 检查是否猜中
     if (userInput === targetIdiom) {
@@ -454,33 +448,24 @@ export default function IdiomGamePage() {
     startNewGame()
   }
 
-  // 使用提示
-  const useHint = () => {
-    if (!showHint && guessCount > 0) {
-      const chars = targetIdiom.split('')
-      const randomChar = chars[Math.floor(Math.random() * chars.length)]
-      setHintChar(randomChar)
-      setShowHint(true)
-    }
-  }
-
   return (
     <motion.div
-      className="max-w-3xl pb-8 md:pb-20"
+      className="inn-game inn-idiom max-w-3xl pb-8 md:pb-20"
       style={{ margin: '0 auto', minHeight: '100vh', paddingBottom: '60px' }}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
       {/* 头部 */}
-      <div style={{ marginBottom: '40px' }}>
+      <div className="inn-game-head">
+        <Artwork name="idiom" />
         <Link 
           href="/game" 
           className="inline-flex items-center gap-2 font-mono text-sm relative hover:opacity-70 transition-opacity social-link"
           style={{ color: 'var(--muted)', marginBottom: '30px' }}
         >
           <ArrowLeft className="w-4 h-4" />
-          {lang === 'zh' ? '返回游戏中心' : 'Back to Games'}
+          {lang === 'zh' ? '返回游戏角' : 'Back to Games'}
           <span
             className="absolute bottom-0 left-0 h-px w-0 transition-all duration-200 ease-out social-link-underline"
             style={{ backgroundColor: 'var(--muted)' }}
@@ -534,7 +519,7 @@ export default function IdiomGamePage() {
       </div>
 
       {/* 游戏主区域 */}
-      <div style={{ border: '1px solid var(--border)', borderRadius: '4px', padding: '20px' }}>
+      <div className="inn-board" style={{ border: '1px solid var(--border)', borderRadius: '4px', padding: '20px' }}>
         {/* 超限提示条 */}
         {!isDevMode && dailyLimit.count >= DAILY_MAX && (
           <div style={{
@@ -602,7 +587,7 @@ export default function IdiomGamePage() {
                 const today = new Date().toISOString().split('T')[0]
                 const usedToday = dailyLimit.date === today ? dailyLimit.count : 0
                 if (usedToday >= DAILY_MAX) {
-                  return lang === 'zh' ? '今日已达上限，返回游戏中心' : 'Daily limit reached, back to games'
+                  return lang === 'zh' ? '今日已达上限，返回游戏角' : 'Daily limit reached, back to games'
                 }
                 return lang === 'zh' ? '下一关' : 'Next Level'
               })()}
@@ -661,7 +646,7 @@ export default function IdiomGamePage() {
                 const today = new Date().toISOString().split('T')[0]
                 const usedToday = dailyLimit.date === today ? dailyLimit.count : 0
                 if (usedToday >= DAILY_MAX) {
-                  return lang === 'zh' ? '今日已达上限，返回游戏中心' : 'Daily limit reached'
+                  return lang === 'zh' ? '今日已达上限，返回游戏角' : 'Daily limit reached'
                 }
                 return lang === 'zh' ? '重新挑战' : 'Try Again'
               })()}
@@ -673,22 +658,6 @@ export default function IdiomGamePage() {
           </div>
         )}
 
-        {/* 提示信息 */}
-        {showHint && hintChar && gameStatus === 'playing' && (
-          <div style={{
-            padding: '12px 16px',
-            border: '1px solid var(--border)',
-            borderRadius: '4px',
-            marginBottom: '20px',
-          }}>
-            <span className="font-mono text-sm" style={{ color: 'var(--muted)' }}>
-              {lang === 'zh' 
-                ? `提示：成语中包含字「${hintChar}」` 
-                : `Hint: The idiom contains the character "${hintChar}"`}
-            </span>
-          </div>
-        )}
-
         {/* 猜测历史 */}
         {gameHistory.length > 0 && (
           <div style={{ marginBottom: '30px' }}>
@@ -697,7 +666,7 @@ export default function IdiomGamePage() {
             </div>
             
             {gameHistory.map((item, index) => (
-              <div key={index} style={{
+              <div className="idiom-history" key={index} style={{
                 display: 'flex',
                 gap: '10px',
                 marginBottom: '10px',
@@ -713,89 +682,18 @@ export default function IdiomGamePage() {
                   #{index + 1}
                 </div>
                 
-                <div style={{ display: 'flex', gap: '8px', flex: 1 }}>
+                <div className="idiom-guess">
                   {item.result.map((charData, charIndex) => (
                     <div key={charIndex} style={{ flex: 1 }}>
-                      {/* 田字格外层容器 */}
-                      <div style={{ 
-                        position: 'relative',
-                        width: '60px',
-                        height: '60px',
-                        margin: '0 auto',
-                        border: '1px solid var(--border)',
-                        borderRadius: '4px',
-                        overflow: 'hidden',
-                      }}>
-                        {/* 对角线虚线和横竖线 */}
-                        <svg 
-                          style={{ 
-                            position: 'absolute', 
-                            top: 0, 
-                            left: 0, 
-                            width: '100%', 
-                            height: '100%',
-                            pointerEvents: 'none',
-                          }}
-                        >
-                          {/* 横线 */}
-                          <line 
-                            x1="0" y1="50%" 
-                            x2="100%" y2="50%" 
-                            stroke="var(--border)" 
-                            strokeWidth="1" 
-                            strokeDasharray="4,4"
-                          />
-                          {/* 竖线 */}
-                          <line 
-                            x1="50%" y1="0" 
-                            x2="50%" y2="100%" 
-                            stroke="var(--border)" 
-                            strokeWidth="1" 
-                            strokeDasharray="4,4"
-                          />
-                          {/* 对角线 */}
-                          <line 
-                            x1="0" y1="0" 
-                            x2="100%" y2="100%" 
-                            stroke="var(--border)" 
-                            strokeWidth="1" 
-                            strokeDasharray="4,4"
-                          />
-                          <line 
-                            x1="100%" y1="0" 
-                            x2="0" y2="100%" 
-                            stroke="var(--border)" 
-                            strokeWidth="1" 
-                            strokeDasharray="4,4"
-                          />
-                        </svg>
-                        
-                        {/* 汉字 */}
-                        <div
-                          className="font-mono text-2xl font-bold"
-                          style={{
-                            position: 'relative',
-                            zIndex: 1,
-                            width: '100%',
-                            height: '100%',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            background: charData.status === 'correct' ? 'var(--fg)' : 'transparent',
-                            color: charData.status === 'correct' ? 'var(--bg)' : 'var(--muted)',
-                            fontFamily: "'STKaiti', 'KaiTi', '楷体', serif",
-                          }}
-                        >
-                          {charData.char}
-                        </div>
-                      </div>
-                      
-                      {/* 拼音显示 - 在田字格下方 */}
-                      <div className="font-mono" style={{
+                      <IdiomTile correct={charData.status === 'correct'}>{charData.char}</IdiomTile>
+
+                      {/* 拼音显示 */}
+                      <div style={{
                         textAlign: 'center',
-                        marginTop: '8px',
+                        marginTop: '12px',
                         fontSize: '15px',
-                        fontWeight: 'bold',
+                        fontFamily: 'system-ui, sans-serif',
+                        fontWeight: 'normal',
                       }}>
                         {(() => {
                           const pinyin = charData.pinyin
@@ -822,27 +720,28 @@ export default function IdiomGamePage() {
                           // 逐个字符渲染拼音
                           const renderPinyin = (pinyinStr, forceAllGreen) => {
                             return pinyinStr.split('').map((char, idx) => {
-                              const isToneChar = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(char)
-                              
-                              if (isToneChar) {
-                                const [baseLetter, toneNumber] = splitToneChar(char)
-                                const letterColor = forceAllGreen ? '#22c55e' : (charData.letterMatches?.[`${baseLetter}@${idx}`] ? '#22c55e' : 'var(--fg)')
-                                const toneColor = forceAllGreen ? '#22c55e' : (charData.toneMatch ? '#22c55e' : '#f97316')
+                              const [baseLetter, toneNumber] = splitToneChar(char)
+                              const matched = forceAllGreen || charData.letterMatches?.[`${baseLetter}@${idx}`]
+                              const letterClass = matched ? 'idiom-letter-match' : undefined
+
+                              if (toneNumber) {
+                                const toneColor = forceAllGreen || charData.toneMatch ? 'var(--correct)' : 'var(--tone)'
+                                const vowel = baseLetter === 'i' ? 'ı' : baseLetter === 'v' ? 'ü' : baseLetter
                                 const toneMarkText = getToneMarkText(toneNumber)
                                 
                                 return (
                                   <span key={idx} style={{ position: 'relative', display: 'inline-block' }}>
-                                    <span style={{ color: letterColor }}>{baseLetter}</span>
+                                    <span className={letterClass}>{vowel}</span>
                                     {toneMarkText && (
                                       <span style={{ 
                                         color: toneColor,
                                         position: 'absolute',
                                         left: '50%',
                                         transform: 'translateX(-50%)',
-                                        top: '-0.25em',
-                                        fontSize: '1.3em',
+                                        top: vowel === 'ü' ? '-0.2em' : '-0.1em',
+                                        fontSize: '1.65em',
+                                        fontWeight: 800,
                                         lineHeight: 1,
-                                        fontWeight: 'bold',
                                       }}>
                                         {toneMarkText}
                                       </span>
@@ -850,28 +749,12 @@ export default function IdiomGamePage() {
                                   </span>
                                 )
                               } else {
-                                const letterColor = forceAllGreen ? '#22c55e' : (charData.letterMatches?.[`${char}@${idx}`] ? '#22c55e' : 'var(--fg)')
-                                return (
-                                  <span key={idx} style={{ color: letterColor }}>{char}</span>
-                                )
+                                return <span key={idx} className={letterClass}>{char}</span>
                               }
                             })
                           }
                           
-                          // 如果完全正确，全部显示绿色
-                          if (charData.status === 'correct') {
-                            return (
-                              <>
-                                {pinyin.split('').map((char, idx) => (
-                                  <span key={idx} style={{ color: '#22c55e' }}>
-                                    {char}
-                                  </span>
-                                ))}
-                              </>
-                            )
-                          }
-                          
-                          return <>{renderPinyin(pinyin, false)}</>
+                          return renderPinyin(pinyin, charData.status === 'correct')
                         })()}
                       </div>
                     </div>
@@ -884,70 +767,40 @@ export default function IdiomGamePage() {
 
         {/* 输入区域 */}
         {gameStatus === 'playing' && (
-          <form onSubmit={handleSubmit} style={{ padding: '32px 16px 0 16px' }}>
-            <div style={{ marginBottom: '20px' }}>
-              {/* 单个输入框 */}
-              <input
-                type="text"
-                value={userInput}
-                onChange={(e) => { setUserInput(e.target.value.trim()); setInlineMsg('') }}
-                placeholder={(!isDevMode && dailyLimit.count >= DAILY_MAX) ? (lang === 'zh' ? '今日已达上限，请明天再来' : 'Daily limit reached') : (gameHistory.length === 0 ? (lang === 'zh' ? '请先输入一个四字成语...' : 'Please enter a 4-character idiom...') : (lang === 'zh' ? '输入四字成语...' : 'Enter a 4-character idiom...'))}
-                maxLength={4}
-                disabled={!isDevMode && dailyLimit.count >= DAILY_MAX}
-                className="font-mono text-lg"
-                style={{
-                  width: '100%',
-                  maxWidth: (!isDevMode && dailyLimit.count >= DAILY_MAX) ? 'none' : '320px',
-                  margin: '0 auto',
-                  display: 'block',
-                  padding: '0',
-                  border: 'none',
-                  outline: 'none',
-                  textAlign: 'center',
-                  backgroundColor: 'transparent',
-                  color: 'var(--fg)',
-                  fontSize: '1.5rem',
-                  letterSpacing: (!isDevMode && dailyLimit.count >= DAILY_MAX) ? 'normal' : '8px',
-                  fontFamily: 'monospace',
-                }}
-              />
-              
-              {/* 底部四条横线，表示四个字的位置 */}
-              <div style={{
-                display: 'flex',
-                gap: '8px',
-                justifyContent: 'center',
-                marginTop: '8px',
-              }}>
-                {[0, 1, 2, 3].map((index) => (
-                  <div
-                    key={index}
-                    style={{
-                      width: '60px',
-                      height: '2px',
-                      backgroundColor: userInput[index] ? 'var(--fg)' : 'var(--border)',
-                      transition: 'background-color 0.15s',
-                    }}
+          <form onSubmit={handleSubmit} className="idiom-form" data-composing={isComposing}>
+            <label>
+              <span>{lang === 'zh' ? '点击字牌，输入四字成语' : 'Tap the tiles to enter a four-character idiom'}</span>
+              <span className="idiom-rack">
+                <span className="game-slots">
+                  {[0, 1, 2, 3].map(index => (
+                    <IdiomTile key={index} showGrid={!tileText[index]} active={index === tileText.length}>
+                      {isComposing && tileText[index]}
+                    </IdiomTile>
+                  ))}
+                  <input
+                    type="text"
+                    value={userInput}
+                    onCompositionStart={() => setIsComposing(true)}
+                    onCompositionEnd={() => setIsComposing(false)}
+                    onChange={(e) => { setUserInput(e.target.value.trim()); setInlineMsg('') }}
+                    maxLength={4}
+                    disabled={!isDevMode && dailyLimit.count >= DAILY_MAX}
+                    autoComplete="off"
                   />
-                ))}
-              </div>
-              
-              <div className="font-mono text-xs" style={{
-                marginTop: '8px',
-                color: 'var(--muted)',
-                textAlign: 'center',
-              }}>
-                {lang === 'zh' 
-                  ? `剩余次数：${8 - guessCount} / 8` 
-                  : `Remaining attempts: ${8 - guessCount} / 8`}
-              </div>
+                </span>
+              </span>
+            </label>
+            <div className="idiom-attempts text-xs">
+              {lang === 'zh'
+                ? `剩余次数：${8 - guessCount} / 8`
+                : `Remaining attempts: ${8 - guessCount} / 8`}
             </div>
 
-            <div style={{ display: 'flex', gap: '10px' }}>
+            <div className="game-guess-actions">
               <button
                 type="submit"
                 disabled={guessCount >= 8 || (!isDevMode && dailyLimit.count >= DAILY_MAX)}
-                className="font-mono text-sm flex-1 relative hover:opacity-70 transition-opacity social-link"
+                className="font-mono text-sm relative hover:opacity-70 transition-opacity social-link"
                 style={{ 
                   color: (guessCount >= 8 || (!isDevMode && dailyLimit.count >= DAILY_MAX)) ? 'var(--muted)' : 'var(--fg)', 
                   border: '1px solid var(--fg)',
@@ -966,10 +819,14 @@ export default function IdiomGamePage() {
                 />
               </button>
 
-              {!showHint && guessCount > 0 && (
+              {hintChar ? (
+                <span className="idiom-hint" role="status">
+                  {lang === 'zh' ? '含有' : 'Contains'} <strong>{hintChar}</strong>
+                </span>
+              ) : guessCount > 0 && (
                 <button
                   type="button"
-                  onClick={useHint}
+                  onClick={() => setHintChar(targetIdiom[Math.floor(Math.random() * targetIdiom.length)])}
                   disabled={!isDevMode && dailyLimit.count >= DAILY_MAX}
                   className="font-mono text-sm px-6 relative hover:opacity-70 transition-opacity social-link"
                   style={{ 
@@ -1019,7 +876,7 @@ export default function IdiomGamePage() {
               <div>系统随机出一个四字成语，你来猜</div>
               <div>每次猜后逐字反馈拼音匹配：</div>
               <div style={{ paddingLeft: '12px' }}>
-                <span style={{ color: '#22c55e' }}>绿色字母</span> = 该位置的拼音字母正确{' · '}<span style={{ color: '#f97316' }}>橙色声调</span> = 声调不对
+                <span className="idiom-letter-match">绿色字母</span> = 该位置的拼音字母正确{' · '}<span style={{ color: 'var(--tone)' }}>橙色声调</span> = 声调不对
               </div>
               <div>首次猜后可点「提示」揭示一个字</div>
               <div>最多 8 次，共 3 关，每日 3 题</div>
@@ -1029,7 +886,7 @@ export default function IdiomGamePage() {
               <div>System picks a random 4-char idiom</div>
               <div>Each guess shows per-char pinyin feedback:</div>
               <div style={{ paddingLeft: '12px' }}>
-                <span style={{ color: '#22c55e' }}>Green letter</span> = correct letter at this position{' · '}<span style={{ color: '#f97316' }}>Orange tone</span> = wrong tone
+                <span className="idiom-letter-match">Green letter</span> = correct letter at this position{' · '}<span style={{ color: 'var(--tone)' }}>Orange tone</span> = wrong tone
               </div>
               <div>Hint available after first guess</div>
               <div>Max 8 tries, 3 levels, 3/day</div>
