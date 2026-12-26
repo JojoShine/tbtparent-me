@@ -142,6 +142,11 @@ body:has(.inn-header) .am-root { --mint: var(--accent); --nav: calc(var(--head-h
 
 .inn-menu button:disabled { color: var(--muted); font-size: 14px }
 .inn-menu input { accent-color: var(--accent) }
+:is(.inn-search, .am-search) input:focus-visible { outline-color: transparent; caret-color: var(--accent) }
+:is(.inn-search, .am-search label):has(> input:focus) {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+}
+:is(.inn-search, .am-search label):has(> input:focus) > svg { color: var(--accent) }
 .inn-popup { margin: auto; max-width: min(420px, 91vw); width: 100% }
 .inn-popup::backdrop { background: #150e0899; backdrop-filter: blur(5px) }
 .inn-popup > div { padding: 32px; display: grid; gap: 16px; justify-items: center; font-size: 18px; text-align: center }

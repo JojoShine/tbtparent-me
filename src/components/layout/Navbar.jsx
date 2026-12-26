@@ -166,8 +166,8 @@ function SearchModal({ onClose }) {
         onClick={e => e.stopPropagation()}
       >
         {/* 搜索输入框 */}
-        <div className="flex items-center gap-3 p-4 border-b" style={{ borderColor: 'var(--border)' }}>
-          <Search className="w-5 h-5 flex-shrink-0" style={{ color: 'var(--muted)' }} />
+        <div className="inn-search flex items-center gap-3 p-4 border-b border-[var(--border)] text-[color:var(--muted)]">
+          <Search className="w-5 h-5 flex-shrink-0" />
           <input
             type="text"
             value={query}

@@ -45,7 +45,6 @@ body:has(.am-home:not([hidden])) { height: 100dvh; overflow: hidden; }
 .am-intro header, .am-meta, .am-tabs, .am-tabs > div, .am-tabs > div > div { display: flex; align-items: center; gap: 12px; }
 .am-heading { justify-content: space-between; margin-bottom: 24px; }
 .am-search label { width: clamp(230px,26vw,438px); display: flex; gap: 10px; align-items: center; color: var(--muted); border: 1px solid var(--border); background: var(--surface); border-radius: 7px; padding: 0 12px; height: 43px; }
-.am-search label:focus-within { border-color: var(--fg); }
 .am-search input { flex: 1; min-width: 0; background: transparent; outline: 0; color: var(--fg); }
 .am-search kbd { font-family: inherit; font-size: 12px; border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
 .am-buttons { flex-wrap: wrap; }
