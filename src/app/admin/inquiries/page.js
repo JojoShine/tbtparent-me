@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { MailOpen, ArrowUpRight } from 'lucide-react'
 import { apiGet } from '@/lib/admin-utils'
 
 export default function Inquiries() {
@@ -18,16 +20,24 @@ export default function Inquiries() {
 
   useEffect(() => { load() }, [])
 
-  return <section className="max-w-4xl">
-    <h1 className="text-2xl font-bold mb-6">项目留言</h1>
-    {messages.map(item => <article className="py-6 border-t border-[var(--border)] wrap-anywhere" key={item.id}>
-      <div className="flex justify-between gap-4 flex-wrap">
+  return <section className="admin-inbox">
+    <header className="admin-heading">
+      <h1>项目留言</h1>
+      <Link href="/services#message">查看留言入口 <ArrowUpRight size={16} /></Link>
+    </header>
+    {messages.map(item => <article key={item.id}>
+      <header>
         <strong>{item.contact || '未留联系方式'}</strong>
-        <time className="text-sm text-[var(--muted)]">{new Date(item.createdAt).toLocaleString('zh-CN')}</time>
-      </div>
-      <p className="mt-3 whitespace-pre-wrap leading-7">{item.message}</p>
+        <time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString('zh-CN')}</time>
+      </header>
+      <p>{item.message}</p>
     </article>)}
-    <p role="status">{status || (!messages.length && '暂时没有项目留言')}</p>
+    <div role="status">
+      {status || (!messages.length && <div className="admin-empty">
+        <MailOpen size={36} strokeWidth={1.4} />
+        <p>暂时没有项目留言</p>
+      </div>)}
+    </div>
     {(more || status.startsWith('读取失败')) && <button className="underline mt-4" disabled={status === '正在读取…'}
       onClick={() => { setStatus('正在读取…'); load(messages.at(-1)?.id) }}>{status ? '重试' : '查看更多'}</button>}
   </section>

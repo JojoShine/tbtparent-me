@@ -67,10 +67,10 @@ export async function apiDelete(url, id) {
 export const inputStyle = {
   width: '100%',
   padding: '8px 12px',
-  border: '1px solid var(--border)',
-  backgroundColor: 'var(--bg)',
+  border: '1px solid var(--field-line, var(--border))',
+  borderRadius: '6px',
+  backgroundColor: 'var(--admin-field)',
   color: 'var(--fg)',
-  fontFamily: 'monospace',
   fontSize: '16px',
   outline: 'none',
 }
@@ -83,10 +83,10 @@ export const textareaStyle = {
 
 export const buttonStyle = {
   padding: '8px 16px',
-  backgroundColor: 'var(--fg)',
-  color: 'var(--bg)',
+  backgroundColor: 'var(--paint)',
+  borderRadius: '6px',
+  color: '#fff9eb',
   border: 'none',
-  fontFamily: 'monospace',
   fontWeight: 600,
   cursor: 'pointer',
   fontSize: '16px',
@@ -117,19 +117,17 @@ export const translateButtonStyle = {
   backgroundColor: 'transparent',
   color: 'var(--muted)',
   border: '1px solid var(--border)',
-  fontFamily: 'monospace',
-  fontSize: '0.7rem',
+  fontSize: '0.8rem',
   cursor: 'pointer',
   borderRadius: '2px',
   marginLeft: '8px',
-  lineHeight: '1',
+  lineHeight: '1.4',
   verticalAlign: 'middle',
 }
 
 export const labelStyle = {
   display: 'block',
-  fontFamily: 'monospace',
-  fontSize: '0.8rem',
+  fontSize: '0.95rem',
   color: 'var(--muted)',
   marginBottom: '4px',
 }

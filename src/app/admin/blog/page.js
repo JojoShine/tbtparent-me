@@ -154,8 +154,8 @@ export default function AdminBlog() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '1.5rem', color: 'var(--fg)' }}>
+      <div className="admin-heading">
+        <h1>
           随笔管理
         </h1>
         {!editing && <button style={buttonStyle} onClick={() => { setEditing({ ...emptyBlog }); setMsg('') }}>
@@ -184,12 +184,9 @@ export default function AdminBlog() {
         <div>
           <div style={{ display: 'grid', gap: '8px' }}>
             {paginatedBlogs.map(b => (
-            <div key={b.id} style={{
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              padding: '12px 16px', border: '1px solid var(--border)',
-            }}>
+            <div key={b.id} className="admin-record">
               <div>
-                <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--fg)' }}>{b.title_zh}</span>
+                <span style={{ fontWeight: 600, color: 'var(--fg)' }}>{b.title_zh}</span>
                 {b.pinned && (
                   <span style={{ marginLeft: '8px', fontSize: '0.7rem', color: '#d69e2e', padding: '2px 6px', border: '1px solid #d69e2e', borderRadius: '2px' }}>
                     置顶
@@ -255,11 +252,11 @@ export default function AdminBlog() {
       {/* 编辑表单 */}
       {editing && (
         <div style={{ display: 'grid', gap: '12px' }}>
-          <h2 style={{ fontFamily: 'monospace', fontSize: '1rem', color: 'var(--fg)' }}>
+          <h2>
             {editing.id ? '编辑随笔' : '写随笔'}
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>
                 标题（中文）
@@ -300,7 +297,7 @@ export default function AdminBlog() {
                 <input style={inputStyle} placeholder="留空自动生成" value={editing.slug} onChange={e => handleChange('slug', e.target.value)} />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div className="admin-fields">
                 <div>
                   <label style={labelStyle}>标签（中文，逗号分隔）</label>
                   <input
@@ -358,7 +355,7 @@ export default function AdminBlog() {
 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', paddingTop: '24px' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--fg)' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem', color: 'var(--fg)' }}>
                 <input
                   type="checkbox"
                   checked={editing.pinned || false}
@@ -368,7 +365,7 @@ export default function AdminBlog() {
                 置顶
               </label>
               {editing.id && (
-                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--fg)' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem', color: 'var(--fg)' }}>
                   <input type="file" accept="image/*" onChange={handleUpload} disabled={uploading} style={{ fontSize: '0.8rem' }} />
                 </label>
               )}

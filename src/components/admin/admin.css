@@ -1,0 +1,106 @@
+.inn-admin {
+  --admin-field: color-mix(in srgb, var(--bg) 72%, transparent);
+  --admin-tint: color-mix(in srgb, var(--accent) 9%, transparent);
+  width: min(94%, 1440px);
+  margin-inline: auto;
+  font-family: 'Times New Roman', var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.inn-admin button:not(:disabled) { cursor: pointer }
+.inn-admin :is(a,button:not([role=combobox])):focus-visible { outline: 1px solid var(--accent); outline-offset: 2px }
+.inn-admin :is(input,textarea):focus { --field-line: var(--accent); caret-color: var(--accent) }
+.inn-admin :is(input,textarea)::placeholder { color: color-mix(in srgb, var(--muted) 75%, transparent) }
+.inn-admin :is(button,input,textarea) { accent-color: var(--accent) }
+.admin-header, .admin-header > :is(a,button), .admin-nav a, .admin-heading,
+.admin-record, .admin-inbox article header, .admin-inbox a { display: flex; align-items: center; gap: 8px }
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: var(--head-height);
+  background: var(--bg) var(--paper);
+  border-bottom: 1px solid var(--fg);
+  gap: clamp(12px, 1.6vw, 26px);
+}
+.admin-header .font-mono { font: bold 24px var(--serif) }
+.admin-brand { padding-left: 1em; border-left: 1px solid var(--border); font-weight: 700; font-size: 18px }
+.admin-header > button:first-of-type { margin-left: auto }
+.admin-header > :is(button,a):hover, .admin-nav a:hover, .admin-inbox a, .admin-empty svg { color: var(--accent) }
+.admin-body { display: grid; grid-template-columns: clamp(180px, 16vw, 228px) minmax(0, 1fr) }
+.admin-nav {
+  position: sticky;
+  top: var(--head-height);
+  align-self: start;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 32px 22px 0 0;
+  height: calc(100dvh - var(--head-height));
+  overflow: auto;
+  border-right: 1px solid var(--border);
+}
+.admin-nav a { gap: 12px; padding: 11px 16px; font-size: 17px; border-radius: 6px }
+.admin-nav [aria-current] { color: var(--accent); background: var(--admin-tint); font-weight: 700 }
+.admin-main { padding: 32px 0 64px clamp(24px, 4vw, 64px); overflow-wrap: anywhere }
+.admin-main h1 { font: 900 clamp(26px, 2.6vw, 34px)/1.35 var(--serif) }
+.admin-main h2 { font-size: 20px; font-weight: 700 }
+.admin-main .font-mono { font-family: inherit }
+.admin-main [data-tooltip]::after { left: auto; right: 0; transform: none; font-family: inherit }
+.admin-main button { border-radius: 6px }
+.admin-main :is(input, textarea, button, a) { scroll-margin-top: calc(var(--head-height) + 12px) }
+.admin-main :is(button,a):hover { filter: brightness(1.12) }
+.admin-heading, .admin-record, .admin-inbox article header { flex-wrap: wrap; justify-content: space-between }
+.admin-heading { margin-bottom: 24px }
+.admin-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px }
+.admin-four { grid-template-columns: repeat(4, minmax(0,1fr)) }
+.admin-record { padding: 12px 16px; border-bottom: 1px solid var(--border) }
+.admin-record:hover { background: var(--admin-field) }
+.admin-record > div:last-child { flex-wrap: wrap }
+.admin-inbox { max-width: 960px }
+.admin-inbox .admin-heading { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 0 }
+.admin-inbox article { padding-block: 24px; border-bottom: 1px dashed var(--border) }
+.admin-inbox strong { color: var(--accent); font-size: 18px }
+.admin-inbox time { color: var(--muted); font-size: 15px }
+.admin-inbox article p { margin-top: 10px; white-space: pre-wrap; line-height: 1.85; font-size: 17px }
+.admin-empty { display: grid; justify-items: center; gap: 14px; padding: 15vh 0; color: var(--muted) }
+
+.admin-login {
+  display: grid;
+  grid-template-columns: 32% 68%;
+  align-items: center;
+  max-width: 1160px;
+  margin: clamp(60px, 18vh, 200px) auto 40px;
+}
+.admin-login h1 { margin-bottom: 28px; font-size: clamp(32px, 3.6vw, 46px); font-weight: 900 }
+.admin-login label { display: block; margin-bottom: 8px; font-weight: 600 }
+.admin-login [role=alert] { margin-top: 8px; color: var(--accent) }
+.admin-login .inn-cta { width: 100%; margin-top: 22px; font-size: 18px }
+.admin-login .inn-illustration { position: static; z-index: auto; width: 100%; margin: 0 }
+
+@media (max-width: 800px) {
+  .inn-admin { width: calc(100% - 32px); --head-height: 60px }
+  .admin-header { font-size: 14px; gap: 10px; white-space: nowrap }
+  .admin-body { display: block }
+  .admin-nav {
+    position: static;
+    grid-template-columns: repeat(3, 1fr);
+    height: auto;
+    padding: 12px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-nav a { justify-content: center; font-size: 15px; gap: 6px; padding: 9px 0 }
+  .admin-main { padding: 24px 0 48px }
+  .admin-record { padding: 12px 0 }
+  .admin-login { grid-template-columns: 1fr; max-width: 420px; margin-top: 6vh; gap: 24px }
+  .admin-login .inn-illustration { grid-row: 1 }
+}
+@media (max-width: 600px) {
+  .admin-brand, .admin-header button span, .admin-header a svg, .admin-nav svg { display: none }
+  .admin-header .font-mono { font-size: 19px }
+  .admin-header button { min-width: 32px; min-height: 40px; justify-content: center }
+  .admin-fields { grid-template-columns: minmax(0,1fr) }
+  .admin-four { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .admin-heading { margin-bottom: 16px }
+  .admin-inbox a { font-size: 14px; gap: 4px }
+}

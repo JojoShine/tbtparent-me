@@ -168,13 +168,13 @@ export default function AdminMangaEpisodes() {
         </Link>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+      <div className="admin-heading">
         <div>
-          <h1 style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '1.5rem', color: 'var(--fg)' }}>
+          <h1>
             集数管理
           </h1>
           {mangaTitle && (
-            <p style={{ fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--muted)', marginTop: '4px' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--muted)', marginTop: '4px' }}>
               《{mangaTitle}》
             </p>
           )}
@@ -191,11 +191,11 @@ export default function AdminMangaEpisodes() {
       {/* 编辑表单 */}
       {editing && (
         <div style={{ display: 'grid', gap: '12px', marginBottom: '32px', padding: '20px', border: '1px solid var(--border)' }}>
-          <h2 style={{ fontFamily: 'monospace', fontSize: '1rem', color: 'var(--fg)' }}>
+          <h2>
             {editing.id ? '编辑集数' : '新增集数'}
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>集数序号</label>
               <input style={inputStyle} type="number" value={editing.episode_number || 0} onChange={e => setEditing(prev => ({ ...prev, episode_number: parseInt(e.target.value) || 0 }))} />
@@ -206,7 +206,7 @@ export default function AdminMangaEpisodes() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>标题（中文）</label>
               <input style={inputStyle} value={editing.title_zh} onChange={e => setEditing(prev => ({ ...prev, title_zh: e.target.value }))} />
@@ -247,7 +247,6 @@ export default function AdminMangaEpisodes() {
                     backgroundColor: editing.aspect_ratio === opt.value ? 'var(--fg)' : 'transparent',
                     color: editing.aspect_ratio === opt.value ? 'var(--bg)' : 'var(--muted)',
                     cursor: 'pointer',
-                    fontFamily: 'monospace',
                     fontSize: '0.85rem',
                   }}
                 >
@@ -284,21 +283,18 @@ export default function AdminMangaEpisodes() {
         <div>
           <div style={{ display: 'grid', gap: '8px' }}>
             {paginatedEpisodes.length === 0 ? (
-              <p style={{ fontFamily: 'monospace', color: 'var(--muted)', textAlign: 'center', padding: '40px 0' }}>
+              <p style={{ color: 'var(--muted)', textAlign: 'center', padding: '40px 0' }}>
                 暂无集数，点击右上方按钮添加
               </p>
             ) : (
               paginatedEpisodes.map(ep => (
-                <div key={ep.id} style={{
-                  display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                  padding: '12px 16px', border: '1px solid var(--border)',
-                }}>
+                <div key={ep.id} className="admin-record">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     {ep.cover_url && (
                       <img src={`/api/archive/files?path=${encodeURIComponent(ep.cover_url)}`} alt="" style={{ width: '40px', height: '55px', objectFit: 'cover', borderRadius: '2px' }} />
                     )}
                     <div>
-                      <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--fg)' }}>{ep.title_zh}</span>
+                      <span style={{ fontWeight: 600, color: 'var(--fg)' }}>{ep.title_zh}</span>
                       <span style={{ marginLeft: '8px', fontSize: '0.75rem', color: 'var(--muted)' }}>第{ep.episode_number}集</span>
                     </div>
                   </div>

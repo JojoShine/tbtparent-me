@@ -49,12 +49,12 @@ export default function AdminHome() {
 
   return (
     <div>
-      <h1 style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '1.5rem', color: 'var(--fg)', marginBottom: '24px' }}>
+      <h1 className="admin-heading">
         首页管理
       </h1>
 
       <div style={{ display: 'grid', gap: '16px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+        <div className="admin-fields">
           <div>
             <label style={labelStyle}>
               名称（中文）
@@ -82,7 +82,7 @@ export default function AdminHome() {
           <input style={inputStyle} value={data.nameZh || ''} onChange={e => handleChange('nameZh', e.target.value)} />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+        <div className="admin-fields">
           <div>
             <label style={labelStyle}>
               标题（中文）

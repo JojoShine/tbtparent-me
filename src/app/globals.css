@@ -248,14 +248,53 @@ select::placeholder {
    ============================================ */
 .novel-item {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   align-items: flex-start;
 }
 
+.novel-cover img { width: 160px; height: 220px; }
+.novel-cover > div { top: 8px; right: 8px; padding: 2px 8px; font-size: 12px; }
+.novel-title { font-size: 26px; line-height: 1.35; }
+.novel-chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  max-height: 386px;
+  overflow-y: auto;
+}
+.novel-chapters a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-align: center;
+  transition: border-color .15s, opacity .15s;
+}
+.novel-chapters a:hover { border-color: var(--fg); opacity: .7; }
+.novel-chapters a:focus-visible { outline-offset: -2px; }
+.novel-chapters span:first-child { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.novel-chapters span:last-child { font-size: 15px; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .novel-chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 768px) {
-  .novel-item {
-    flex-direction: column;
-    gap: 12px;
+  .novel-item { display: flow-root; }
+  .novel-cover { float: left; margin: 3px 14px 6px 0; }
+  .novel-cover img { width: 110px; height: 154px; }
+  .novel-cover > div { top: 5px; right: 5px; padding: 1px 5px; font-size: 11px; }
+  .novel-title { font-size: 23px; }
+  .novel-chapters {
+    clear: both;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-height: none;
+    overflow: visible;
   }
 }
 

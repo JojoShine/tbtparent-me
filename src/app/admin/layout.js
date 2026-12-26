@@ -3,15 +3,16 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { House, ChartColumn, Mail, LayoutGrid, BookOpen, Feather } from 'lucide-react'
+import AdminHeader from '@/components/admin/AdminHeader'
 
 const navItems = [
-  { label: '首页', path: '/admin/home' },
-  { label: '访问统计', path: '/admin/traffic' },
-  { label: '项目留言', path: '/admin/inquiries' },
-  { label: '作品', path: '/admin/projects' },
-  { label: '工具', path: '/admin/tools' },
-  { label: '书影', path: '/admin/archive' },
-  { label: '随笔', path: '/admin/blog' },
+  { label: '首页', path: '/admin/home', icon: House },
+  { label: '访问统计', path: '/admin/traffic', icon: ChartColumn },
+  { label: '项目留言', path: '/admin/inquiries', icon: Mail },
+  { label: '作品', path: '/admin/projects', icon: LayoutGrid },
+  { label: '书影', path: '/admin/archive', icon: BookOpen },
+  { label: '随笔', path: '/admin/blog', icon: Feather },
 ]
 
 export default function AdminLayout({ children }) {
@@ -20,9 +21,10 @@ export default function AdminLayout({ children }) {
   const [token, setToken] = useState(null)
 
   useEffect(() => {
+    const loginPath = window.location.pathname === '/admin/inquiries' ? '/login?next=inquiries' : '/login'
     const saved = localStorage.getItem('admin_token')
     if (!saved) {
-      router.replace('/login')
+      router.replace(loginPath)
       return
     }
 
@@ -33,7 +35,7 @@ export default function AdminLayout({ children }) {
       setToken(saved)
     }).catch(() => {
       localStorage.removeItem('admin_token')
-      router.replace('/login')
+      router.replace(loginPath)
     })
   }, [router])
 
@@ -45,82 +47,19 @@ export default function AdminLayout({ children }) {
   }
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
-      {/* 侧边栏 - 固定在左侧 */}
-      <aside style={{
-        width: '220px',
-        borderRight: '1px solid var(--border)',
-        padding: '24px 0',
-        flexShrink: 0,
-        position: 'relative',
-      }}>
-        <div style={{ padding: '0 20px', marginBottom: '32px' }}>
-          <Link href="/admin/home" style={{
-            fontFamily: 'monospace',
-            fontWeight: 700,
-            fontSize: '1.2rem',
-            color: 'var(--fg)',
-          }}>
-            管理后台
-          </Link>
-          <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '4px' }}>
-            tbtparent.me
-          </p>
-        </div>
-
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-          {navItems.map(item => (
-            <Link
-              key={item.path}
-              href={item.path}
-              style={{
-                padding: '10px 20px',
-                fontSize: '0.9rem',
-                fontFamily: 'monospace',
-                color: pathname === item.path ? 'var(--fg)' : 'var(--muted)',
-                fontWeight: pathname === item.path ? 600 : 400,
-                backgroundColor: pathname === item.path ? 'var(--border)' : 'transparent',
-              }}
-            >
-              {item.label}
+    <div className="inn-admin">
+      <AdminHeader onLogout={handleLogout} />
+      <div className="admin-body">
+        <nav aria-label="后台导航" className="admin-nav">
+          {navItems.map(({ label, path, icon: Icon }) => (
+            <Link key={path} href={path}
+              aria-current={pathname === path || pathname.startsWith(path + '/') ? 'page' : undefined}>
+              <Icon size={18} />{label}
             </Link>
           ))}
         </nav>
-
-        <div style={{ padding: '20px', position: 'absolute', bottom: '24px' }}>
-          <button
-            onClick={handleLogout}
-            style={{
-              fontSize: '0.85rem',
-              fontFamily: 'monospace',
-              color: 'var(--muted)',
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              padding: 0,
-            }}
-          >
-            退出登录
-          </button>
-          <Link
-            href="/"
-            style={{
-              display: 'block',
-              fontSize: '0.85rem',
-              fontFamily: 'monospace',
-              color: 'var(--muted)',
-              marginTop: '8px',
-            }}
-          >
-            ← 返回前台
-          </Link>
-        </div>
-      </aside>
-
-      {/* 内容区 */}
-      <main style={{ flex: 1, padding: '32px 40px', overflow: 'auto' }}>
-        {children}
-      </main>
+        <main className="admin-main">{children}</main>
+      </div>
     </div>
   )
 }

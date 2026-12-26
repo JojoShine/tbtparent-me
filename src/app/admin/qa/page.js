@@ -90,8 +90,8 @@ export default function AdminQA() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '1.5rem', color: 'var(--fg)' }}>
+      <div className="admin-heading">
+        <h1>
           问题集管理
         </h1>
         {!editing && (
@@ -106,11 +106,11 @@ export default function AdminQA() {
       {/* 编辑表单 */}
       {editing && (
         <div style={{ display: 'grid', gap: '12px', marginBottom: '32px', padding: '20px', border: '1px solid var(--border)' }}>
-          <h2 style={{ fontFamily: 'monospace', fontSize: '1rem', color: 'var(--fg)' }}>
+          <h2>
             {editing.id ? '编辑问题' : '新增问题'}
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>标题（中文）</label>
               <input style={inputStyle} value={editing.title_zh} onChange={e => setEditing(prev => ({ ...prev, title_zh: e.target.value }))} />
@@ -255,17 +255,14 @@ export default function AdminQA() {
       {!editing && (
         <div style={{ display: 'grid', gap: '8px' }}>
           {items.length === 0 ? (
-            <p style={{ fontFamily: 'monospace', color: 'var(--muted)', textAlign: 'center', padding: '40px 0' }}>
+            <p style={{ color: 'var(--muted)', textAlign: 'center', padding: '40px 0' }}>
               暂无问题，点击右上方按钮添加
             </p>
           ) : (
             items.map(item => (
-              <div key={item.id} style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '12px 16px', border: '1px solid var(--border)',
-              }}>
+              <div key={item.id} className="admin-record">
                 <div style={{ flex: 1 }}>
-                  <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--fg)' }}>{item.title_zh}</span>
+                  <span style={{ fontWeight: 600, color: 'var(--fg)' }}>{item.title_zh}</span>
                   {item.tags_zh && item.tags_zh.length > 0 && (
                     <div style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
                       {item.tags_zh.map((tag, idx) => (

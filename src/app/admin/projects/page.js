@@ -242,8 +242,8 @@ export default function AdminProjects() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '1.5rem', color: 'var(--fg)' }}>
+      <div className="admin-heading">
+        <h1>
           作品管理
         </h1>
         <button style={buttonStyle} onClick={() => setEditing({ ...emptyProject })}>
@@ -274,12 +274,9 @@ export default function AdminProjects() {
             {paginatedProjects.map(p => {
               const deadline = p.deadline_zh?.trim()
               return (
-                <div key={p.id} style={{
-                  display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px 12px',
-                  padding: '12px 16px', border: '1px solid var(--border)',
-                }}>
+                <div key={p.id} className="admin-record">
                   <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px 8px', minWidth: 0, overflowWrap: 'anywhere' }}>
-                    <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--fg)' }}>{p.name_zh}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--fg)' }}>{p.name_zh}</span>
                     {deadline && deadline !== getProjectStatusLabel(p.status, 'zh') && (
                       <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{deadline}</span>
                     )}
@@ -344,11 +341,11 @@ export default function AdminProjects() {
       {/* 编辑表单 */}
       {editing && (
         <div style={{ display: 'grid', gap: '12px' }}>
-          <h2 style={{ fontFamily: 'monospace', fontSize: '1rem', color: 'var(--fg)' }}>
+          <h2>
             {editing.id ? '编辑项目' : '新增项目'}
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>
                 名称（中文）
@@ -440,7 +437,7 @@ export default function AdminProjects() {
             <textarea style={{ ...textareaStyle, minHeight: '200px', fontFamily: 'monospace' }} value={editing.content_en || ''} onChange={e => handleChange('content_en', e.target.value)} placeholder="Supports Markdown format..." />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>
                 标签（中文，逗号分隔）
@@ -463,7 +460,7 @@ export default function AdminProjects() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>
                 计划时间（中文）
@@ -486,7 +483,7 @@ export default function AdminProjects() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields admin-four">
             <div>
               <label style={labelStyle}>GitHub 地址</label>
               <input style={inputStyle} value={editing.github || ''} onChange={e => handleChange('github', e.target.value)} placeholder="https://github.com/..." />
@@ -514,7 +511,6 @@ export default function AdminProjects() {
                     style={{
                       flex: 1,
                       padding: '8px 0',
-                      fontFamily: 'monospace',
                       fontSize: '0.8rem',
                       fontWeight: editing.project_type === opt.value ? 700 : 400,
                       backgroundColor: editing.project_type === opt.value ? 'var(--fg)' : 'transparent',
@@ -589,7 +585,7 @@ export default function AdminProjects() {
             </label>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>链接</label>
               <input style={inputStyle} value={editing.link} onChange={e => handleChange('link', e.target.value)} />

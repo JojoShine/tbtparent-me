@@ -10,8 +10,8 @@
 }
 
 .trigger:focus-visible {
-  outline: 2px solid var(--fg);
-  outline-offset: -2px;
+  --field-line: var(--accent);
+  outline: none;
 }
 
 .trigger:disabled,
@@ -51,7 +51,8 @@
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--fg);
-  font: 16px monospace;
+  border-radius: 6px;
+  overflow: hidden;
 }
 
 .list {
@@ -72,9 +73,8 @@
 }
 
 .option[data-highlighted] {
-  outline: 1px solid var(--fg);
-  outline-offset: -1px;
-  background: var(--border);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
 }
 
 @media (pointer: coarse) {

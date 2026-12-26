@@ -111,35 +111,31 @@ export default function LibraryPage() {
       {activeCategory === 'novels' && novels.length > 0 && (
         <motion.section variants={fadeUp} style={{ marginBottom: '40px' }}>
           <div style={{ marginBottom: '12px' }}>
-            <span className="font-mono" style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--fg)', opacity: 0.5 }}>
+            <span className="font-mono text-xl font-bold">
               {lang === 'zh' ? '小说创作' : 'Novels'}
             </span>
-            <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--muted)', marginLeft: '8px' }}>
+            <span className="font-mono text-sm" style={{ color: 'var(--muted)', marginLeft: '8px' }}>
               {novels.length} {lang === 'zh' ? '部' : 'novels'}
             </span>
           </div>
           <div className="space-y-6">
             {novels.map(novel => (
-              <div key={novel.id} className="novel-item" style={{ display: 'flex', gap: '16px' }}>
+              <div key={novel.id} className="novel-item">
                 {/* 左侧：封面图片 */}
                 {novel.cover_url && (
                   <div className="novel-cover" style={{ flexShrink: 0, position: 'relative' }}>
                     <img
                       src={`/api/archive/files?path=${encodeURIComponent(novel.cover_url)}`}
                       alt={lang === 'zh' ? novel.title_zh : (novel.title_en || novel.title_zh)}
-                      style={{ width: '160px', height: '220px', objectFit: 'cover', borderRadius: '4px' }}
+                      className="object-cover rounded"
                     />
                     {/* 状态标签 */}
                     {novel.status && (
                       <div
                         style={{
                           position: 'absolute',
-                          top: '8px',
-                          right: '8px',
-                          padding: '2px 8px',
                           backgroundColor: novel.status === 'completed' ? '#38a169' : novel.status === 'discontinued' ? '#e53e3e' : '#3182ce',
                           color: 'white',
-                          fontSize: '0.7rem',
                           fontFamily: 'monospace',
                           fontWeight: 600,
                           borderRadius: '2px',
@@ -155,11 +151,11 @@ export default function LibraryPage() {
                 <div style={{ flex: 1, minWidth: 0 }}>
                   {/* 作品信息 */}
                   <div style={{ marginBottom: '12px' }}>
-                    <div className="font-mono" style={{ color: 'var(--fg)', fontSize: '1.1rem', fontWeight: 600, marginBottom: '6px' }}>
+                    <h2 className="novel-title font-mono font-semibold mb-1.5">
                       {lang === 'zh' ? novel.title_zh : (novel.title_en || novel.title_zh)}
-                    </div>
+                    </h2>
                     {(lang === 'zh' ? novel.description_zh : (novel.description_en || novel.description_zh)) && (
-                      <p className="font-mono" style={{ color: 'var(--muted)', fontSize: '0.85rem', marginBottom: '8px' }}>
+                      <p className="font-mono text-base mb-2" style={{ color: 'var(--muted)', lineHeight: 1.8 }}>
                         {lang === 'zh' ? novel.description_zh : (novel.description_en || novel.description_zh)}
                       </p>
                     )}
@@ -168,56 +164,27 @@ export default function LibraryPage() {
                         href={novel.external_link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono inline-flex items-center gap-1 hover:opacity-70 transition-opacity"
-                        style={{ color: 'var(--accent)', fontSize: '0.85rem' }}
+                        className="font-mono text-base inline-flex items-center gap-1 hover:opacity-70 transition-opacity"
+                        style={{ color: 'var(--accent)' }}
                       >
                         {lang === 'zh' ? '阅读完整作品' : 'Read Full Work'} <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
                   </div>
 
-                  {/* 章节列表 - 网格布局，固定高度 */}
+                  {/* 章节列表 */}
                   {novel.chapters && novel.chapters.length > 0 && (
-                    <div style={{ 
-                      display: 'grid', 
-                      gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', 
-                      gap: '6px',
-                      borderTop: '1px solid var(--border)',
-                      paddingTop: '12px',
-                      maxHeight: '280px',
-                      overflowY: 'auto',
-                    }}>
+                    <div className="novel-chapters">
                       {novel.chapters.map(chapter => (
                         <Link
                           key={chapter.id}
                           href={getLibraryPath(chapter.id)}
                           className="font-mono"
-                          style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            padding: '8px 6px',
-                            border: '1px solid var(--border)',
-                            borderRadius: '4px',
-                            textDecoration: 'none',
-                            transition: 'all 0.15s ease',
-                            cursor: 'pointer',
-                            textAlign: 'center',
-                          }}
-                          onMouseEnter={e => {
-                            e.currentTarget.style.borderColor = 'var(--fg)'
-                            e.currentTarget.style.opacity = '0.7'
-                          }}
-                          onMouseLeave={e => {
-                            e.currentTarget.style.borderColor = 'var(--border)'
-                            e.currentTarget.style.opacity = '1'
-                          }}
                         >
-                          <span style={{ fontSize: '0.65rem', color: 'var(--muted)', marginBottom: '3px' }}>
+                          <span>
                             {lang === 'zh' ? `第${chapter.chapter_number}章` : `Ch.${chapter.chapter_number}`}
                           </span>
-                          <span style={{ fontSize: '0.75rem', color: 'var(--fg)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', width: '100%' }}>
+                          <span>
                             {lang === 'zh' ? chapter.title_zh : (chapter.title_en || chapter.title_zh)}
                           </span>
                         </Link>

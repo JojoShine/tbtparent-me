@@ -155,7 +155,6 @@ export default function ProjectCapabilitiesEditor({ value = [], onChange, transl
         .capability-editor-heading h3,
         .capability-editor-item-heading strong {
           color: var(--fg);
-          font-family: monospace;
         }
         .capability-editor-heading h3 { font-size: 1rem; }
         .capability-editor-heading p,

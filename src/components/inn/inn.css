@@ -4,7 +4,7 @@
   font-display: swap;
 }
 
-body:has(.inn-header) {
+body:has(.inn-header, .inn-admin) {
   --bg: #fff6eb;
   --fg: #26180f;
   --muted: #705743;
@@ -20,7 +20,7 @@ body:has(.inn-header) {
   color: var(--fg);
   font-family: var(--serif);
 }
-.dark body:has(.inn-header) {
+.dark body:has(.inn-header, .inn-admin) {
   --bg: #21150e;
   --fg: #ffedcb;
   --muted: #d8b99a;
@@ -715,8 +715,6 @@ html[lang=en] .inn-copy p:not(.inn-script) { font-size: 1.48cqw }
   .inn-board form { padding-inline: 0 !important }
   .inn-game .inn-board button { padding-inline: 12px !important }
   .inn-game .inn-board form > div { max-width: 100% }
-  .inn-archive .novel-item { flex-direction: column }
-  .inn-archive .novel-item > :first-child { max-width: 180px }
 }
 @media (max-width: 540px) {
   .inn-filters svg { display: none }

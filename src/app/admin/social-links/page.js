@@ -61,8 +61,8 @@ export default function AdminSocialLinks() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '1.5rem', color: 'var(--fg)' }}>
+      <div className="admin-heading">
+        <h1>
           社交链接
         </h1>
         <button style={buttonStyle} onClick={() => setEditing({ ...emptyLink })}>
@@ -76,12 +76,9 @@ export default function AdminSocialLinks() {
       {!editing && (
         <div style={{ display: 'grid', gap: '8px' }}>
           {links.map(l => (
-            <div key={l.id} style={{
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              padding: '12px 16px', border: '1px solid var(--border)',
-            }}>
+            <div key={l.id} className="admin-record">
               <div>
-                <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--fg)' }}>{l.name}</span>
+                <span style={{ fontWeight: 600, color: 'var(--fg)' }}>{l.name}</span>
                 <span style={{ marginLeft: '12px', fontSize: '0.8rem', color: 'var(--muted)' }}>{l.icon}</span>
               </div>
               <div style={{ display: 'flex', gap: '8px' }}>
@@ -96,11 +93,11 @@ export default function AdminSocialLinks() {
       {/* 编辑表单 */}
       {editing && (
         <div style={{ display: 'grid', gap: '12px' }}>
-          <h2 style={{ fontFamily: 'monospace', fontSize: '1rem', color: 'var(--fg)' }}>
+          <h2>
             {editing.id ? '编辑链接' : '新增链接'}
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>显示名称</label>
               <input style={inputStyle} value={editing.name} onChange={e => handleChange('name', e.target.value)} placeholder="如: tbtparent@163.com" />
@@ -111,7 +108,7 @@ export default function AdminSocialLinks() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <AdminSelect
                 id="social-link-icon"

@@ -110,8 +110,8 @@ export default function AdminArchive() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '1.5rem', color: 'var(--fg)' }}>
+      <div className="admin-heading">
+        <h1>
           书影管理
         </h1>
         <button style={buttonStyle} onClick={() => {
@@ -134,7 +134,6 @@ export default function AdminArchive() {
               backgroundColor: activeTab === tab.key ? 'var(--fg)' : 'transparent',
               color: activeTab === tab.key ? 'var(--bg)' : 'var(--muted)',
               cursor: 'pointer',
-              fontFamily: 'monospace',
               fontSize: '0.85rem',
             }}
           >
@@ -149,12 +148,9 @@ export default function AdminArchive() {
       {!editing && (
         <div style={{ display: 'grid', gap: '8px' }}>
           {items.map(item => (
-            <div key={item.id} style={{
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              padding: '12px 16px', border: '1px solid var(--border)',
-            }}>
+            <div key={item.id} className="admin-record">
               <div>
-                <span style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--fg)' }}>{item.title_zh}</span>
+                <span style={{ fontWeight: 600, color: 'var(--fg)' }}>{item.title_zh}</span>
                 {item.cover_url && <span style={{ marginLeft: '8px', fontSize: '0.75rem', color: 'var(--muted)' }}>有封面</span>}
                 {activeTab === 'mangas' && item.episodes && item.episodes.length > 0 && (
                   <span style={{ marginLeft: '8px', fontSize: '0.75rem', color: 'var(--muted)' }}>{item.episodes.length}集</span>
@@ -191,11 +187,11 @@ export default function AdminArchive() {
       {/* 编辑表单 */}
       {editing && (
         <div style={{ display: 'grid', gap: '12px' }}>
-          <h2 style={{ fontFamily: 'monospace', fontSize: '1rem', color: 'var(--fg)' }}>
+          <h2>
             {editing.id ? `编辑${tabs.find(t => t.key === activeTab)?.label}` : `新增${tabs.find(t => t.key === activeTab)?.label}`}
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="admin-fields">
             <div>
               <label style={labelStyle}>标题（中文）</label>
               <input style={inputStyle} value={editing.title_zh} onChange={e => setEditing(prev => ({ ...prev, title_zh: e.target.value }))} />
